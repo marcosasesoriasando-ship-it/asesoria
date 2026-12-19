@@ -4,6 +4,7 @@ import { parse } from 'yaml';
 import { getCollection } from 'astro:content';
 import datosRaw from '../../datos-asesoria.md?raw';
 import faqRaw from '../../contenido/preguntas-frecuentes.yml?raw';
+import chatbotRaw from '../../contenido/chatbot.yml?raw';
 
 const frontmatter = datosRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
 export const datos = parse(frontmatter ? frontmatter[1] : '') as any;
@@ -33,3 +34,8 @@ export async function getArticulos() {
 
 export const fechaLarga = (d: Date) =>
   new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+
+// Ajustes del asistente virtual (contenido/chatbot.yml).
+export const chatbot = (parse(chatbotRaw) ?? {}) as {
+  activo?: boolean; bienvenida?: string; sugerencias?: string[];
+};

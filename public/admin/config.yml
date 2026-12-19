@@ -189,6 +189,31 @@ collections:
               - { name: pregunta, label: Pregunta, widget: string }
               - { name: respuesta, label: Respuesta, widget: text }
 
+      - name: chatbot
+        label: Asistente virtual (chatbot)
+        file: contenido/chatbot.yml
+        description: "El asistente responde con las preguntas frecuentes, los servicios, los datos de contacto y las preguntas de esta pantalla."
+        fields:
+          - { name: activo, label: "Mostrar el asistente en la web", widget: boolean, default: true }
+          - { name: bienvenida, label: "Mensaje de bienvenida", widget: text }
+          - name: sugerencias
+            label: "Preguntas rápidas (botones al abrir el chat, máximo 4)"
+            widget: list
+            field: { name: sugerencia, label: Pregunta, widget: string }
+          - name: limites
+            label: "Límites de uso (para evitar abusos y gastos)"
+            widget: object
+            fields:
+              - { name: mensajesPorPersonaDia, label: "Mensajes por persona y día", widget: number, value_type: int, min: 1, max: 100, default: 20 }
+              - { name: mensajesTotalesDia, label: "Mensajes totales de la web al día", widget: number, value_type: int, min: 10, max: 5000, default: 100 }
+          - name: preguntas
+            label: "Preguntas y respuestas solo para el asistente"
+            widget: list
+            summary: "{{fields.pregunta}}"
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string }
+              - { name: respuesta, label: Respuesta, widget: text }
+
       - name: calendario
         label: Calendario fiscal
         file: src/data/calendario-fiscal.json

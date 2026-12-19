@@ -21,11 +21,21 @@ const id = datos.identidad, c = datos.contacto, l = datos.legal ?? {};
       <tbody>
         <tr><td>Formulario de cita y contacto</td><td>Nombre, email, teléfono, tipo de cliente, servicio y mensaje</td><td>Responder a tu solicitud y gestionar la cita</td><td>Tu consentimiento (art. 6.1.a RGPD) y medidas precontractuales (art. 6.1.b)</td></tr>
         <tr><td>Email, teléfono y WhatsApp</td><td>Los que nos facilites al contactar</td><td>Atender tu consulta</td><td>Consentimiento y medidas precontractuales</td></tr>
+        <tr><td>Asistente virtual (chat con IA)</td><td>Las preguntas que escribas en el chat y un código anónimo derivado de tu dirección IP</td><td>Responder a tus dudas generales y evitar abusos (límite de mensajes diarios)</td><td>Tu consentimiento al usarlo (art. 6.1.a) e interés legítimo en proteger el servicio (art. 6.1.f)</td></tr>
         <tr><td>Clientes</td><td>Datos identificativos, fiscales, laborales y económicos necesarios para el servicio</td><td>Prestar los servicios contratados y cumplir obligaciones legales</td><td>Ejecución del contrato (art. 6.1.b) y obligación legal (art. 6.1.c)</td></tr>
       </tbody>
     </table>
   </div>
   <p>Te pedimos que <strong>no incluyas datos sensibles</strong> (DNI, cuentas bancarias, ingresos, salud…) en el formulario ni en los primeros contactos. Si los necesitamos para prestarte el servicio, te los pediremos por un canal seguro.</p>
+
+  <h3 id="asistente">Asistente virtual con inteligencia artificial</h3>
+  <p>El asistente de la web es un sistema de <strong>inteligencia artificial</strong> que responde de forma automática con la información publicada en esta web. Sus respuestas son orientativas y <strong>no sustituyen el asesoramiento profesional</strong>; para tu caso concreto, pide cita con el equipo.</p>
+  <ul>
+    <li><strong>Qué se envía:</strong> las preguntas que escribes y las respuestas anteriores de esa misma conversación, para que el asistente pueda contestar. Las procesa <strong>Anthropic</strong> (proveedor del modelo de IA Claude) por cuenta nuestra.</li>
+    <li><strong>No guardamos las conversaciones</strong> en nuestros sistemas. La conversación solo se conserva en tu navegador mientras tengas abierta la pestaña.</li>
+    <li><strong>Límite de uso:</strong> para evitar abusos contamos los mensajes diarios con un código anónimo calculado a partir de tu IP y la fecha (no guardamos la IP). Ese contador deja de usarse al día siguiente.</li>
+    <li><strong>Datos sensibles:</strong> no escribas DNI, cuentas bancarias, ingresos ni datos de salud. Si el asistente detecta un DNI, NIE, IBAN o número de tarjeta, el mensaje no se envía.</li>
+  </ul>
 
   <h2>3. Cuánto tiempo conservamos los datos</h2>
   <ul>
@@ -37,6 +47,7 @@ const id = datos.identidad, c = datos.contacto, l = datos.legal ?? {};
   <p>No cedemos tus datos a terceros salvo obligación legal (por ejemplo, la Agencia Tributaria o la Seguridad Social cuando presentamos trámites en tu nombre). Contamos con proveedores que tratan datos por cuenta nuestra con las garantías del artículo 28 del RGPD:</p>
   <ul>
     <li><strong>Netlify, Inc.</strong>: alojamiento de la web y recepción de los formularios. Puede implicar una transferencia internacional a EE. UU., amparada en el Marco de Privacidad de Datos UE-EE. UU. y/o en cláusulas contractuales tipo de la Comisión Europea.</li>
+    <li><strong>Anthropic</strong>: proveedor del modelo de inteligencia artificial del asistente virtual. Puede implicar una transferencia internacional a EE. UU. con las garantías adecuadas (cláusulas contractuales tipo). Según sus condiciones para empresas, no utiliza estos datos para entrenar sus modelos y los conserva durante un plazo limitado. <em>(PENDIENTE: revisar con las condiciones vigentes de Anthropic al activar el asistente.)</em></li>
     <li><strong>Proveedor de correo electrónico</strong> donde recibimos las solicitudes. <em>(PENDIENTE: indicar cuál.)</em></li>
   </ul>
   <p>Si usas WhatsApp para contactarnos, ese servicio se rige además por la política de privacidad de WhatsApp (Meta).</p>
