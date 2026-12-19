@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { datos } from '../lib/datos';
+
+interface Props { title?: string; description: string; jsonLd?: object; }
+const { title, description, jsonLd } = Astro.props;
+const nombre = datos.identidad.nombre;
+const fullTitle = title ? `${title} | ${nombre}` : `${nombre} | Asesoría fiscal, contable y laboral en ${datos.contacto.ciudad}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b1f33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={nombre} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {datos.modoBorrador && <meta name="robots" content="noindex, nofollow" />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {datos.modoBorrador && (
+      <div class="draft-banner" role="note">
+        Vista previa con <strong>datos provisionales</strong>: los textos, cifras y contactos son de ejemplo.
+      </div>
+    )}
+    <Header />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>
+
+<style>
+  .draft-banner {
+    background: #fff4cc; color: #5c4a00; text-align: center;
+    font-size: .875rem; padding: .45rem 1rem; border-bottom: 1px solid #f0dc8a;
+  }
+</style>

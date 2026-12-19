@@ -1,0 +1,66 @@
+---
+import { datos, telHref } from '../lib/datos';
+const c = datos.contacto;
+const id = datos.identidad;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="col about">
+      <p class="brand">{id.nombre}</p>
+      <p>Asesoría fiscal, contable, laboral y mercantil para autónomos, pymes y particulares en {c.ciudad}.</p>
+      {(c.redes?.linkedin || c.redes?.instagram) && (
+        <ul class="social">
+          {c.redes.linkedin && <li><a href={c.redes.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>}
+          {c.redes.instagram && <li><a href={c.redes.instagram} rel="noopener" target="_blank">Instagram</a></li>}
+        </ul>
+      )}
+    </div>
+    <div class="col">
+      <h2>Contacto</h2>
+      <address>
+        {c.direccion}<br />{c.codigoPostal} {c.ciudad}<br />
+        <a href={telHref(c.telefono)}>{c.telefono}</a><br />
+        <a href={`mailto:${c.email}`}>{c.email}</a>
+      </address>
+    </div>
+    <div class="col">
+      <h2>Horario</h2>
+      <ul class="plain">{c.horario.map((h: string) => <li>{h}</li>)}</ul>
+    </div>
+    <div class="col">
+      <h2>Servicios</h2>
+      <ul class="plain">
+        {datos.servicios.map((s: any) => <li><a href={`/servicios#${s.id}`}>{s.nombre}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">
+    <p>© {year} {id.razonSocial} · CIF {id.cif}</p>
+    <ul>
+      <li><a href="/aviso-legal">Aviso legal</a></li>
+      <li><a href="/privacidad">Política de privacidad</a></li>
+      <li><a href="/cookies">Política de cookies</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-950); color: #aebccb; font-size: .95rem; padding-top: 4.5rem; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
+  .brand { font: 500 1.5rem/1.2 var(--font-serif); color: var(--white); margin-bottom: .8rem; }
+  h2 { font: 600 .8rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 1.1rem; }
+  address { font-style: normal; line-height: 1.9; }
+  a { color: #dbe3ec; text-decoration: none; }
+  a:hover { color: var(--gold-400); text-decoration: underline; }
+  .plain, .social { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
+  .social { display: flex; gap: 1rem; margin-top: 1rem; }
+  .legal {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,.1); padding-block: 1.5rem 5.5rem; font-size: .875rem;
+  }
+  .legal p { margin: 0; }
+  .legal ul { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

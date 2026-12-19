@@ -1,0 +1,465 @@
+---
+import Base from '../layouts/Base.astro';
+import { datos, anios, faqs, waHref, telHref } from '../lib/datos';
+import calendario from '../data/calendario-fiscal.json';
+
+const c = datos.contacto;
+const id = datos.identidad;
+
+// Iconos de línea para los servicios (se pueden cambiar sin tocar nada más)
+const iconos: Record<string, string> = {
+  fiscal: '<path d="M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01"/><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/>',
+  contable: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>',
+  laboral: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20c-.4-2.4-1.6-4.1-3.4-5"/>',
+  mercantil: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
+  consultoria: '<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',
+  particulares: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+};
+
+const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
+const plazos = calendario.plazos.map((p) => {
+  const [d, m] = fmt.format(new Date(p.fecha + 'T12:00:00')).replace('.', '').split(' ');
+  return { ...p, dia: d, mes: m };
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: id.nombre,
+  legalName: id.razonSocial,
+  url: Astro.site?.toString(),
+  telephone: c.telefono,
+  email: c.email,
+  foundingDate: String(id.anioFundacion),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: c.direccion,
+    postalCode: c.codigoPostal,
+    addressLocality: c.ciudad,
+    addressRegion: c.provincia,
+    addressCountry: 'ES',
+  },
+  areaServed: c.ciudad,
+  priceRange: '€€',
+  knowsAbout: datos.servicios.map((s: any) => s.nombre),
+  sameAs: [c.fichaGoogle, c.redes?.linkedin, c.redes?.instagram].filter(Boolean),
+};
+---
+<Base
+  description={`Asesoría fiscal, contable, laboral y mercantil en ${c.ciudad} para autónomos, pymes y particulares. ${anios} años de experiencia. Pide cita sin compromiso.`}
+  jsonLd={jsonLd}
+>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Asesoría integral en {c.ciudad}</p>
+        <h1 id="hero-title">Tus impuestos, tus nóminas y tu empresa, <em>en buenas manos.</em></h1>
+        <p class="lead">
+          Asesoría fiscal, contable, laboral y mercantil para autónomos, pymes y particulares.
+          Te lo explicamos con claridad, cumplimos cada plazo y te atendemos en la oficina o desde el móvil.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--gold" href="/contacto#cita">
+            Pedir cita
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost-light" href={waHref(c.whatsapp)} target="_blank" rel="noopener">
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+        <ul class="hero-badges" aria-label="Colegiaciones y asociaciones">
+          {id.colegiaciones.map((col: string) => (
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              {col}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="proximos-title">
+        <div class="card-head">
+          <p id="proximos-title">Próximos plazos fiscales</p>
+          <span class="live"><span aria-hidden="true"></span>Al día</span>
+        </div>
+        <ol class="deadlines" data-plazos data-max="3">
+          {plazos.map((p) => (
+            <li data-fecha={p.fecha} hidden>
+              <span class="date"><b>{p.dia}</b>{p.mes}</span>
+              <span class="what"><strong>{p.titulo}</strong><small>{p.modelos}</small></span>
+              <span class="left" data-quedan></span>
+            </li>
+          ))}
+        </ol>
+        <a href="/calendario-fiscal" class="card-link">Ver calendario completo →</a>
+        <div class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Respuesta en menos de 24 h
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== CIFRAS DE CONFIANZA ===================== -->
+  <section class="stats" aria-label="Datos de confianza">
+    <div class="container">
+      <ul class="stats-grid">
+        <li><strong>{anios}</strong><span>años de experiencia</span></li>
+        <li><strong>{datos.cifras.clientes}</strong><span>clientes confían en nosotros</span></li>
+        <li><strong>{datos.cifras.valoracionGoogle}<small>/5</small></strong><span>valoración en Google</span></li>
+        <li><strong>100%</strong><span>gestión online o presencial</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICIOS ===================== -->
+  <section class="section" aria-labelledby="servicios-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="servicios-title">Todo lo que tu negocio necesita, en un solo lugar</h2>
+        <p>Un equipo que conoce tu situación de principio a fin: sin intermediarios y sin tener que repetir las cosas dos veces.</p>
+      </div>
+      <ul class="services">
+        {datos.servicios.map((s: any) => (
+          <li class="service">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={iconos[s.id] ?? iconos.fiscal} />
+            </span>
+            <h3>{s.nombre}</h3>
+            <p>{s.resumen}</p>
+            <a class="link-arrow" href={`/servicios#${s.id}`}>Más información<span class="visually-hidden"> sobre {s.nombre}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== POR QUÉ NOSOTROS ===================== -->
+  <section class="section section--ivory" aria-labelledby="porque-title">
+    <div class="container why">
+      <div>
+        <p class="eyebrow">Por qué elegirnos</p>
+        <h2 id="porque-title">La seriedad de siempre, con las herramientas de hoy</h2>
+        <p class="muted">Combinamos el trato personal de una asesoría de confianza con la comodidad de gestionarlo todo desde el móvil.</p>
+        <ul class="features">
+          <li>
+            <h3>Un asesor de referencia</h3>
+            <p>Siempre hablas con la misma persona, que conoce tu caso y te llama por tu nombre.</p>
+          </li>
+          <li>
+            <h3>Sin sustos con los plazos</h3>
+            <p>Te avisamos antes de cada vencimiento y presentamos los impuestos por ti.</p>
+          </li>
+          <li>
+            <h3>Precio claro desde el principio</h3>
+            <p>Presupuesto cerrado y por escrito. Sin letra pequeña ni cargos sorpresa.</p>
+          </li>
+          <li>
+            <h3>Todo digital, si lo prefieres</h3>
+            <p>Envía tus facturas por WhatsApp o email y reúnete con nosotros por videollamada.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="steps-card">
+        <p class="steps-title">Empezar es muy sencillo</p>
+        <ol class="steps">
+          <li><span>1</span><div><strong>Pide cita</strong><p>Por la web, teléfono o WhatsApp. La primera consulta no tiene compromiso.</p></div></li>
+          <li><span>2</span><div><strong>Estudiamos tu caso</strong><p>Analizamos tu situación y te proponemos un presupuesto cerrado.</p></div></li>
+          <li><span>3</span><div><strong>Nos ocupamos de todo</strong><p>Si cambias de asesoría, gestionamos el traspaso por ti.</p></div></li>
+        </ol>
+        <a class="btn btn--navy" href="/contacto#cita">Pedir cita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PARA QUIÉN ===================== -->
+  <section class="section" aria-labelledby="quien-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">A quién ayudamos</p>
+        <h2 id="quien-title">Asesoramiento adaptado a cada etapa</h2>
+      </div>
+      <ul class="audience">
+        <li>
+          <h3>Autónomos</h3>
+          <p>Alta en Hacienda y Seguridad Social, IVA e IRPF trimestral, facturación y deducciones.</p>
+        </li>
+        <li class="featured">
+          <h3>Pymes</h3>
+          <p>Contabilidad, Impuesto de Sociedades, nóminas, cuentas anuales y planificación financiera.</p>
+        </li>
+        <li>
+          <h3>Particulares</h3>
+          <p>Declaración de la renta, herencias, donaciones, compraventa de vivienda y alquileres.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CALENDARIO FISCAL ===================== -->
+  <section class="section section--ivory" aria-labelledby="cal-title">
+    <div class="container cal">
+      <div class="section-head">
+        <p class="eyebrow">Calendario fiscal</p>
+        <h2 id="cal-title">Que no se te pase ningún plazo</h2>
+        <p>Los próximos vencimientos más importantes. Si eres cliente, te avisamos con tiempo y nos encargamos de todo.</p>
+        <a class="btn btn--ghost" href="/calendario-fiscal">Ver calendario completo</a>
+      </div>
+      <ol class="cal-list" data-plazos data-max="4">
+        {plazos.map((p) => (
+          <li data-fecha={p.fecha} hidden>
+            <time datetime={p.fecha}><b>{p.dia}</b>{p.mes}</time>
+            <div>
+              <h3>{p.titulo}</h3>
+              <p>{p.modelos} · {p.para}</p>
+            </div>
+            <span class="left" data-quedan></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== OPINIONES ===================== -->
+  <section class="section section--navy" aria-labelledby="opiniones-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Opiniones</p>
+        <h2 id="opiniones-title">Lo que dicen nuestros clientes</h2>
+      </div>
+      <ul class="reviews">
+        {datos.opiniones.map((o: any) => (
+          <li>
+            <figure>
+              <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+              <blockquote><p>{o.texto}</p></blockquote>
+              <figcaption><strong>{o.autor}</strong><span>{o.tipo}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container faq">
+      <div class="section-head">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Resolvemos tus dudas</h2>
+        <p>¿No encuentras lo que buscas? Escríbenos y te respondemos en menos de 24 horas laborables.</p>
+        <a class="link-arrow" href="/preguntas-frecuentes">Ver todas las preguntas</a>
+      </div>
+      <div class="faq-list">
+        {faqs.slice(0, 5).map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.pregunta}</summary>
+            <p>{f.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LLAMADA A LA ACCIÓN ===================== -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container cta-box">
+      <div>
+        <h2 id="cta-title">¿Hablamos de tu caso?</h2>
+        <p>Primera consulta sin compromiso. Cuéntanos qué necesitas y te proponemos la mejor solución.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--gold" href="/contacto#cita">Pedir cita</a>
+        <a class="btn btn--ghost-light" href={telHref(c.telefono)}>Llamar al {c.telefono}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Muestra solo los plazos que aún no han pasado y calcula los días que quedan.
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  document.querySelectorAll<HTMLElement>('[data-plazos]').forEach((lista) => {
+    const max = Number(lista.dataset.max || 4);
+    let mostrados = 0;
+    lista.querySelectorAll<HTMLElement>('li[data-fecha]').forEach((li) => {
+      const fecha = new Date(li.dataset.fecha + 'T00:00:00');
+      const dias = Math.round((fecha.getTime() - hoy.getTime()) / 86400000);
+      if (dias < 0 || mostrados >= max) return;
+      mostrados++;
+      li.hidden = false;
+      const q = li.querySelector('[data-quedan]');
+      if (q) {
+        q.textContent = dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana' : `${dias} días`;
+        if (dias <= 7) q.classList.add('soon');
+      }
+    });
+  });
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(192,154,95,.18), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(27,65,102,.7), transparent 60%),
+      var(--navy-900);
+    color: #c9d4df;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .hero h1 { color: var(--white); }
+  .hero h1 em { font-style: italic; color: var(--gold-400); }
+  .lead { font-size: clamp(1.075rem, 1.6vw, 1.25rem); max-width: 37em; margin-bottom: 2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2.5rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 0; font-size: .9rem; color: #aebccb; }
+  .hero-badges li { display: flex; align-items: center; gap: .45rem; }
+  .hero-badges svg { width: 16px; height: 16px; color: var(--gold-400); }
+
+  .hero-card {
+    position: relative;
+    background: var(--white); color: var(--ink);
+    border-radius: var(--radius-lg); padding: 1.6rem;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .card-head p { margin: 0; font: 500 1.2rem/1.2 var(--font-serif); color: var(--navy-900); }
+  .live { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; color: #1a7a45; background: #e7f6ee; padding: .3rem .65rem; border-radius: 999px; }
+  .live span { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
+
+  .deadlines { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .deadlines li { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--line); }
+  .deadlines li:first-child { border-top: 0; }
+  .date { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--ivory); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); line-height: 1.1; }
+  .date b { font: 600 1.35rem/1 var(--font-serif); color: var(--navy-900); letter-spacing: 0; }
+  .what strong { display: block; font-size: .93rem; font-weight: 600; line-height: 1.35; }
+  .what small { color: var(--muted); font-size: .82rem; }
+  .left { font-size: .78rem; font-weight: 600; color: var(--navy-700); background: #eaf0f6; padding: .3rem .6rem; border-radius: 999px; white-space: nowrap; }
+  .left.soon { color: #8a3b12; background: #fdeee4; }
+  .card-link { font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .chip {
+    position: absolute; left: -1.5rem; bottom: -1.4rem;
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--gold-500); color: var(--navy-950);
+    font-size: .85rem; font-weight: 600; padding: .65rem 1rem; border-radius: 999px;
+    box-shadow: var(--shadow-md);
+  }
+  .chip svg { width: 18px; height: 18px; }
+
+  /* ---------- Cifras ---------- */
+  .stats { background: var(--white); border-bottom: 1px solid var(--line); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+  .stats-grid li { padding: 2.2rem 1rem; text-align: center; border-left: 1px solid var(--line); }
+  .stats-grid li:first-child { border-left: 0; }
+  .stats-grid strong { display: block; font: 500 clamp(2rem, 4vw, 2.75rem)/1 var(--font-serif); color: var(--navy-900); margin-bottom: .45rem; }
+  .stats-grid small { font-size: .5em; color: var(--muted); }
+  .stats-grid span { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- Servicios ---------- */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .service {
+    display: flex; flex-direction: column;
+    padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--white); transition: border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .service:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .service .icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--ivory); color: var(--gold-700); margin-bottom: 1.4rem; }
+  .service .icon svg { width: 26px; height: 26px; }
+  .service p { color: var(--muted); flex: 1; }
+
+  /* ---------- Por qué ---------- */
+  .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .muted { color: var(--muted); font-size: 1.125rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.25rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .features li { padding-top: 1.25rem; border-top: 2px solid var(--gold-500); }
+  .features h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .features p { color: var(--muted); margin: 0; font-size: 1rem; }
+  .steps-card { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.5rem); box-shadow: var(--shadow-md); }
+  .steps-title { font: 500 1.4rem/1.2 var(--font-serif); color: var(--navy-900); margin-bottom: 1.5rem; }
+  .steps { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .steps li { display: flex; gap: 1rem; padding-bottom: 1.5rem; position: relative; }
+  .steps li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 1px; background: var(--line); }
+  .steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy-900); color: var(--gold-400); font: 600 1.05rem/1 var(--font-serif); }
+  .steps strong { display: block; color: var(--navy-900); margin: .45rem 0 .2rem; }
+  .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* ---------- Para quién ---------- */
+  .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .audience li { padding: 2.25rem; border-radius: var(--radius); background: var(--ivory); text-align: center; }
+  .audience li.featured { background: var(--navy-900); color: #c9d4df; }
+  .audience li.featured h3 { color: var(--gold-400); }
+  .audience h3 { font-size: 1.5rem; }
+  .audience p { margin: 0; }
+  .audience li:not(.featured) p { color: var(--muted); }
+
+  /* ---------- Calendario ---------- */
+  .cal { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .cal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
+  .cal-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; background: var(--white); padding: 1.15rem 1.35rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .cal-list li[hidden] { display: none; }
+  .cal-list time { display: grid; place-items: center; width: 62px; height: 66px; border-radius: 12px; background: var(--navy-900); color: var(--gold-400); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; line-height: 1.1; }
+  .cal-list time b { font: 500 1.6rem/1 var(--font-serif); color: var(--white); letter-spacing: 0; }
+  .cal-list h3 { font: 600 1.02rem/1.35 var(--font-sans); color: var(--ink); margin: 0 0 .2rem; letter-spacing: 0; }
+  .cal-list p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  /* ---------- Opiniones ---------- */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .reviews figure { margin: 0; height: 100%; display: flex; flex-direction: column; padding: 2rem; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+  .stars { color: var(--gold-400); letter-spacing: .15em; margin-bottom: 1rem; }
+  .reviews blockquote { margin: 0 0 1.5rem; flex: 1; }
+  .reviews blockquote p { font: 400 1.12rem/1.6 var(--font-serif); color: #e6ecf2; margin: 0; }
+  .reviews figcaption strong { display: block; color: var(--white); }
+  .reviews figcaption span { font-size: .9rem; color: #9fb0c1; }
+
+  /* ---------- FAQ ---------- */
+  .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list details:first-child { border-top: 1px solid var(--line); }
+  .faq-list summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
+    padding: 1.3rem 0; font-weight: 600; font-size: 1.07rem; color: var(--navy-900);
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; font: 300 1.6rem/1 var(--font-sans); color: var(--gold-700); transition: transform .2s; }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list details p { color: var(--muted); padding-bottom: 1.3rem; margin: 0; }
+
+  /* ---------- CTA ---------- */
+  .cta { padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .cta-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    background: linear-gradient(120deg, var(--navy-900), var(--navy-700));
+    color: #c9d4df; border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem);
+  }
+  .cta-box h2 { color: var(--white); }
+  .cta-box p { margin: 0; max-width: 34em; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .why, .cal, .faq { grid-template-columns: 1fr; }
+    .hero-card { max-width: 520px; }
+    .services, .reviews { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid li:nth-child(3) { border-left: 0; }
+    .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .services, .reviews, .audience, .features { grid-template-columns: 1fr; }
+    .chip { left: 1rem; }
+    .hero-actions .btn, .cta-actions .btn { width: 100%; }
+    .cal-list li { grid-template-columns: auto 1fr; }
+    .cal-list .left { grid-column: 2; justify-self: start; }
+  }
+</style>
