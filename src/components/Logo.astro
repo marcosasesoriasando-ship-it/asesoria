@@ -1,0 +1,44 @@
+---
+// Logotipo de Asesoría Sando.
+//  · variante "horizontal": monograma SD + nombre (cabecera)
+//  · variante "completo":   logotipo original apilado (pie de página)
+// Toma el color del texto que lo rodea (negro sobre claro, blanco sobre oscuro).
+// Si en datos-asesoria.md se indica otro logo (estilo.logo), se usa esa imagen.
+import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
+import completo from '../../public/imagenes/logo-sando.svg?raw';
+import { datos } from '../lib/datos';
+interface Props { variante?: 'horizontal' | 'completo'; }
+const { variante = 'horizontal' } = Astro.props;
+const otro: string = datos.estilo?.logo || '';
+const nombre: string = datos.identidad.nombre;
+const anio = datos.identidad.anioFundacion;
+---
+{otro ? (
+  <img class="logo-img" src={otro} alt={nombre} />
+) : variante === 'completo' ? (
+  <span class="logo logo--completo" role="img" aria-label={nombre} set:html={completo} />
+) : (
+  <span class="logo logo--h">
+    <span class="mono" aria-hidden="true" set:html={monograma} />
+    <span class="txt">
+      <span class="name">{nombre}</span>
+      {anio && <span class="since" aria-hidden="true">Desde {anio}</span>}
+    </span>
+  </span>
+)}
+<style>
+  .logo { display: inline-flex; color: inherit; }
+  .logo :global(svg) { display: block; width: 100%; height: 100%; }
+  .logo--h { align-items: center; gap: .8rem; }
+  .mono { width: 52px; height: 50px; flex: none; }
+  .txt { display: grid; gap: .3rem; line-height: 1; }
+  .name { font: 600 1.06rem/1 var(--font-serif); letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
+  .since { font: 700 .62rem/1 var(--font-serif); letter-spacing: .5em; text-transform: uppercase; opacity: .85; }
+  .logo--completo { width: 100%; aspect-ratio: 742 / 586; }
+  .logo-img { height: 48px; width: auto; }
+  @media (max-width: 420px) {
+    .mono { width: 42px; height: 40px; }
+    .name { font-size: .9rem; letter-spacing: .2em; }
+    .since { font-size: .55rem; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { datos, telHref } from '../lib/datos';
+import Logo from './Logo.astro';
 const nav = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/nosotros', label: 'Quiénes somos' },
@@ -8,15 +9,11 @@ const nav = [
   { href: '/contacto', label: 'Contacto' },
 ];
 const nombre: string = datos.identidad.nombre;
-const logo: string = datos.estilo?.logo || '';
-const palabras = nombre.split(' ');
 ---
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label={`${nombre}, ir al inicio`}>
-      {logo
-        ? <img src={logo} alt="" height="44" />
-        : <span class="wordmark" aria-hidden="true">{palabras[0]}{palabras.length > 1 && <em> {palabras.slice(1).join(' ')}</em>}</span>}
+      <Logo />
     </a>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
@@ -62,11 +59,8 @@ const palabras = nombre.split(' ');
   .site-header.is-scrolled { border-color: var(--line); box-shadow: var(--shadow-sm); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 1.5rem; }
 
-  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--brand-900); }
-  .brand img { height: 44px; width: auto; }
-  /* Logotipo provisional: solo el nombre, con la segunda palabra en el color de acento */
-  .wordmark { font: 600 1.45rem/1 var(--font-serif); letter-spacing: -.02em; color: var(--brand-900); white-space: nowrap; }
-  .wordmark em { font-style: italic; font-weight: 400; color: var(--accent-700); }
+  .brand { display: flex; align-items: center; text-decoration: none; color: var(--brand-950); }
+  .brand:hover { color: var(--brand-950); }
 
   .nav { display: flex; align-items: center; gap: 2rem; }
   .nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }

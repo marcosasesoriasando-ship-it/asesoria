@@ -14,8 +14,8 @@ modoBorrador: true
 estilo:
   # Paleta de colores de toda la web: "marino" (azul marino + dorado) o "petroleo" (verde petróleo + blanco)
   paleta: "marino"
-  # Logotipo: déjalo vacío para usar el logotipo provisional con el nombre.
-  # Cuando lo tengáis, súbelo a la carpeta public/imagenes y pon aquí su ruta, p. ej. "/imagenes/logo.svg"
+  # Logotipo: vacío = se usa el logotipo de Asesoría Sando ya integrado en la web
+  # (public/imagenes/logo-sando.svg). Solo rellénalo para sustituirlo por otra imagen.
   logo: ""
 
 cita:
@@ -24,10 +24,10 @@ cita:
   calendlyUrl: ""
 
 identidad:
-  nombre: "Nombre Asesores"                # PROVISIONAL
-  razonSocial: "Nombre Asesores, S.L."     # PROVISIONAL
+  nombre: "Asesoría Sando"
+  razonSocial: "Asesoría Sando"           # PENDIENTE: razón social exacta (p. ej. "..., S.L.")
   cif: "B00000000"                         # PROVISIONAL
-  anioFundacion: 2004                      # PROVISIONAL
+  anioFundacion: 1993
   colegiaciones:                           # PROVISIONAL
     - "Colegio de Economistas"
     - "Colegio de Graduados Sociales"
@@ -77,8 +77,9 @@ precios: ""                                # PENDIENTE (opcional): "desde X €/
 
 Esta lista indica lo que falta para que la web esté lista para publicarse:
 
-- [ ] Nombre comercial, razón social y CIF
-- [ ] Año de fundación y colegiaciones (con número de colegiado)
+- [x] Nombre comercial (Asesoría Sando) y año de fundación (1993)
+- [ ] Razón social y CIF
+- [ ] Colegiaciones (con número de colegiado)
 - [ ] Dirección, teléfono, WhatsApp, email y horario
 - [ ] Redes sociales y enlace a la ficha de Google
 - [ ] Qué incluye cada servicio (carpeta `contenido/servicios`)
@@ -86,7 +87,7 @@ Esta lista indica lo que falta para que la web esté lista para publicarse:
 - [ ] Equipo (nombre, cargo, una línea y foto)
 - [ ] Opiniones reales de clientes
 - [ ] Cifras de confianza (número de clientes, valoración)
-- [ ] Colores o logo de la marca
+- [x] Logotipo (vectorizado a partir de la imagen de Facebook; mejor si tenéis el archivo original)
 - [ ] Respuestas a las preguntas frecuentes (archivo `contenido/preguntas-frecuentes.yml`)
-- [ ] Logotipo y fotos (carpeta `public/imagenes`)
+- [ ] Fotos (carpeta `public/imagenes`)
 - [ ] Revisar y aprobar los artículos de ejemplo del blog (están en borrador)
