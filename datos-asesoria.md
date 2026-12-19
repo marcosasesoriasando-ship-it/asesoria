@@ -12,8 +12,11 @@
 modoBorrador: true
 
 estilo:
-  # Paleta de colores de toda la web: "marino" (azul marino + dorado) o "petroleo" (verde petróleo + blanco)
-  paleta: "marino"
+  # Paleta de colores de toda la web:
+  #   "sando"    = colores del logotipo (negro + gris + blanco)  ← recomendada
+  #   "marino"   = azul marino + dorado
+  #   "petroleo" = verde petróleo + blanco
+  paleta: "sando"
   # Logotipo: vacío = se usa el logotipo de Asesoría Sando ya integrado en la web
   # (public/imagenes/logo-sando.svg). Solo rellénalo para sustituirlo por otra imagen.
   logo: ""

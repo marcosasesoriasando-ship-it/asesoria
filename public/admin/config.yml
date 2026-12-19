@@ -85,7 +85,7 @@ collections:
             label: Estilo
             widget: object
             fields:
-              - { name: paleta, label: Colores de la web, widget: select, options: [{ label: "Azul marino + dorado", value: marino }, { label: "Verde petróleo + blanco", value: petroleo }] }
+              - { name: paleta, label: Colores de la web, widget: select, options: [{ label: "Colores del logotipo (negro + gris)", value: sando }, { label: "Azul marino + dorado", value: marino }, { label: "Verde petróleo + blanco", value: petroleo }] }
               - { name: logo, label: "Otro logotipo (vacío = logotipo de Asesoría Sando)", widget: image, required: false }
           - name: cita
             label: Cita online

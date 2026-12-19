@@ -36,6 +36,29 @@
   --container: 1180px;
 }
 
+/* ---- Paleta 3: colores del logotipo Sando, negro + gris + blanco (paleta: "sando") ---- */
+[data-paleta="sando"] {
+  --brand-950: #0b0b0b;
+  --brand-900: #151515;
+  --brand-800: #202020;
+  --brand-700: #303030;
+  --brand-rgb: 70 70 70;
+  --accent-400: #cfcfcf;   /* gris claro sobre fondo negro */
+  --accent-500: #b4b4b4;   /* gris del fondo del logotipo (botones) */
+  --accent-700: #5c5c5c;   /* gris oscuro, legible sobre blanco */
+  --accent-rgb: 180 180 180;
+  --soft: #f3f3f2;
+  --soft-2: #e8e8e7;
+  --tint: #ededec;
+  --on-dark: #d2d2d2;
+  --on-dark-muted: #a8a8a8;
+  --on-dark-strong: #f0f0f0;
+  --ink: #141414;
+  --muted: #565656;
+  --line: #e2e2e0;
+  --focus: #707070;
+}
+
 /* ---- Paleta 2: verde petróleo + blanco (paleta: "petroleo") ---- */
 [data-paleta="petroleo"] {
   --brand-950: #04272a;
@@ -97,7 +120,7 @@ a { color: var(--brand-700); text-underline-offset: 3px; }
 a:hover { color: var(--accent-700); }
 
 :focus-visible {
-  outline: 3px solid var(--accent-500);
+  outline: 3px solid var(--focus, var(--accent-500));
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -213,3 +236,9 @@ textarea { min-height: 140px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-700); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .35); }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--brand-700); flex: none; margin-top: .2rem; }
 .req { color: #b3261e; }
+
+/* Paleta Sando: botón principal negro sobre fondo claro y gris (como el logotipo) sobre fondo oscuro */
+[data-paleta="sando"] .btn--accent { background: var(--brand-900); color: var(--white); }
+[data-paleta="sando"] .btn--accent:hover { background: var(--brand-700); color: var(--white); box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
+[data-paleta="sando"] :is(.hero, .section--dark, .page-hero, .cta-box) .btn--accent { background: var(--accent-500); color: var(--brand-950); }
+[data-paleta="sando"] :is(.hero, .section--dark, .page-hero, .cta-box) .btn--accent:hover { background: var(--accent-400); color: var(--brand-950); }

@@ -11,7 +11,8 @@ import { datos } from '../lib/datos';
 interface Props { title?: string; description: string; jsonLd?: object | object[]; noindex?: boolean; }
 const { title, description, jsonLd, noindex } = Astro.props;
 const nombre = datos.identidad.nombre;
-const paleta = datos.estilo?.paleta === 'petroleo' ? 'petroleo' : 'marino';
+const paletas: Record<string, string> = { sando: '#151515', marino: '#0b1f33', petroleo: '#073b40' };
+const paleta = datos.estilo?.paleta in paletas ? datos.estilo.paleta : 'sando';
 const fullTitle = title ? `${title} | ${nombre}` : `${nombre} | Asesoría fiscal, contable y laboral en ${datos.contacto.ciudad}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content={paleta === 'petroleo' ? '#073b40' : '#0b1f33'} />
+    <meta name="theme-color" content={paletas[paleta]} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />

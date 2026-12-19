@@ -36,7 +36,7 @@ Es una página privada desde la que puedes cambiar textos, servicios, preguntas 
 ### Cambiar los colores o poner el logo
 
 En *Datos y ajustes → Datos de la asesoría → Estilo*:
-- **Colores de la web**: elige «Azul marino + dorado» o «Verde petróleo + blanco».
+- **Colores de la web**: «Colores del logotipo (negro + gris)», «Azul marino + dorado» o «Verde petróleo + blanco».
 - **Logotipo**: sube la imagen. Si lo dejas vacío, se muestra el nombre como logotipo provisional.
 
 ### Añadir Calendly más adelante
