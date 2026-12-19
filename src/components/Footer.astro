@@ -1,5 +1,6 @@
 ---
-import { datos, telHref } from '../lib/datos';
+import { datos, telHref, getServicios } from '../lib/datos';
+const servicios = await getServicios();
 const c = datos.contacto;
 const id = datos.identidad;
 const year = new Date().getFullYear();
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
     <div class="col">
       <h2>Servicios</h2>
       <ul class="plain">
-        {datos.servicios.map((s: any) => <li><a href={`/servicios#${s.id}`}>{s.nombre}</a></li>)}
+        {servicios.map((s) => <li><a href={`/servicios/${s.id}`}>{s.data.nombre}</a></li>)}
       </ul>
     </div>
   </div>
@@ -46,13 +47,13 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { background: var(--navy-950); color: #aebccb; font-size: .95rem; padding-top: 4.5rem; }
+  .site-footer { background: var(--brand-950); color: var(--on-dark-muted); font-size: .95rem; padding-top: 4.5rem; }
   .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
   .brand { font: 500 1.5rem/1.2 var(--font-serif); color: var(--white); margin-bottom: .8rem; }
-  h2 { font: 600 .8rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 1.1rem; }
+  h2 { font: 600 .8rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-400); margin-bottom: 1.1rem; }
   address { font-style: normal; line-height: 1.9; }
-  a { color: #dbe3ec; text-decoration: none; }
-  a:hover { color: var(--gold-400); text-decoration: underline; }
+  a { color: var(--on-dark-strong); text-decoration: none; }
+  a:hover { color: var(--accent-400); text-decoration: underline; }
   .plain, .social { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
   .social { display: flex; gap: 1rem; margin-top: 1rem; }
   .legal {

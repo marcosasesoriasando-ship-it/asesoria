@@ -1,0 +1,29 @@
+---
+import { datos, telHref } from '../lib/datos';
+const { titulo = '¿Hablamos de tu caso?', texto = 'Primera consulta sin compromiso. Cuéntanos qué necesitas y te proponemos la mejor solución.' } = Astro.props;
+const c = datos.contacto;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container cta-box">
+    <div>
+      <h2 id="cta-title">{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--accent" href="/contacto#cita">Pedir cita</a>
+      <a class="btn btn--ghost-light" href={telHref(c.telefono)}>Llamar al {c.telefono}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: 0 clamp(4rem, 9vw, 7rem); }
+  .cta-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    background: linear-gradient(120deg, var(--brand-900), var(--brand-700));
+    color: var(--on-dark); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem);
+  }
+  .cta-box h2 { color: var(--white); }
+  .cta-box p { margin: 0; max-width: 34em; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+  @media (max-width: 720px) { .cta-actions .btn { width: 100%; } }
+</style>

@@ -1,0 +1,182 @@
+# Configuración del panel de edición (Decap CMS).
+# Se entra en  https://TU-DOMINIO/admin  con la cuenta de GitHub.
+
+backend:
+  name: github
+  repo: marcosasesoriasando-ship-it/asesoria
+  branch: main
+  commit_messages:
+    create: "Crear {{collection}} «{{slug}}»"
+    update: "Actualizar {{collection}} «{{slug}}»"
+    delete: "Borrar {{collection}} «{{slug}}»"
+    uploadMedia: "Subir imagen «{{path}}»"
+    deleteMedia: "Borrar imagen «{{path}}»"
+
+locale: es
+site_url: https://www.example.com      # PENDIENTE: cambiar por el dominio
+display_url: https://www.example.com
+logo_url: /favicon.svg
+
+media_folder: public/imagenes
+public_folder: /imagenes
+
+collections:
+  # ======================= ARTÍCULOS DEL BLOG =======================
+  - name: blog
+    label: Artículos del blog
+    label_singular: artículo
+    description: "Los artículos marcados como «Borrador» no se publican."
+    folder: contenido/blog
+    create: true
+    slug: "{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} · {{fecha}} {{borrador}}"
+    sortable_fields: [fecha, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: descripcion, label: "Resumen (aparece en Google y en la lista del blog)", widget: text }
+      - { name: fecha, label: Fecha, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { name: categoria, label: Categoría, widget: select, options: [Autónomos, Empresas, Particulares, Laboral, Novedades], default: Novedades }
+      - { name: borrador, label: "Borrador (no publicar todavía)", widget: boolean, default: true, hint: "Desmárcalo cuando el artículo esté revisado y quieras publicarlo." }
+      - { name: imagen, label: "Imagen (opcional)", widget: image, required: false }
+      - { name: body, label: Texto del artículo, widget: markdown }
+
+  # ======================= SERVICIOS =======================
+  - name: servicios
+    label: Servicios
+    label_singular: servicio
+    description: "Cada servicio tiene su propia página en la web."
+    folder: contenido/servicios
+    create: true
+    slug: "{{slug}}"
+    identifier_field: nombre
+    summary: "{{orden}}. {{nombre}}"
+    sortable_fields: [orden, nombre]
+    fields:
+      - { name: nombre, label: Nombre del servicio, widget: string }
+      - { name: orden, label: "Orden en el que aparece (1 = primero)", widget: number, value_type: int, default: 99 }
+      - { name: icono, label: Icono, widget: select, options: [fiscal, contable, laboral, mercantil, consultoria, particulares] }
+      - { name: resumen, label: "Resumen corto (tarjeta de la portada)", widget: text }
+      - { name: tituloSeo, label: "Título para Google (sin la ciudad, se añade sola)", widget: string }
+      - { name: descripcionSeo, label: "Descripción para Google (unas 150-160 letras)", widget: text }
+      - { name: incluye, label: Qué incluye, widget: list, field: { name: punto, label: Punto, widget: string } }
+      - { name: paraQuien, label: Para quién, widget: list, field: { name: tipo, label: Tipo de cliente, widget: string } }
+      - name: preguntas
+        label: Preguntas frecuentes de este servicio
+        widget: list
+        required: false
+        summary: "{{fields.pregunta}}"
+        fields:
+          - { name: pregunta, label: Pregunta, widget: string }
+          - { name: respuesta, label: Respuesta, widget: text }
+      - { name: body, label: Texto de presentación, widget: markdown }
+
+  # ======================= AJUSTES GENERALES =======================
+  - name: ajustes
+    label: Datos y ajustes
+    editor: { preview: false }
+    files:
+      - name: datos
+        label: Datos de la asesoría
+        file: datos-asesoria.md
+        fields:
+          - { name: modoBorrador, label: "Modo borrador (aviso amarillo y web oculta a Google)", widget: boolean, hint: "Desmárcalo cuando todos los datos sean reales y la web esté lista para publicarse." }
+          - name: estilo
+            label: Estilo
+            widget: object
+            fields:
+              - { name: paleta, label: Colores de la web, widget: select, options: [{ label: "Azul marino + dorado", value: marino }, { label: "Verde petróleo + blanco", value: petroleo }] }
+              - { name: logo, label: "Logotipo (si está vacío se usa el nombre)", widget: image, required: false }
+          - name: cita
+            label: Cita online
+            widget: object
+            fields:
+              - { name: calendlyUrl, label: "Enlace de Calendly (opcional)", widget: string, required: false, hint: "Ejemplo: https://calendly.com/tu-asesoria/30min. Si lo dejas vacío solo aparece el formulario." }
+          - name: identidad
+            label: Identidad
+            widget: object
+            fields:
+              - { name: nombre, label: Nombre comercial, widget: string }
+              - { name: razonSocial, label: Razón social, widget: string }
+              - { name: cif, label: CIF, widget: string }
+              - { name: anioFundacion, label: Año de fundación, widget: number, value_type: int }
+              - { name: colegiaciones, label: Colegiaciones y asociaciones, widget: list, field: { name: nombre, label: Nombre, widget: string } }
+              - { name: eslogan, label: Eslogan, widget: string, required: false }
+          - name: contacto
+            label: Contacto
+            widget: object
+            fields:
+              - { name: direccion, label: Dirección (calle, número, piso), widget: string }
+              - { name: codigoPostal, label: Código postal, widget: string }
+              - { name: ciudad, label: Ciudad, widget: string }
+              - { name: provincia, label: Provincia, widget: string }
+              - { name: telefono, label: Teléfono, widget: string }
+              - { name: whatsapp, label: WhatsApp, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: horario, label: Horario, widget: list, field: { name: linea, label: Línea, widget: string } }
+              - { name: fichaGoogle, label: Enlace a la ficha de Google, widget: string, required: false }
+              - name: redes
+                label: Redes sociales
+                widget: object
+                fields:
+                  - { name: linkedin, label: LinkedIn, widget: string, required: false }
+                  - { name: instagram, label: Instagram, widget: string, required: false }
+          - name: cifras
+            label: Cifras de confianza
+            widget: object
+            fields:
+              - { name: clientes, label: "Número de clientes (p. ej. +350)", widget: string }
+              - { name: valoracionGoogle, label: "Valoración en Google (p. ej. 4,9)", widget: string }
+          - name: clientes
+            label: Clientes
+            widget: object
+            fields:
+              - { name: tipos, label: Tipos de cliente, widget: list, field: { name: tipo, label: Tipo, widget: string } }
+              - { name: sectores, label: Sectores, widget: list, field: { name: sector, label: Sector, widget: string } }
+          - name: opiniones
+            label: Opiniones de clientes
+            widget: list
+            summary: "{{fields.autor}}"
+            fields:
+              - { name: texto, label: Opinión, widget: text }
+              - { name: autor, label: "Nombre (p. ej. Laura M.)", widget: string }
+              - { name: tipo, label: "Descripción (p. ej. Autónoma, diseño gráfico)", widget: string }
+          - name: equipo
+            label: Equipo
+            widget: list
+            required: false
+            summary: "{{fields.nombre}}"
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: cargo, label: Cargo, widget: string }
+              - { name: descripcion, label: Una línea sobre la persona, widget: text }
+              - { name: foto, label: Foto, widget: image, required: false }
+          - { name: precios, label: "Precios orientativos (opcional)", widget: string, required: false }
+          - { name: body, label: "Notas internas (lista de datos por completar, no se muestra en la web)", widget: markdown, required: false }
+
+      - name: faq
+        label: Preguntas frecuentes (web y chatbot)
+        file: contenido/preguntas-frecuentes.yml
+        fields:
+          - name: preguntas
+            label: Preguntas
+            widget: list
+            summary: "{{fields.pregunta}}"
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string }
+              - { name: respuesta, label: Respuesta, widget: text }
+
+      - name: calendario
+        label: Calendario fiscal
+        file: src/data/calendario-fiscal.json
+        fields:
+          - { name: _nota, label: Nota, widget: hidden }
+          - name: plazos
+            label: Plazos
+            widget: list
+            summary: "{{fields.fecha}} · {{fields.titulo}}"
+            fields:
+              - { name: fecha, label: Último día del plazo, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { name: titulo, label: Qué hay que presentar, widget: string }
+              - { name: modelos, label: Modelos, widget: string }
+              - { name: para, label: A quién afecta, widget: string }

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import CtaBanda from '../../components/CtaBanda.astro';
+import { getArticulos, fechaLarga } from '../../lib/datos';
+const articulos = await getArticulos();
+---
+<Base title="Blog y novedades fiscales" description="Novedades fiscales, laborales y contables explicadas con claridad para autónomos, pymes y particulares.">
+  <CabeceraPagina
+    titulo="Novedades fiscales y consejos prácticos"
+    antetitulo="Blog"
+    intro="Te contamos los cambios que te afectan y respondemos a las dudas más habituales, sin tecnicismos."
+    migas={[{ label: 'Blog' }]}
+  />
+  <section class="section">
+    <div class="container">
+      {articulos.length === 0 ? (
+        <p class="empty">Muy pronto publicaremos nuestros primeros artículos.</p>
+      ) : (
+        <ul class="posts">
+          {articulos.map(({ id, data: a }) => (
+            <li>
+              <article>
+                <p class="meta">
+                  {a.borrador && <span class="draft">Borrador</span>}
+                  <span>{a.categoria}</span> · <time datetime={a.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.fecha)}</time>
+                </p>
+                <h2><a href={`/blog/${id}`}>{a.titulo}</a></h2>
+                <p>{a.descripcion}</p>
+                <span class="link-arrow" aria-hidden="true">Leer artículo</span>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <CtaBanda />
+</Base>
+<style>
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  article { position: relative; height: 100%; display: flex; flex-direction: column; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .25s, box-shadow .25s, transform .25s; }
+  article:hover { border-color: var(--accent-400); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  article:focus-within { border-color: var(--accent-500); }
+  h2 { font-size: 1.35rem; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  article > p:not(.meta) { color: var(--muted); flex: 1; }
+  .meta { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .draft { background: #fff4cc; color: #5c4a00; border: 1px solid #f0dc8a; font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 6px; }
+  .empty { color: var(--muted); font-size: 1.1rem; }
+  @media (max-width: 980px) { .posts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .posts { grid-template-columns: 1fr; } }
+</style>

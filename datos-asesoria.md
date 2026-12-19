@@ -11,6 +11,18 @@
 
 modoBorrador: true
 
+estilo:
+  # Paleta de colores de toda la web: "marino" (azul marino + dorado) o "petroleo" (verde petróleo + blanco)
+  paleta: "marino"
+  # Logotipo: déjalo vacío para usar el logotipo provisional con el nombre.
+  # Cuando lo tengáis, súbelo a la carpeta public/imagenes y pon aquí su ruta, p. ej. "/imagenes/logo.svg"
+  logo: ""
+
+cita:
+  # Para añadir Calendly más adelante, pega aquí tu enlace (p. ej. "https://calendly.com/tu-asesoria/30min").
+  # Si está vacío, solo se muestra el formulario de cita.
+  calendlyUrl: ""
+
 identidad:
   nombre: "Nombre Asesores"                # PROVISIONAL
   razonSocial: "Nombre Asesores, S.L."     # PROVISIONAL
@@ -42,26 +54,6 @@ cifras:                                    # PROVISIONAL (datos de confianza del
   clientes: "+350"
   valoracionGoogle: "4,9"
 
-servicios:                                 # PROVISIONAL: textos de ejemplo
-  - id: fiscal
-    nombre: "Asesoría fiscal"
-    resumen: "IVA, IRPF, Impuesto de Sociedades y planificación fiscal para pagar lo justo, sin sustos."
-  - id: contable
-    nombre: "Contabilidad"
-    resumen: "Llevanza de la contabilidad, libros oficiales y cuentas claras para decidir con datos."
-  - id: laboral
-    nombre: "Laboral y nóminas"
-    resumen: "Nóminas, contratos, altas y bajas en la Seguridad Social y relación con la plantilla."
-  - id: mercantil
-    nombre: "Mercantil y sociedades"
-    resumen: "Constitución de sociedades, cuentas anuales, actas y trámites en el Registro Mercantil."
-  - id: consultoria
-    nombre: "Consultoría económica"
-    resumen: "Planes de viabilidad, financiación, subvenciones y acompañamiento en el crecimiento."
-  - id: particulares
-    nombre: "Particulares"
-    resumen: "Declaración de la renta, herencias, donaciones y compraventa de vivienda."
-
 clientes:                                  # PROVISIONAL
   tipos: ["Autónomos", "Pymes", "Particulares"]
   sectores: ["Hostelería", "Comercio", "Construcción", "Profesionales liberales", "Tecnología"]
@@ -89,11 +81,12 @@ Esta lista indica lo que falta para que la web esté lista para publicarse:
 - [ ] Año de fundación y colegiaciones (con número de colegiado)
 - [ ] Dirección, teléfono, WhatsApp, email y horario
 - [ ] Redes sociales y enlace a la ficha de Google
-- [ ] Qué incluye cada servicio
+- [ ] Qué incluye cada servicio (carpeta `contenido/servicios`)
 - [ ] Tipos de clientes y sectores
 - [ ] Equipo (nombre, cargo, una línea y foto)
 - [ ] Opiniones reales de clientes
 - [ ] Cifras de confianza (número de clientes, valoración)
 - [ ] Colores o logo de la marca
-- [ ] Respuestas a las preguntas frecuentes (archivo `contenido/preguntas-frecuentes.md`)
-- [ ] Fotos (carpeta `imagenes`)
+- [ ] Respuestas a las preguntas frecuentes (archivo `contenido/preguntas-frecuentes.yml`)
+- [ ] Logotipo y fotos (carpeta `public/imagenes`)
+- [ ] Revisar y aprobar los artículos de ejemplo del blog (están en borrador)

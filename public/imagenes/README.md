@@ -1,6 +1,6 @@
 # Imágenes
 
-Pon aquí las fotos de la asesoría (logo, oficina, equipo...).
+Pon aquí las fotos de la asesoría (logo, oficina, equipo...). También se pueden subir desde el panel de edición (/admin).
 Mientras no haya fotos, la web usa ilustraciones provisionales.
 
 Recomendaciones:

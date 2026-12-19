@@ -4,16 +4,19 @@ const nav = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/nosotros', label: 'Quiénes somos' },
   { href: '/calendario-fiscal', label: 'Calendario fiscal' },
-  { href: '/blog', label: 'Novedades' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
 ];
 const nombre: string = datos.identidad.nombre;
+const logo: string = datos.estilo?.logo || '';
+const palabras = nombre.split(' ');
 ---
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label={`${nombre}, ir al inicio`}>
-      <span class="mark" aria-hidden="true">{nombre.charAt(0)}</span>
-      <span class="name">{nombre}</span>
+      {logo
+        ? <img src={logo} alt="" height="44" />
+        : <span class="wordmark" aria-hidden="true">{palabras[0]}{palabras.length > 1 && <em> {palabras.slice(1).join(' ')}</em>}</span>}
     </a>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
@@ -27,7 +30,7 @@ const nombre: string = datos.identidad.nombre;
       </ul>
       <div class="nav-cta">
         <a class="tel" href={telHref(datos.contacto.telefono)}>{datos.contacto.telefono}</a>
-        <a class="btn btn--gold" href="/contacto#cita">Pedir cita</a>
+        <a class="btn btn--accent" href="/contacto#cita">Pedir cita</a>
       </div>
     </nav>
   </div>
@@ -59,25 +62,23 @@ const nombre: string = datos.identidad.nombre;
   .site-header.is-scrolled { border-color: var(--line); box-shadow: var(--shadow-sm); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 1.5rem; }
 
-  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--navy-900); }
-  .mark {
-    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
-    background: var(--navy-900); color: var(--gold-400);
-    font: 600 1.35rem/1 var(--font-serif);
-  }
-  .name { font: 500 1.3rem/1 var(--font-serif); letter-spacing: -.01em; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--brand-900); }
+  .brand img { height: 44px; width: auto; }
+  /* Logotipo provisional: solo el nombre, con la segunda palabra en el color de acento */
+  .wordmark { font: 600 1.45rem/1 var(--font-serif); letter-spacing: -.02em; color: var(--brand-900); white-space: nowrap; }
+  .wordmark em { font-style: italic; font-weight: 400; color: var(--accent-700); }
 
   .nav { display: flex; align-items: center; gap: 2rem; }
   .nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
   .nav ul a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .975rem; }
-  .nav ul a:hover { color: var(--gold-700); }
+  .nav ul a:hover { color: var(--accent-700); }
   .nav-cta { display: flex; align-items: center; gap: 1.1rem; }
-  .tel { font-weight: 600; font-size: .95rem; color: var(--navy-900); text-decoration: none; white-space: nowrap; }
+  .tel { font-weight: 600; font-size: .95rem; color: var(--brand-900); text-decoration: none; white-space: nowrap; }
   .nav-cta .btn { min-height: 44px; padding: .65rem 1.25rem; }
 
   .menu-toggle {
     display: none; width: 48px; height: 48px; border: 0; background: transparent; cursor: pointer;
-    border-radius: 10px; color: var(--navy-900);
+    border-radius: 10px; color: var(--brand-900);
   }
   .burger, .burger::before, .burger::after {
     display: block; width: 24px; height: 2px; background: currentColor; border-radius: 2px;
@@ -99,15 +100,15 @@ const nombre: string = datos.identidad.nombre;
     .nav {
       position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 76px); background: var(--white);
       flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 1.25rem 2rem;
-      transform: translateX(100%); visibility: hidden;
-      transition: transform .3s ease, visibility .3s;
+      opacity: 0; transform: translateY(-8px); visibility: hidden;
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
       overflow-y: auto;
     }
-    .is-open .nav { transform: none; visibility: visible; }
+    .is-open .nav { opacity: 1; transform: none; visibility: visible; }
     .nav ul { flex-direction: column; gap: 0; }
     .nav ul a { display: block; padding: 1rem .25rem; font-size: 1.2rem; border-bottom: 1px solid var(--line); }
     .nav-cta { flex-direction: column; align-items: stretch; margin-top: 1.5rem; }
-    .tel { display: block; text-align: center; padding: .8rem; border: 1.5px solid var(--navy-900); border-radius: 999px; }
+    .tel { display: block; text-align: center; padding: .8rem; border: 1.5px solid var(--brand-900); border-radius: 999px; }
     .nav-cta .btn { min-height: 52px; }
   }
 </style>

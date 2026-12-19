@@ -1,0 +1,15 @@
+# Preguntas frecuentes: se usan en la web y en el chatbot.
+# Lo más fácil es editarlas desde el panel (/admin). Respuestas PROVISIONALES: revisarlas.
+preguntas:
+  - pregunta: "¿Qué documentos necesito para hacer la renta?"
+    respuesta: "DNI, referencia catastral de tus inmuebles, certificados de retenciones de tu empresa o del paro, datos de cuentas bancarias, gastos deducibles (alquiler, aportaciones a planes de pensiones, donativos) y la declaración del año anterior. Te enviamos una lista personalizada al pedir cita."
+  - pregunta: "¿Cuándo hay que presentar el IVA trimestral?"
+    respuesta: "Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero (cuarto trimestre). Nosotros te avisamos con antelación y lo presentamos por ti."
+  - pregunta: "¿Cuánto cuesta llevar la contabilidad de un autónomo?"
+    respuesta: "Depende del volumen de facturas y de los impuestos que presentes. Te damos un presupuesto cerrado y sin compromiso tras una primera conversación."
+  - pregunta: "¿Puedo cambiarme de asesoría a mitad de año?"
+    respuesta: "Sí. Nos encargamos de pedir la documentación a tu asesoría anterior y de que el cambio sea transparente para ti, sin perder ningún plazo."
+  - pregunta: "¿Hacéis las gestiones online o hay que ir a la oficina?"
+    respuesta: "Las dos cosas. Puedes enviarnos la documentación por correo o WhatsApp y hacer reuniones por videollamada, o venir a la oficina cuando lo prefieras."
+  - pregunta: "¿Cómo pido cita?"
+    respuesta: "Desde el botón «Pedir cita» de la web, por teléfono, por WhatsApp o por email. Te respondemos en menos de 24 horas laborables."

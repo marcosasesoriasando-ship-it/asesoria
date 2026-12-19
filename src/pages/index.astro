@@ -1,20 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { datos, anios, faqs, waHref, telHref } from '../lib/datos';
+import { datos, anios, faqs, waHref, telHref, getServicios } from '../lib/datos';
+import Icono from '../components/Icono.astro';
+import CtaBanda from '../components/CtaBanda.astro';
 import calendario from '../data/calendario-fiscal.json';
 
 const c = datos.contacto;
 const id = datos.identidad;
 
-// Iconos de línea para los servicios (se pueden cambiar sin tocar nada más)
-const iconos: Record<string, string> = {
-  fiscal: '<path d="M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01"/><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/>',
-  contable: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>',
-  laboral: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20c-.4-2.4-1.6-4.1-3.4-5"/>',
-  mercantil: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
-  consultoria: '<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',
-  particulares: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
-};
+const servicios = await getServicios();
 
 const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
 const plazos = calendario.plazos.map((p) => {
@@ -41,7 +35,7 @@ const jsonLd = {
   },
   areaServed: c.ciudad,
   priceRange: '€€',
-  knowsAbout: datos.servicios.map((s: any) => s.nombre),
+  knowsAbout: servicios.map((s) => s.data.nombre),
   sameAs: [c.fichaGoogle, c.redes?.linkedin, c.redes?.instagram].filter(Boolean),
 };
 ---
@@ -60,7 +54,7 @@ const jsonLd = {
           Te lo explicamos con claridad, cumplimos cada plazo y te atendemos en la oficina o desde el móvil.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--gold" href="/contacto#cita">
+          <a class="btn btn--accent" href="/contacto#cita">
             Pedir cita
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -122,14 +116,14 @@ const jsonLd = {
         <p>Un equipo que conoce tu situación de principio a fin: sin intermediarios y sin tener que repetir las cosas dos veces.</p>
       </div>
       <ul class="services">
-        {datos.servicios.map((s: any) => (
+        {servicios.map(({ id: sid, data: s }) => (
           <li class="service">
             <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={iconos[s.id] ?? iconos.fiscal} />
+              <Icono nombre={s.icono} />
             </span>
             <h3>{s.nombre}</h3>
             <p>{s.resumen}</p>
-            <a class="link-arrow" href={`/servicios#${s.id}`}>Más información<span class="visually-hidden"> sobre {s.nombre}</span></a>
+            <a class="link-arrow" href={`/servicios/${sid}`}>Más información<span class="visually-hidden"> sobre {s.nombre}</span></a>
           </li>
         ))}
       </ul>
@@ -137,7 +131,7 @@ const jsonLd = {
   </section>
 
   <!-- ===================== POR QUÉ NOSOTROS ===================== -->
-  <section class="section section--ivory" aria-labelledby="porque-title">
+  <section class="section section--soft" aria-labelledby="porque-title">
     <div class="container why">
       <div>
         <p class="eyebrow">Por qué elegirnos</p>
@@ -169,7 +163,7 @@ const jsonLd = {
           <li><span>2</span><div><strong>Estudiamos tu caso</strong><p>Analizamos tu situación y te proponemos un presupuesto cerrado.</p></div></li>
           <li><span>3</span><div><strong>Nos ocupamos de todo</strong><p>Si cambias de asesoría, gestionamos el traspaso por ti.</p></div></li>
         </ol>
-        <a class="btn btn--navy" href="/contacto#cita">Pedir cita</a>
+        <a class="btn btn--primary" href="/contacto#cita">Pedir cita</a>
       </div>
     </div>
   </section>
@@ -199,7 +193,7 @@ const jsonLd = {
   </section>
 
   <!-- ===================== CALENDARIO FISCAL ===================== -->
-  <section class="section section--ivory" aria-labelledby="cal-title">
+  <section class="section section--soft" aria-labelledby="cal-title">
     <div class="container cal">
       <div class="section-head">
         <p class="eyebrow">Calendario fiscal</p>
@@ -223,7 +217,7 @@ const jsonLd = {
   </section>
 
   <!-- ===================== OPINIONES ===================== -->
-  <section class="section section--navy" aria-labelledby="opiniones-title">
+  <section class="section section--dark" aria-labelledby="opiniones-title">
     <div class="container">
       <div class="section-head section-head--center">
         <p class="eyebrow">Opiniones</p>
@@ -263,19 +257,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- ===================== LLAMADA A LA ACCIÓN ===================== -->
-  <section class="cta" aria-labelledby="cta-title">
-    <div class="container cta-box">
-      <div>
-        <h2 id="cta-title">¿Hablamos de tu caso?</h2>
-        <p>Primera consulta sin compromiso. Cuéntanos qué necesitas y te proponemos la mejor solución.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn--gold" href="/contacto#cita">Pedir cita</a>
-        <a class="btn btn--ghost-light" href={telHref(c.telefono)}>Llamar al {c.telefono}</a>
-      </div>
-    </div>
-  </section>
+  <CtaBanda />
 </Base>
 
 <script>
@@ -304,10 +286,10 @@ const jsonLd = {
   .hero {
     position: relative; overflow: hidden;
     background:
-      radial-gradient(900px 500px at 85% 10%, rgba(192,154,95,.18), transparent 60%),
-      radial-gradient(700px 500px at 0% 100%, rgba(27,65,102,.7), transparent 60%),
-      var(--navy-900);
-    color: #c9d4df;
+      radial-gradient(900px 500px at 85% 10%, rgb(var(--accent-rgb) / .18), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgb(var(--brand-rgb) / .7), transparent 60%),
+      var(--brand-900);
+    color: var(--on-dark);
     padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
   }
   .hero::before {
@@ -319,12 +301,12 @@ const jsonLd = {
   }
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
   .hero h1 { color: var(--white); }
-  .hero h1 em { font-style: italic; color: var(--gold-400); }
+  .hero h1 em { font-style: italic; color: var(--accent-400); }
   .lead { font-size: clamp(1.075rem, 1.6vw, 1.25rem); max-width: 37em; margin-bottom: 2rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2.5rem; }
-  .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 0; font-size: .9rem; color: #aebccb; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 0; font-size: .9rem; color: var(--on-dark-muted); }
   .hero-badges li { display: flex; align-items: center; gap: .45rem; }
-  .hero-badges svg { width: 16px; height: 16px; color: var(--gold-400); }
+  .hero-badges svg { width: 16px; height: 16px; color: var(--accent-400); }
 
   .hero-card {
     position: relative;
@@ -333,7 +315,7 @@ const jsonLd = {
     box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
   }
   .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-  .card-head p { margin: 0; font: 500 1.2rem/1.2 var(--font-serif); color: var(--navy-900); }
+  .card-head p { margin: 0; font: 500 1.2rem/1.2 var(--font-serif); color: var(--brand-900); }
   .live { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; color: #1a7a45; background: #e7f6ee; padding: .3rem .65rem; border-radius: 999px; }
   .live span { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
@@ -341,17 +323,17 @@ const jsonLd = {
   .deadlines { list-style: none; margin: 0 0 1rem; padding: 0; }
   .deadlines li { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--line); }
   .deadlines li:first-child { border-top: 0; }
-  .date { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--ivory); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); line-height: 1.1; }
-  .date b { font: 600 1.35rem/1 var(--font-serif); color: var(--navy-900); letter-spacing: 0; }
+  .date { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--soft); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); line-height: 1.1; }
+  .date b { font: 600 1.35rem/1 var(--font-serif); color: var(--brand-900); letter-spacing: 0; }
   .what strong { display: block; font-size: .93rem; font-weight: 600; line-height: 1.35; }
   .what small { color: var(--muted); font-size: .82rem; }
-  .left { font-size: .78rem; font-weight: 600; color: var(--navy-700); background: #eaf0f6; padding: .3rem .6rem; border-radius: 999px; white-space: nowrap; }
+  .left { font-size: .78rem; font-weight: 600; color: var(--brand-700); background: var(--tint); padding: .3rem .6rem; border-radius: 999px; white-space: nowrap; }
   .left.soon { color: #8a3b12; background: #fdeee4; }
   .card-link { font-size: .9rem; font-weight: 600; text-decoration: none; }
   .chip {
     position: absolute; left: -1.5rem; bottom: -1.4rem;
     display: flex; align-items: center; gap: .5rem;
-    background: var(--gold-500); color: var(--navy-950);
+    background: var(--accent-500); color: var(--brand-950);
     font-size: .85rem; font-weight: 600; padding: .65rem 1rem; border-radius: 999px;
     box-shadow: var(--shadow-md);
   }
@@ -362,43 +344,31 @@ const jsonLd = {
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
   .stats-grid li { padding: 2.2rem 1rem; text-align: center; border-left: 1px solid var(--line); }
   .stats-grid li:first-child { border-left: 0; }
-  .stats-grid strong { display: block; font: 500 clamp(2rem, 4vw, 2.75rem)/1 var(--font-serif); color: var(--navy-900); margin-bottom: .45rem; }
+  .stats-grid strong { display: block; font: 500 clamp(2rem, 4vw, 2.75rem)/1 var(--font-serif); color: var(--brand-900); margin-bottom: .45rem; }
   .stats-grid small { font-size: .5em; color: var(--muted); }
   .stats-grid span { color: var(--muted); font-size: .95rem; }
-
-  /* ---------- Servicios ---------- */
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-  .service {
-    display: flex; flex-direction: column;
-    padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--white); transition: border-color .25s, box-shadow .25s, transform .25s;
-  }
-  .service:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-  .service .icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--ivory); color: var(--gold-700); margin-bottom: 1.4rem; }
-  .service .icon svg { width: 26px; height: 26px; }
-  .service p { color: var(--muted); flex: 1; }
 
   /* ---------- Por qué ---------- */
   .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .muted { color: var(--muted); font-size: 1.125rem; }
   .features { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.25rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .features li { padding-top: 1.25rem; border-top: 2px solid var(--gold-500); }
+  .features li { padding-top: 1.25rem; border-top: 2px solid var(--accent-500); }
   .features h3 { font-size: 1.15rem; margin-bottom: .4rem; }
   .features p { color: var(--muted); margin: 0; font-size: 1rem; }
   .steps-card { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.5rem); box-shadow: var(--shadow-md); }
-  .steps-title { font: 500 1.4rem/1.2 var(--font-serif); color: var(--navy-900); margin-bottom: 1.5rem; }
+  .steps-title { font: 500 1.4rem/1.2 var(--font-serif); color: var(--brand-900); margin-bottom: 1.5rem; }
   .steps { list-style: none; padding: 0; margin: 0 0 2rem; }
   .steps li { display: flex; gap: 1rem; padding-bottom: 1.5rem; position: relative; }
   .steps li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 1px; background: var(--line); }
-  .steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy-900); color: var(--gold-400); font: 600 1.05rem/1 var(--font-serif); }
-  .steps strong { display: block; color: var(--navy-900); margin: .45rem 0 .2rem; }
+  .steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-900); color: var(--accent-400); font: 600 1.05rem/1 var(--font-serif); }
+  .steps strong { display: block; color: var(--brand-900); margin: .45rem 0 .2rem; }
   .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
 
   /* ---------- Para quién ---------- */
   .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
-  .audience li { padding: 2.25rem; border-radius: var(--radius); background: var(--ivory); text-align: center; }
-  .audience li.featured { background: var(--navy-900); color: #c9d4df; }
-  .audience li.featured h3 { color: var(--gold-400); }
+  .audience li { padding: 2.25rem; border-radius: var(--radius); background: var(--soft); text-align: center; }
+  .audience li.featured { background: var(--brand-900); color: var(--on-dark); }
+  .audience li.featured h3 { color: var(--accent-400); }
   .audience h3 { font-size: 1.5rem; }
   .audience p { margin: 0; }
   .audience li:not(.featured) p { color: var(--muted); }
@@ -408,7 +378,7 @@ const jsonLd = {
   .cal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
   .cal-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; background: var(--white); padding: 1.15rem 1.35rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
   .cal-list li[hidden] { display: none; }
-  .cal-list time { display: grid; place-items: center; width: 62px; height: 66px; border-radius: 12px; background: var(--navy-900); color: var(--gold-400); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; line-height: 1.1; }
+  .cal-list time { display: grid; place-items: center; width: 62px; height: 66px; border-radius: 12px; background: var(--brand-900); color: var(--accent-400); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; line-height: 1.1; }
   .cal-list time b { font: 500 1.6rem/1 var(--font-serif); color: var(--white); letter-spacing: 0; }
   .cal-list h3 { font: 600 1.02rem/1.35 var(--font-sans); color: var(--ink); margin: 0 0 .2rem; letter-spacing: 0; }
   .cal-list p { margin: 0; color: var(--muted); font-size: .9rem; }
@@ -416,49 +386,27 @@ const jsonLd = {
   /* ---------- Opiniones ---------- */
   .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
   .reviews figure { margin: 0; height: 100%; display: flex; flex-direction: column; padding: 2rem; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
-  .stars { color: var(--gold-400); letter-spacing: .15em; margin-bottom: 1rem; }
+  .stars { color: var(--accent-400); letter-spacing: .15em; margin-bottom: 1rem; }
   .reviews blockquote { margin: 0 0 1.5rem; flex: 1; }
-  .reviews blockquote p { font: 400 1.12rem/1.6 var(--font-serif); color: #e6ecf2; margin: 0; }
+  .reviews blockquote p { font: 400 1.12rem/1.6 var(--font-serif); color: var(--on-dark-strong); margin: 0; }
   .reviews figcaption strong { display: block; color: var(--white); }
-  .reviews figcaption span { font-size: .9rem; color: #9fb0c1; }
+  .reviews figcaption span { font-size: .9rem; color: var(--on-dark-muted); }
 
   /* ---------- FAQ ---------- */
   .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .faq-list details { border-bottom: 1px solid var(--line); }
-  .faq-list details:first-child { border-top: 1px solid var(--line); }
-  .faq-list summary {
-    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
-    padding: 1.3rem 0; font-weight: 600; font-size: 1.07rem; color: var(--navy-900);
-  }
-  .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after { content: '+'; font: 300 1.6rem/1 var(--font-sans); color: var(--gold-700); transition: transform .2s; }
-  .faq-list details[open] summary::after { transform: rotate(45deg); }
-  .faq-list details p { color: var(--muted); padding-bottom: 1.3rem; margin: 0; }
-
-  /* ---------- CTA ---------- */
-  .cta { padding-bottom: clamp(4rem, 9vw, 7rem); }
-  .cta-box {
-    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    background: linear-gradient(120deg, var(--navy-900), var(--navy-700));
-    color: #c9d4df; border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem);
-  }
-  .cta-box h2 { color: var(--white); }
-  .cta-box p { margin: 0; max-width: 34em; }
-  .cta-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
-
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
     .hero-grid, .why, .cal, .faq { grid-template-columns: 1fr; }
     .hero-card { max-width: 520px; }
-    .services, .reviews { grid-template-columns: 1fr 1fr; }
+    .reviews { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 720px) {
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .stats-grid li:nth-child(3) { border-left: 0; }
     .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .services, .reviews, .audience, .features { grid-template-columns: 1fr; }
+    .reviews, .audience, .features { grid-template-columns: 1fr; }
     .chip { left: 1rem; }
-    .hero-actions .btn, .cta-actions .btn { width: 100%; }
+    .hero-actions .btn { width: 100%; }
     .cal-list li { grid-template-columns: auto 1fr; }
     .cal-list .left { grid-column: 2; justify-self: start; }
   }

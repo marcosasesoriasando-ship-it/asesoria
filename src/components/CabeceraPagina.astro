@@ -1,0 +1,37 @@
+---
+// Banda oscura del principio de cada página interior, con migas de pan.
+interface Props { titulo: string; antetitulo?: string; intro?: string; migas?: { href?: string; label: string }[]; }
+const { titulo, antetitulo, intro, migas = [] } = Astro.props;
+const todas = [{ href: '/', label: 'Inicio' }, ...migas];
+---
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Ruta de navegación" class="crumbs">
+      <ol>
+        {todas.map((m, i) => (
+          <li>{m.href && i < todas.length - 1 ? <a href={m.href}>{m.label}</a> : <span aria-current="page">{m.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    {antetitulo && <p class="eyebrow">{antetitulo}</p>}
+    <h1>{titulo}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero {
+    background:
+      radial-gradient(700px 380px at 90% 0%, rgb(var(--accent-rgb) / .16), transparent 60%),
+      var(--brand-900);
+    color: var(--on-dark);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
+  }
+  h1 { color: var(--white); font-size: clamp(2.1rem, 4.6vw, 3.3rem); max-width: 20em; }
+  .intro { font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 40em; margin: 0; }
+  .eyebrow { color: var(--accent-400); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 2rem; font-size: .875rem; color: var(--on-dark-muted); }
+  .crumbs li + li::before { content: '/'; margin-right: .4rem; opacity: .6; }
+  .crumbs a { color: var(--on-dark-strong); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent-400); text-decoration: underline; }
+</style>

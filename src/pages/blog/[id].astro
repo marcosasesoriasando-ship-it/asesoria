@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import CtaBanda from '../../components/CtaBanda.astro';
+import { render } from 'astro:content';
+import { datos, getArticulos, fechaLarga } from '../../lib/datos';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos();
+  return articulos.map((a) => ({ params: { id: a.id }, props: { articulo: a } }));
+}
+const { articulo } = Astro.props;
+const a = articulo.data;
+const { Content } = await render(articulo);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: a.titulo,
+  description: a.descripcion,
+  datePublished: a.fecha.toISOString().slice(0, 10),
+  inLanguage: 'es-ES',
+  author: { '@type': 'Organization', name: datos.identidad.nombre },
+  publisher: { '@type': 'Organization', name: datos.identidad.nombre },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+<Base title={a.titulo} description={a.descripcion} jsonLd={jsonLd} noindex={a.borrador}>
+  <CabeceraPagina titulo={a.titulo} antetitulo={a.categoria} migas={[{ href: '/blog', label: 'Blog' }, { label: a.titulo }]}>
+    <p class="meta"><time datetime={a.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.fecha)}</time> · {datos.identidad.nombre}</p>
+  </CabeceraPagina>
+  <section class="section">
+    <div class="container">
+      {a.borrador && (
+        <p class="draft-note" role="note"><strong>Borrador:</strong> este artículo no se publicará hasta que se desmarque la casilla «Borrador» en el panel de edición.</p>
+      )}
+      <article class="prose"><Content /></article>
+      <p class="back"><a class="link-arrow" href="/blog">Volver al blog</a></p>
+    </div>
+  </section>
+  <CtaBanda />
+</Base>
+<style>
+  .meta { color: var(--on-dark-muted); margin: 1rem 0 0; font-size: .95rem; }
+  .prose { margin-inline: auto; }
+  .draft-note { max-width: 42em; margin: 0 auto 2.5rem; background: #fff4cc; color: #5c4a00; border: 1px solid #f0dc8a; border-radius: 10px; padding: .9rem 1.1rem; font-size: .95rem; }
+  .back { max-width: 42em; margin: 3rem auto 0; }
+</style>

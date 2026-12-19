@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { datos, waHref } from '../lib/datos';
+---
+<Base title="Solicitud recibida" description="Hemos recibido tu solicitud de cita." noindex>
+  <section class="section">
+    <div class="container ok">
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <h1>¡Gracias! Hemos recibido tu solicitud</h1>
+      <p>Te responderemos en menos de 24 horas laborables. Si es urgente, escríbenos por WhatsApp.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+        <a class="btn btn--ghost" href={waHref(datos.contacto.whatsapp)} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ok { max-width: 640px; text-align: center; }
+  .tick { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--soft); color: var(--accent-700); margin-bottom: 1.5rem; }
+  .tick svg { width: 34px; height: 34px; }
+  h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  p { color: var(--muted); font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2rem; }
+</style>
