@@ -13,6 +13,7 @@ Si prefieres editar los archivos directamente:
 | Nombre, dirección, teléfono, horario, opiniones, colores, logo, Calendly | `datos-asesoria.md` |
 | Páginas de servicios | `contenido/servicios/*.md` |
 | Artículos del blog | `contenido/blog/*.md` |
+| Página «Quiénes somos» | `contenido/nosotros.md` |
 | Preguntas frecuentes (web y chatbot) | `contenido/preguntas-frecuentes.yml` |
 | Plazos del calendario fiscal | `src/data/calendario-fiscal.json` |
 | Fotos y logotipo | carpeta `public/imagenes/` |

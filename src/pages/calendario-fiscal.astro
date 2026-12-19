@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import CtaBanda from '../components/CtaBanda.astro';
+import calendario from '../data/calendario-fiscal.json';
+
+const mesFmt = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const diaFmt = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', timeZone: 'UTC' });
+const plazos = [...calendario.plazos].sort((a, b) => a.fecha.localeCompare(b.fecha));
+const meses = new Map<string, typeof plazos>();
+for (const p of plazos) {
+  const k = p.fecha.slice(0, 7);
+  meses.set(k, [...(meses.get(k) ?? []), p]);
+}
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const grupos = [...new Set(plazos.map((p) => p.para))];
+---
+<Base title="Calendario fiscal" description="Calendario fiscal con los próximos plazos de IVA, IRPF, retenciones, Sociedades y Renta para autónomos, empresas y particulares.">
+  <CabeceraPagina
+    titulo="Calendario fiscal"
+    antetitulo="Plazos"
+    intro="Los principales vencimientos con Hacienda. Si eres cliente, te avisamos con antelación y presentamos los impuestos por ti."
+    migas={[{ label: 'Calendario fiscal' }]}
+  />
+  <section class="section">
+    <div class="container cal">
+      <div class="filters" role="group" aria-label="Filtrar plazos">
+        <button type="button" aria-pressed="true" data-f="">Todos</button>
+        {grupos.map((g) => <button type="button" aria-pressed="false" data-f={g}>{g}</button>)}
+        <label class="past"><input type="checkbox" data-pasados /> Mostrar plazos pasados</label>
+      </div>
+
+      {[...meses].map(([mes, lista]) => (
+        <section class="month" data-mes>
+          <h2>{mayus(mesFmt.format(new Date(mes + '-01T12:00:00Z')))}</h2>
+          <ol>
+            {lista.map((p) => (
+              <li data-fecha={p.fecha} data-para={p.para}>
+                <time datetime={p.fecha}>{diaFmt.format(new Date(p.fecha + 'T12:00:00Z'))}</time>
+                <div><h3>{p.titulo}</h3><p>{p.modelos}</p></div>
+                <span class="who">{p.para}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <p class="note">
+        Fechas orientativas: se indica el último día de cada plazo. Si cae en festivo o fin de semana, se traslada al siguiente día hábil.
+        Consulta siempre el <a href="https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html" target="_blank" rel="noopener">calendario oficial de la Agencia Tributaria</a>.
+        Las domiciliaciones bancarias suelen terminar unos días antes.
+      </p>
+    </div>
+  </section>
+  <CtaBanda titulo="¿Quieres olvidarte de los plazos?" texto="Te avisamos antes de cada vencimiento y presentamos tus impuestos por ti." />
+</Base>
+
+<script>
+  const d = new Date();
+  const hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  let filtro = '';
+  const pasados = document.querySelector<HTMLInputElement>('[data-pasados]')!;
+  function pintar() {
+    document.querySelectorAll<HTMLElement>('li[data-fecha]').forEach((li) => {
+      const pasado = li.dataset.fecha! < hoy;
+      li.classList.toggle('is-past', pasado);
+      li.hidden = (pasado && !pasados.checked) || (filtro !== '' && li.dataset.para !== filtro);
+    });
+    document.querySelectorAll<HTMLElement>('[data-mes]').forEach((m) => {
+      m.hidden = !m.querySelector('li:not([hidden])');
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) =>
+    b.addEventListener('click', () => {
+      filtro = b.dataset.f || '';
+      document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pintar();
+    })
+  );
+  pasados.addEventListener('change', pintar);
+  pintar();
+</script>
+
+<style>
+  .cal { max-width: 900px; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 2.5rem; }
+  .filters button { font: 600 .95rem/1 var(--font-sans); min-height: 44px; padding: .6rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+  .filters button[aria-pressed=true] { background: var(--brand-900); border-color: var(--brand-900); color: var(--white); }
+  .past { display: inline-flex; gap: .5rem; align-items: center; margin-left: auto; font-size: .95rem; color: var(--muted); cursor: pointer; }
+  .month { margin-bottom: 2.75rem; }
+  .month h2 { font-size: 1.6rem; padding-bottom: .75rem; border-bottom: 2px solid var(--brand-900); }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  li.is-past { opacity: .5; }
+  time { font-weight: 600; color: var(--brand-900); text-transform: capitalize; }
+  li h3 { font: 600 1.05rem/1.35 var(--font-sans); color: var(--ink); margin: 0 0 .15rem; letter-spacing: 0; }
+  li p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .who { font-size: .8rem; font-weight: 600; background: var(--tint); color: var(--brand-800); padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; }
+  .note { font-size: .92rem; color: var(--muted); background: var(--soft); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+  @media (max-width: 640px) {
+    li { grid-template-columns: 1fr; gap: .35rem; }
+    .who { justify-self: start; }
+    .past { margin-left: 0; }
+  }
+</style>

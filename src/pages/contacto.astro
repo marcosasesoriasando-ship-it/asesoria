@@ -143,7 +143,7 @@ const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&q
         <!-- Mapa: solo se carga si la persona lo pide (Google instala cookies) -->
         <div class="map" data-mapa={mapaUrl}>
           <div class="map-placeholder">
-            <p>El mapa lo proporciona Google, que puede instalar cookies propias.</p>
+            <p>El mapa lo proporciona Google, que puede instalar cookies propias. Al pulsar «Mostrar mapa» aceptas su carga.</p>
             <button type="button" class="btn btn--primary" data-cargar-mapa>Mostrar mapa</button>
             <a href={mapaEnlace} target="_blank" rel="noopener">Abrir en Google Maps</a>
           </div>
@@ -161,17 +161,32 @@ const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&q
     const opt = Array.from(select.options).find((o) => o.value === servicio || o.text === servicio);
     if (opt) select.value = opt.value;
   }
-  // Carga el mapa de Google solo al pulsar el botón
-  document.querySelector('[data-cargar-mapa]')?.addEventListener('click', () => {
+  // Mapa de Google: solo se carga con consentimiento (banner de cookies) o al pulsar "Mostrar mapa"
+  function cargarMapa() {
     const cont = document.querySelector<HTMLElement>('[data-mapa]');
-    if (!cont) return;
+    if (!cont || cont.querySelector('iframe')) return;
     const iframe = document.createElement('iframe');
     iframe.src = cont.dataset.mapa!;
     iframe.title = 'Mapa con la ubicación de la oficina';
     iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     cont.replaceChildren(iframe);
+  }
+  document.querySelector('[data-cargar-mapa]')?.addEventListener('click', () => {
+    // Pulsar el botón es aceptar el contenido de terceros: se guarda como consentimiento
+    try {
+      const c = { v: 1, mapas: true, fecha: Date.now() };
+      localStorage.setItem('consentimiento-cookies', JSON.stringify(c));
+      (window as any).consentimiento = c;
+      document.getElementById('cookies')?.setAttribute('hidden', '');
+    } catch {}
+    cargarMapa();
   });
+  try {
+    const c = JSON.parse(localStorage.getItem('consentimiento-cookies') || 'null');
+    if (c?.mapas && Date.now() - c.fecha < 365 * 24 * 3600 * 1000) cargarMapa();
+  } catch {}
+  document.addEventListener('consentimiento', (e: any) => { if (e.detail?.mapas) cargarMapa(); });
 </script>
 
 <style>

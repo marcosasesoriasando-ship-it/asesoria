@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from './CabeceraPagina.astro';
+import { datos } from '../lib/datos';
+interface Props { titulo: string; descripcion: string; }
+const { titulo, descripcion } = Astro.props;
+const f = datos.legal?.fechaActualizacion;
+const fecha = f ? new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(f + 'T12:00:00Z')) : '';
+---
+<Base title={titulo} description={descripcion}>
+  <CabeceraPagina titulo={titulo} antetitulo="Información legal" migas={[{ label: titulo }]} />
+  <section class="section">
+    <div class="container">
+      {datos.modoBorrador && (
+        <p class="draft-note" role="note"><strong>Texto modelo provisional.</strong> Antes de publicar la web, completad los datos pendientes y pedid a un profesional que revise este texto.</p>
+      )}
+      <article class="prose legal"><slot /></article>
+      {fecha && <p class="updated">Última actualización: {fecha}.</p>}
+    </div>
+  </section>
+</Base>
+<style>
+  .legal, .updated, .draft-note { max-width: 46em; margin-inline: auto; }
+  .legal { font-size: 1.02rem; }
+  .legal :global(h2) { font-size: 1.45rem; }
+  .legal :global(table) { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.5rem; }
+  .legal :global(th), .legal :global(td) { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .legal :global(th) { background: var(--soft); color: var(--brand-900); }
+  .legal :global(.scroll) { overflow-x: auto; }
+  .updated { color: var(--muted); font-size: .92rem; margin-top: 2.5rem; }
+  .draft-note { margin-bottom: 2.5rem; background: #fff4cc; color: #5c4a00; border: 1px solid #f0dc8a; border-radius: 10px; padding: .9rem 1.1rem; font-size: .95rem; }
+</style>

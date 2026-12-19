@@ -15,6 +15,7 @@ Es una página privada desde la que puedes cambiar textos, servicios, preguntas 
 | **Artículos del blog** | Crear, editar y publicar artículos |
 | **Servicios** | Texto, «Qué incluye», «Para quién» y preguntas de cada página de servicio |
 | **Datos y ajustes → Datos de la asesoría** | Nombre, dirección, teléfono, horario, opiniones, equipo, colores, logo, Calendly… |
+| **Datos y ajustes → Página «Quiénes somos»** | Titular, historia y valores (el equipo se edita en *Datos de la asesoría*) |
 | **Datos y ajustes → Preguntas frecuentes** | Las preguntas de la web (y del futuro chatbot) |
 | **Datos y ajustes → Calendario fiscal** | Los plazos que aparecen en la portada |
 

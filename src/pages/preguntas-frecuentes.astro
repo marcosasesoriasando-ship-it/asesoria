@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import CtaBanda from '../components/CtaBanda.astro';
+import { faqs, getServicios } from '../lib/datos';
+
+const servicios = await getServicios();
+const grupos = [
+  { titulo: 'Generales', preguntas: faqs },
+  ...servicios.filter((s) => s.data.preguntas.length).map((s) => ({ titulo: s.data.nombre, preguntas: s.data.preguntas, href: `/servicios/${s.id}` })),
+];
+const todas = grupos.flatMap((g) => g.preguntas);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: todas.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })),
+};
+---
+<Base title="Preguntas frecuentes" description="Respuestas a las dudas más habituales sobre impuestos, contabilidad, nóminas, renta y cómo trabajamos." jsonLd={jsonLd}>
+  <CabeceraPagina titulo="Preguntas frecuentes" antetitulo="Dudas" intro="Las preguntas que más nos hacéis, respondidas con claridad." migas={[{ label: 'Preguntas frecuentes' }]} />
+  <section class="section">
+    <div class="container faq-page">
+      <div class="search">
+        <label for="buscar-faq">Buscar una pregunta</label>
+        <input id="buscar-faq" type="text" placeholder="Por ejemplo: renta, IVA, herencia…" autocomplete="off" />
+        <p class="none" hidden role="status">No hemos encontrado ninguna pregunta. <a href="/contacto#cita">Pregúntanos directamente</a>.</p>
+      </div>
+      {grupos.map((g) => (
+        <section class="group" data-grupo>
+          <h2>{g.titulo}</h2>
+          <div class="faq-list">
+            {g.preguntas.map((q) => (<details><summary>{q.pregunta}</summary><p>{q.respuesta}</p></details>))}
+          </div>
+          {g.href && <p class="more"><a class="link-arrow" href={g.href}>Ver el servicio</a></p>}
+        </section>
+      ))}
+    </div>
+  </section>
+  <CtaBanda titulo="¿No encuentras tu respuesta?" texto="Escríbenos y te respondemos en menos de 24 horas laborables." />
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#buscar-faq')!;
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => {
+      let n = 0;
+      g.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
+        const ok = !q || norm(d.textContent || '').includes(q);
+        d.hidden = !ok; if (ok) n++;
+        d.open = Boolean(q) && ok;
+      });
+      g.hidden = n === 0; total += n;
+    });
+    none.hidden = total > 0;
+  });
+</script>
+<style>
+  .faq-page { max-width: 860px; }
+  .search { display: grid; gap: .5rem; margin-bottom: 3rem; }
+  .search label { font-weight: 600; color: var(--brand-900); }
+  .none { color: var(--muted); margin: .5rem 0 0; }
+  .group { margin-bottom: 3rem; }
+  .group h2 { font-size: 1.6rem; }
+  .more { margin-top: 1rem; }
+</style>

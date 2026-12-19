@@ -141,6 +141,14 @@ collections:
               - { name: texto, label: Opinión, widget: text }
               - { name: autor, label: "Nombre (p. ej. Laura M.)", widget: string }
               - { name: tipo, label: "Descripción (p. ej. Autónoma, diseño gráfico)", widget: string }
+          - name: legal
+            label: Datos legales
+            widget: object
+            fields:
+              - { name: registroMercantil, label: "Datos del Registro Mercantil (si sois sociedad)", widget: string, required: false }
+              - { name: colegiacion, label: "Colegio profesional y n.º de colegiado", widget: string, required: false }
+              - { name: delegadoProteccionDatos, label: "Delegado de protección de datos (si lo hay)", widget: string, required: false }
+              - { name: fechaActualizacion, label: Fecha de actualización de los textos legales, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
           - name: equipo
             label: Equipo
             widget: list
@@ -153,6 +161,21 @@ collections:
               - { name: foto, label: Foto, widget: image, required: false }
           - { name: precios, label: "Precios orientativos (opcional)", widget: string, required: false }
           - { name: body, label: "Notas internas (lista de datos por completar, no se muestra en la web)", widget: markdown, required: false }
+
+      - name: nosotros
+        label: Página «Quiénes somos»
+        file: contenido/nosotros.md
+        fields:
+          - { name: titular, label: Titular, widget: string }
+          - { name: intro, label: Entradilla, widget: text }
+          - name: valores
+            label: Valores
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Valor, widget: string }
+              - { name: texto, label: Explicación, widget: text }
+          - { name: body, label: Nuestra historia, widget: markdown }
 
       - name: faq
         label: Preguntas frecuentes (web y chatbot)

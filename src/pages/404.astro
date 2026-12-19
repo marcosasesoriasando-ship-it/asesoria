@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada" description="La página que buscas no existe." noindex>
+  <section class="section">
+    <div class="container nf">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>No encontramos esta página</h1>
+      <p>Puede que el enlace haya cambiado o que la dirección tenga un error.</p>
+      <div class="actions">
+        <a class="btn btn--accent" href="/">Ir al inicio</a>
+        <a class="btn btn--ghost" href="/contacto">Contactar</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { max-width: 620px; text-align: center; }
+  .code { font: 600 clamp(5rem, 14vw, 8rem)/1 var(--font-serif); color: var(--accent-700); margin-bottom: .5rem; }
+  .nf > p:not(.code) { color: var(--muted); font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2rem; }
+</style>

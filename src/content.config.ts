@@ -29,4 +29,13 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { servicios, blog };
+const paginas = defineCollection({
+  loader: glob({ pattern: 'nosotros.md', base: './contenido' }),
+  schema: z.object({
+    titular: z.string(),
+    intro: z.string(),
+    valores: z.array(z.object({ titulo: z.string(), texto: z.string() })).default([]),
+  }),
+});
+
+export const collections = { servicios, blog, paginas };

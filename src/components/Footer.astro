@@ -11,6 +11,13 @@ const year = new Date().getFullYear();
     <div class="col about">
       <a href="/" class="brand"><Logo variante="completo" /></a>
       <p>Asesoría fiscal, contable, laboral y mercantil para autónomos, pymes y particulares en {c.ciudad}.</p>
+      <ul class="plain links">
+        <li><a href="/nosotros">Quiénes somos</a></li>
+        <li><a href="/calendario-fiscal">Calendario fiscal</a></li>
+        <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
       {(c.redes?.linkedin || c.redes?.instagram) && (
         <ul class="social">
           {c.redes.linkedin && <li><a href={c.redes.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>}
@@ -43,6 +50,7 @@ const year = new Date().getFullYear();
       <li><a href="/aviso-legal">Aviso legal</a></li>
       <li><a href="/privacidad">Política de privacidad</a></li>
       <li><a href="/cookies">Política de cookies</a></li>
+      <li><button type="button" class="linklike" data-abrir-cookies>Configurar cookies</button></li>
     </ul>
   </div>
 </footer>
@@ -58,6 +66,9 @@ const year = new Date().getFullYear();
   a:hover { color: var(--accent-400); text-decoration: underline; }
   .plain, .social { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
   .social { display: flex; gap: 1rem; margin-top: 1rem; }
+  .links { margin-top: 1rem; }
+  .linklike { background: none; border: 0; padding: 0; font: inherit; color: #dbe3ec; color: var(--on-dark-strong); cursor: pointer; }
+  .linklike:hover { color: var(--accent-400); text-decoration: underline; }
   .legal {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
     border-top: 1px solid rgba(255,255,255,.1); padding-block: 1.5rem 5.5rem; font-size: .875rem;

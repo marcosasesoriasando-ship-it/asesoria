@@ -1,6 +1,7 @@
 ---
 import { datos, telHref } from '../lib/datos';
 import Logo from './Logo.astro';
+const actual = Astro.url.pathname.replace(/\/$/, '');
 const nav = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/nosotros', label: 'Quiénes somos' },
@@ -23,7 +24,7 @@ const nombre: string = datos.identidad.nombre;
 
     <nav id="menu-principal" class="nav" aria-label="Principal">
       <ul>
-        {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        {nav.map((i) => <li><a href={i.href} aria-current={actual === i.href || actual.startsWith(i.href + '/') ? 'page' : undefined}>{i.label}</a></li>)}
       </ul>
       <div class="nav-cta">
         <a class="tel" href={telHref(datos.contacto.telefono)}>{datos.contacto.telefono}</a>
@@ -66,6 +67,7 @@ const nombre: string = datos.identidad.nombre;
   .nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
   .nav ul a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .975rem; }
   .nav ul a:hover { color: var(--accent-700); }
+  .nav ul a[aria-current=page] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
   .nav-cta { display: flex; align-items: center; gap: 1.1rem; }
   .tel { font-weight: 600; font-size: .95rem; color: var(--brand-900); text-decoration: none; white-space: nowrap; }
   .nav-cta .btn { min-height: 44px; padding: .65rem 1.25rem; }

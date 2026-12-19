@@ -1,0 +1,116 @@
+---
+// Banner de cookies (criterios de la AEPD):
+//  · Aceptar y Rechazar con la misma importancia visual.
+//  · Nada opcional se carga antes de aceptar.
+//  · Se puede cambiar la decisión en cualquier momento (enlace "Configurar cookies" del pie).
+// La elección se guarda en el navegador durante 12 meses (técnica, exenta de consentimiento).
+---
+<div id="cookies" class="ck" role="dialog" aria-modal="false" aria-labelledby="ck-title" aria-describedby="ck-desc" hidden>
+  <p id="ck-title" class="ck-title">Tu privacidad</p>
+  <p id="ck-desc">
+    Usamos solo las cookies técnicas imprescindibles para que la web funcione. Con tu permiso, también cargamos
+    contenido de terceros, como el mapa de Google, que puede instalar sus propias cookies.{' '}
+    <a href="/cookies">Más información</a>.
+  </p>
+  <div class="ck-config" hidden>
+    <label class="ck-opt">
+      <input type="checkbox" checked disabled />
+      <span><strong>Técnicas (siempre activas)</strong><small>Necesarias para el funcionamiento de la web y para recordar esta elección.</small></span>
+    </label>
+    <label class="ck-opt">
+      <input type="checkbox" data-cat="mapas" />
+      <span><strong>Contenido de terceros</strong><small>Mapa de Google Maps en la página de contacto.</small></span>
+    </label>
+  </div>
+  <div class="ck-actions">
+    <button type="button" class="ck-btn" data-ck="rechazar">Rechazar</button>
+    <button type="button" class="ck-btn ck-btn--ghost" data-ck="configurar" aria-expanded="false">Configurar</button>
+    <button type="button" class="ck-btn ck-btn--ghost" data-ck="guardar" hidden>Guardar selección</button>
+    <button type="button" class="ck-btn" data-ck="aceptar">Aceptar</button>
+  </div>
+</div>
+
+<script>
+  const CLAVE = 'consentimiento-cookies';
+  const VERSION = 1;
+  const DOCE_MESES = 365 * 24 * 3600 * 1000;
+  type Consentimiento = { v: number; mapas: boolean; fecha: number };
+
+  function leer(): Consentimiento | null {
+    try {
+      const c = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+      if (c && c.v === VERSION && Date.now() - c.fecha < DOCE_MESES) return c;
+    } catch {}
+    return null;
+  }
+  function guardar(mapas: boolean) {
+    const c: Consentimiento = { v: VERSION, mapas, fecha: Date.now() };
+    try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch {}
+    (window as any).consentimiento = c;
+    document.dispatchEvent(new CustomEvent('consentimiento', { detail: c }));
+    cerrar();
+  }
+
+  const banner = document.getElementById('cookies')!;
+  const config = banner.querySelector<HTMLElement>('.ck-config')!;
+  const chkMapas = banner.querySelector<HTMLInputElement>('[data-cat=mapas]')!;
+  const btn = (n: string) => banner.querySelector<HTMLButtonElement>(`[data-ck=${n}]`)!;
+
+  function abrir() {
+    const c = leer();
+    chkMapas.checked = Boolean(c?.mapas);
+    banner.hidden = false;
+  }
+  function cerrar() {
+    banner.hidden = true;
+    config.hidden = true;
+    btn('guardar').hidden = true;
+    btn('configurar').hidden = false;
+    btn('configurar').setAttribute('aria-expanded', 'false');
+  }
+
+  btn('aceptar').addEventListener('click', () => guardar(true));
+  btn('rechazar').addEventListener('click', () => guardar(false));
+  btn('guardar').addEventListener('click', () => guardar(chkMapas.checked));
+  btn('configurar').addEventListener('click', () => {
+    config.hidden = false;
+    btn('guardar').hidden = false;
+    btn('configurar').hidden = true;
+    btn('configurar').setAttribute('aria-expanded', 'true');
+    chkMapas.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-abrir-cookies]')) { e.preventDefault(); abrir(); }
+  });
+
+  const actual = leer();
+  (window as any).consentimiento = actual;
+  if (!actual) abrir();
+</script>
+
+<style>
+  .ck {
+    position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 80;
+    width: min(440px, calc(100vw - 2.5rem));
+    background: var(--white); color: var(--ink);
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px -12px rgba(0,0,0,.35);
+    padding: 1.5rem; font-size: .95rem;
+  }
+  .ck[hidden] { display: none; }
+  .ck-title { font: 600 1.25rem/1.2 var(--font-serif); color: var(--brand-900); margin-bottom: .5rem; }
+  .ck p { margin-bottom: 1rem; }
+  .ck-config { display: grid; gap: .75rem; margin-bottom: 1rem; }
+  .ck-opt { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
+  .ck-opt small { display: block; color: var(--muted); font-size: .85rem; }
+  .ck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .ck-btn {
+    min-height: 46px; padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
+    font: 600 .95rem/1 var(--font-sans);
+    background: var(--brand-900); color: var(--white); border: 1.5px solid var(--brand-900);
+  }
+  .ck-btn:hover { background: var(--brand-700); border-color: var(--brand-700); }
+  .ck-btn--ghost { grid-column: 1 / -1; order: 3; background: transparent; color: var(--brand-900); }
+  .ck-btn--ghost:hover { background: var(--soft); color: var(--brand-900); }
+  @media (max-width: 520px) { .ck { left: .75rem; right: .75rem; bottom: .75rem; width: auto; padding: 1.25rem; } }
+</style>

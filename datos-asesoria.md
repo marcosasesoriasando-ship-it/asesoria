@@ -72,7 +72,28 @@ opiniones:                                 # PROVISIONAL: sustituir por opinione
     autor: "Carmen G."
     tipo: "Particular"
 
-equipo: []                                 # PENDIENTE: nombre, cargo y una línea de cada persona
+legal:                                     # PENDIENTE: datos para el aviso legal y la política de privacidad
+  # Si es sociedad: "Inscrita en el Registro Mercantil de [provincia], tomo X, folio X, hoja X"
+  registroMercantil: ""
+  # Profesión colegiada: "Colegio de Economistas de [provincia], n.º de colegiado X"
+  colegiacion: ""
+  # Delegado de protección de datos (solo si lo tenéis designado): nombre y email
+  delegadoProteccionDatos: ""
+  fechaActualizacion: "2026-12-19"
+
+equipo:                                    # PROVISIONAL: nombre, cargo, una línea y foto de cada persona
+  - nombre: "Nombre y apellidos"
+    cargo: "Socio director · Economista"
+    descripcion: "Más de 30 años asesorando a empresas y autónomos en materia fiscal y contable."
+    foto: ""
+  - nombre: "Nombre y apellidos"
+    cargo: "Responsable del área laboral · Graduado social"
+    descripcion: "Especialista en nóminas, contratación y relaciones con la Seguridad Social."
+    foto: ""
+  - nombre: "Nombre y apellidos"
+    cargo: "Asesora fiscal"
+    descripcion: "Declaraciones de la renta, herencias y fiscalidad de particulares."
+    foto: ""
 precios: ""                                # PENDIENTE (opcional): "desde X €/mes"
 ---
 
@@ -81,7 +102,8 @@ precios: ""                                # PENDIENTE (opcional): "desde X €/
 Esta lista indica lo que falta para que la web esté lista para publicarse:
 
 - [x] Nombre comercial (Asesoría Sando) y año de fundación (1993)
-- [ ] Razón social y CIF
+- [ ] Razón social, CIF y datos del Registro Mercantil (aviso legal)
+- [ ] Revisión de los textos legales por un profesional
 - [ ] Colegiaciones (con número de colegiado)
 - [ ] Dirección, teléfono, WhatsApp, email y horario
 - [ ] Redes sociales y enlace a la ficha de Google

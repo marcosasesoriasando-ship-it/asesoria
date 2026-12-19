@@ -1,0 +1,56 @@
+---
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { datos } from '../lib/datos';
+const id = datos.identidad, c = datos.contacto, l = datos.legal ?? {};
+---
+<PaginaLegal titulo="Política de privacidad" descripcion={`Cómo trata ${id.nombre} tus datos personales conforme al RGPD y la LOPDGDD.`}>
+  <p>En {id.nombre} nos tomamos en serio tu privacidad. Esta política explica cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Responsable:</strong> {id.razonSocial} (NIF {id.cif})</li>
+    <li><strong>Dirección:</strong> {c.direccion}, {c.codigoPostal} {c.ciudad}</li>
+    <li><strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a> · <strong>Teléfono:</strong> {c.telefono}</li>
+    {l.delegadoProteccionDatos && <li><strong>Delegado de protección de datos:</strong> {l.delegadoProteccionDatos}</li>}
+  </ul>
+
+  <h2>2. Qué datos tratamos y para qué</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Actividad</th><th>Datos</th><th>Finalidad</th><th>Base legal</th></tr></thead>
+      <tbody>
+        <tr><td>Formulario de cita y contacto</td><td>Nombre, email, teléfono, tipo de cliente, servicio y mensaje</td><td>Responder a tu solicitud y gestionar la cita</td><td>Tu consentimiento (art. 6.1.a RGPD) y medidas precontractuales (art. 6.1.b)</td></tr>
+        <tr><td>Email, teléfono y WhatsApp</td><td>Los que nos facilites al contactar</td><td>Atender tu consulta</td><td>Consentimiento y medidas precontractuales</td></tr>
+        <tr><td>Clientes</td><td>Datos identificativos, fiscales, laborales y económicos necesarios para el servicio</td><td>Prestar los servicios contratados y cumplir obligaciones legales</td><td>Ejecución del contrato (art. 6.1.b) y obligación legal (art. 6.1.c)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Te pedimos que <strong>no incluyas datos sensibles</strong> (DNI, cuentas bancarias, ingresos, salud…) en el formulario ni en los primeros contactos. Si los necesitamos para prestarte el servicio, te los pediremos por un canal seguro.</p>
+
+  <h2>3. Cuánto tiempo conservamos los datos</h2>
+  <ul>
+    <li><strong>Solicitudes de información:</strong> el tiempo necesario para responderte y, como máximo, un año si no llegas a ser cliente.</li>
+    <li><strong>Clientes:</strong> mientras dure la relación y, después, durante los plazos exigidos por la ley (por ejemplo, seis años para la documentación mercantil y cuatro para la tributaria) y los de prescripción de posibles responsabilidades.</li>
+  </ul>
+
+  <h2>4. Destinatarios</h2>
+  <p>No cedemos tus datos a terceros salvo obligación legal (por ejemplo, la Agencia Tributaria o la Seguridad Social cuando presentamos trámites en tu nombre). Contamos con proveedores que tratan datos por cuenta nuestra con las garantías del artículo 28 del RGPD:</p>
+  <ul>
+    <li><strong>Netlify, Inc.</strong>: alojamiento de la web y recepción de los formularios. Puede implicar una transferencia internacional a EE. UU., amparada en el Marco de Privacidad de Datos UE-EE. UU. y/o en cláusulas contractuales tipo de la Comisión Europea.</li>
+    <li><strong>Proveedor de correo electrónico</strong> donde recibimos las solicitudes. <em>(PENDIENTE: indicar cuál.)</em></li>
+  </ul>
+  <p>Si usas WhatsApp para contactarnos, ese servicio se rige además por la política de privacidad de WhatsApp (Meta).</p>
+
+  <h2>5. Tus derechos</h2>
+  <p>Puedes ejercer tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong>, así como retirar tu consentimiento en cualquier momento, escribiendo a <a href={`mailto:${c.email}`}>{c.email}</a> o por correo postal a nuestra dirección, indicando el derecho que ejerces.</p>
+  <p>Si consideras que no hemos tratado tus datos correctamente, puedes presentar una reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+
+  <h2>6. Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos: la web funciona siempre con conexión cifrada (HTTPS) y el acceso a la información está limitado al personal autorizado, sujeto a deber de secreto profesional.</p>
+
+  <h2>7. Menores de edad</h2>
+  <p>Esta web no está dirigida a menores de 14 años. Si eres menor, no nos envíes tus datos sin el consentimiento de tus padres o tutores.</p>
+
+  <h2>8. Cambios en esta política</h2>
+  <p>Podemos actualizar esta política para adaptarla a cambios legales o de nuestros servicios. La fecha de la última actualización figura al final de esta página.</p>
+</PaginaLegal>

@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import CtaBanda from '../components/CtaBanda.astro';
+import { getEntry, render } from 'astro:content';
+import { datos, anios } from '../lib/datos';
+import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
+
+const pagina = await getEntry('paginas', 'nosotros');
+if (!pagina) throw new Error('Falta contenido/nosotros.md');
+const { Content } = await render(pagina);
+const p = pagina.data;
+const id = datos.identidad;
+const equipo: any[] = datos.equipo ?? [];
+---
+<Base title="Quiénes somos" description={`${id.nombre}: asesoría fiscal, contable y laboral en ${datos.contacto.ciudad} desde ${id.anioFundacion}. Conoce nuestra historia, nuestros valores y al equipo.`}>
+  <CabeceraPagina titulo={p.titular} antetitulo="Quiénes somos" intro={p.intro} migas={[{ label: 'Quiénes somos' }]} />
+
+  <section class="section">
+    <div class="container story">
+      <div class="prose"><Content /></div>
+      <aside class="since" aria-label="Datos de la asesoría">
+        <span class="mark" aria-hidden="true" set:html={monograma} />
+        <dl>
+          <div><dt>Desde</dt><dd>{id.anioFundacion}</dd></div>
+          <div><dt>Años de experiencia</dt><dd>{anios}</dd></div>
+          <div><dt>Clientes</dt><dd>{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {p.valores.length > 0 && (
+    <section class="section section--soft" aria-labelledby="valores-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Nuestros valores</p>
+          <h2 id="valores-title">Lo que nos define</h2>
+        </div>
+        <ul class="values">
+          {p.valores.map((v, i) => (
+            <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{v.titulo}</h3><p>{v.texto}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {equipo.length > 0 && (
+    <section class="section" aria-labelledby="equipo-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Equipo</p>
+          <h2 id="equipo-title">Las personas que te atenderán</h2>
+        </div>
+        <ul class="team">
+          {equipo.map((m) => (
+            <li>
+              {m.foto
+                ? <img src={m.foto} alt={`Foto de ${m.nombre}`} loading="lazy" width="400" height="480" />
+                : <span class="ph" aria-hidden="true" set:html={monograma} />}
+              <h3>{m.nombre}</h3>
+              <p class="role">{m.cargo}</p>
+              {m.descripcion && <p>{m.descripcion}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {id.colegiaciones?.length > 0 && (
+    <section class="section section--soft" aria-labelledby="col-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Garantías</p>
+          <h2 id="col-title">Colegiaciones y asociaciones</h2>
+        </div>
+        <ul class="badges">{id.colegiaciones.map((c: string) => <li>{c}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <div class="section"><CtaBanda titulo="¿Quieres conocernos?" texto="Ven a la oficina o reúnete con nosotros por videollamada. La primera consulta no tiene compromiso." /></div>
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .since { background: var(--brand-900); color: var(--on-dark); border-radius: var(--radius-lg); padding: 2.25rem; }
+  .mark { display: block; width: 120px; color: var(--white); margin-bottom: 1.75rem; }
+  .mark :global(svg) { width: 100%; height: auto; }
+  .since dl { margin: 0; display: grid; gap: 1.25rem; }
+  .since dt { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-muted); }
+  .since dd { margin: .2rem 0 0; font: 600 2.4rem/1 var(--font-serif); color: var(--white); }
+  .since .plus { font-family: var(--font-sans); font-weight: 300; font-size: .8em; vertical-align: .12em; margin-right: .06em; }
+  .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .values li { background: var(--white); border-radius: var(--radius); padding: 2rem; }
+  .values .n { display: block; font: 600 1rem/1 var(--font-serif); color: var(--accent-700); margin-bottom: 1.25rem; }
+  .values h3 { font-size: 1.3rem; }
+  .values p { color: var(--muted); margin: 0; font-size: 1rem; }
+  .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 0; }
+  .team img, .team .ph { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.25rem; }
+  .team .ph { display: grid; place-items: center; background: var(--soft); color: var(--line); padding: 28%; }
+  .team .ph :global(svg) { width: 100%; height: auto; }
+  .team h3 { margin-bottom: .2rem; }
+  .team .role { color: var(--accent-700); font-weight: 600; font-size: .95rem; margin-bottom: .5rem; }
+  .team p:not(.role) { color: var(--muted); font-size: 1rem; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  .badges li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .9rem 1.5rem; font-weight: 600; color: var(--brand-900); }
+  @media (max-width: 980px) { .story { grid-template-columns: 1fr; } .values { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .values, .team { grid-template-columns: 1fr; } }
+</style>

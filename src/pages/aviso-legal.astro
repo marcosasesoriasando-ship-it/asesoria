@@ -1,0 +1,44 @@
+---
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { datos } from '../lib/datos';
+const id = datos.identidad, c = datos.contacto, l = datos.legal ?? {};
+const dominio = new URL(Astro.site!).hostname;
+---
+<PaginaLegal titulo="Aviso legal" descripcion={`Aviso legal y condiciones de uso del sitio web de ${id.nombre}.`}>
+  <h2>1. Datos identificativos</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
+  <ul>
+    <li><strong>Titular:</strong> {id.razonSocial}</li>
+    <li><strong>Nombre comercial:</strong> {id.nombre}</li>
+    <li><strong>NIF/CIF:</strong> {id.cif}</li>
+    <li><strong>Domicilio:</strong> {c.direccion}, {c.codigoPostal} {c.ciudad} ({c.provincia})</li>
+    <li><strong>Teléfono:</strong> {c.telefono}</li>
+    <li><strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a></li>
+    {l.registroMercantil && <li><strong>Datos registrales:</strong> {l.registroMercantil}</li>}
+    {l.colegiacion && <li><strong>Colegiación profesional:</strong> {l.colegiacion}</li>}
+  </ul>
+
+  <h2>2. Objeto</h2>
+  <p>Este sitio web ({dominio}) ofrece información sobre los servicios de asesoría fiscal, contable, laboral, mercantil y económica de {id.nombre} y permite solicitar cita o información. El acceso al sitio implica la aceptación de este aviso legal.</p>
+
+  <h2>3. Carácter informativo de los contenidos</h2>
+  <p>Los artículos, el calendario fiscal, las preguntas frecuentes y, en su caso, las respuestas del asistente virtual tienen carácter <strong>general e informativo</strong>. No constituyen asesoramiento profesional ni sustituyen el estudio personalizado de cada caso. {id.nombre} no se responsabiliza de las decisiones tomadas exclusivamente a partir de esta información sin consulta previa.</p>
+
+  <h2>4. Condiciones de uso</h2>
+  <p>El usuario se compromete a hacer un uso adecuado del sitio web y a no emplearlo para actividades ilícitas, ni para introducir virus o dañar los sistemas de {id.nombre} o de terceros.</p>
+
+  <h2>5. Propiedad intelectual e industrial</h2>
+  <p>Los textos, el diseño, el logotipo y los demás elementos de este sitio son propiedad de {id.razonSocial} o se utilizan con autorización. Queda prohibida su reproducción, distribución o transformación sin autorización expresa, salvo para uso personal y privado.</p>
+
+  <h2>6. Enlaces externos</h2>
+  <p>El sitio puede contener enlaces a webs de terceros (por ejemplo, la Agencia Tributaria o WhatsApp). {id.nombre} no se responsabiliza de sus contenidos ni de sus políticas de privacidad.</p>
+
+  <h2>7. Responsabilidad</h2>
+  <p>{id.nombre} procura que la información esté actualizada y sea correcta, pero no garantiza la ausencia de errores ni la disponibilidad permanente del sitio, y no responde de los daños derivados de interrupciones técnicas ajenas a su control.</p>
+
+  <h2>8. Protección de datos y cookies</h2>
+  <p>El tratamiento de datos personales se rige por la <a href="/privacidad">Política de privacidad</a> y el uso de cookies por la <a href="/cookies">Política de cookies</a>.</p>
+
+  <h2>9. Legislación aplicable</h2>
+  <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la normativa vigente, en particular la de consumidores y usuarios.</p>
+</PaginaLegal>
