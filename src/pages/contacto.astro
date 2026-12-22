@@ -7,7 +7,6 @@ const c = datos.contacto;
 const id = datos.identidad;
 const calendly: string = datos.cita?.calendlyUrl || '';
 const direccionCompleta = `${c.direccion}, ${c.codigoPostal} ${c.ciudad}`;
-const mapaUrl = `https://www.google.com/maps?q=${encodeURIComponent(direccionCompleta)}&output=embed`;
 const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionCompleta)}`;
 const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccionCompleta)}`;
 ---
@@ -147,8 +146,8 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
           </figure>
         )}
 
-        <!-- Mapa: imagen fija (OpenStreetMap, sin cookies). El mapa interactivo de Google solo se carga si la persona lo pide -->
-        <div class="map" data-mapa={mapaUrl}>
+        <!-- Mapa: imagen fija (OpenStreetMap) guardada en la web: sin cookies ni servicios de terceros -->
+        <div class="map">
           <a class="map-img" href={mapaEnlace} target="_blank" rel="noopener">
             <img src="/imagenes/mapa-oficina.png" width="1200" height="900" decoding="async"
               alt={`Mapa de ${c.ciudad} con la ubicación de la oficina en ${c.direccion}. Abre Google Maps para ver cómo llegar.`} />
@@ -158,9 +157,7 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
         </div>
         <div class="map-acciones">
           <a class="btn btn--primary" href={comoLlegar} target="_blank" rel="noopener">Cómo llegar</a>
-          <button type="button" class="btn btn--ghost" data-cargar-mapa>Ver mapa interactivo</button>
         </div>
-        <p class="map-nota">El mapa interactivo lo proporciona Google, que puede instalar cookies propias: solo se carga si lo pides.</p>
       </aside>
     </div>
   </section>
@@ -174,31 +171,6 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
     const opt = Array.from(select.options).find((o) => o.value === servicio || o.text === servicio);
     if (opt) select.value = opt.value;
   }
-  // Mapa interactivo de Google: solo se carga al pulsar "Ver mapa interactivo".
-  // Mientras tanto se muestra una imagen fija del mapa (OpenStreetMap) guardada en la propia web, sin cookies.
-  function cargarMapa() {
-    const cont = document.querySelector<HTMLElement>('[data-mapa]');
-    if (!cont || cont.querySelector('iframe')) return;
-    const iframe = document.createElement('iframe');
-    iframe.src = cont.dataset.mapa!;
-    iframe.title = 'Mapa con la ubicación de la oficina';
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'no-referrer-when-downgrade';
-    cont.replaceChildren(iframe);
-    document.querySelector<HTMLElement>('[data-cargar-mapa]')?.setAttribute('hidden', '');
-    document.querySelector<HTMLElement>('.map-nota')?.setAttribute('hidden', '');
-  }
-  document.querySelector('[data-cargar-mapa]')?.addEventListener('click', () => {
-    // Pulsar el botón es aceptar el contenido de terceros: se guarda como consentimiento
-    try {
-      const c = { v: 1, mapas: true, fecha: Date.now() };
-      localStorage.setItem('consentimiento-cookies', JSON.stringify(c));
-      (window as any).consentimiento = c;
-      document.getElementById('cookies')?.setAttribute('hidden', '');
-    } catch {}
-    cargarMapa();
-  });
-  // La imagen del mapa se ve siempre; el mapa de Google solo sustituye a la imagen si la persona pulsa el botón.
 </script>
 
 <style>
@@ -238,13 +210,11 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
   address { font-style: normal; }
   .v { margin: 0; }
   .map { border-radius: var(--radius-lg); overflow: hidden; background: var(--soft); border: 1px solid var(--line); aspect-ratio: 4 / 3; }
-  .map :global(iframe) { width: 100%; height: 100%; border: 0; }
   .map-img { position: relative; display: block; height: 100%; background: var(--cab-fondo); }
   .map-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .map-dir { position: absolute; left: .9rem; bottom: .9rem; background: var(--brand-950); color: var(--white); font-size: .85rem; font-weight: 600; padding: .45rem .8rem; border-radius: 999px; }
   .map-credito { position: absolute; right: .5rem; top: .5rem; background: rgba(255,255,255,.85); color: #333; font-size: .7rem; padding: .1rem .4rem; border-radius: 4px; }
   .map-acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .map-nota { margin: -.75rem 0 0; font-size: .8rem; color: var(--muted); }
 
   @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .row { grid-template-columns: 1fr; } .submit { width: 100%; justify-self: stretch; } }
