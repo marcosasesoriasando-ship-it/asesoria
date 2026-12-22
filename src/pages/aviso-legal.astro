@@ -16,10 +16,11 @@ const dominio = new URL(Astro.site!).hostname;
     <li><strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a></li>
     {l.registroMercantil && <li><strong>Datos registrales:</strong> {l.registroMercantil}</li>}
     {l.colegiacion && <li><strong>Colegiación profesional:</strong> {l.colegiacion}</li>}
+    {l.mediadorSeguros && <li><strong>Mediación de seguros:</strong> {l.mediadorSeguros}</li>}
   </ul>
 
   <h2>2. Objeto</h2>
-  <p>Este sitio web ({dominio}) ofrece información sobre los servicios de asesoría fiscal, contable, laboral, mercantil y económica de {id.nombre} y permite solicitar cita o información. El acceso al sitio implica la aceptación de este aviso legal.</p>
+  <p>Este sitio web ({dominio}) ofrece información sobre los servicios de asesoría fiscal, contable, laboral, mercantil, jurídica, financiera, de seguros y de gestoría administrativa de {id.nombre} y permite solicitar cita o información. El acceso al sitio implica la aceptación de este aviso legal.</p>
 
   <h2>3. Carácter informativo de los contenidos</h2>
   <p>Los artículos, el calendario fiscal y las preguntas frecuentes tienen carácter <strong>general e informativo</strong>. No constituyen asesoramiento profesional ni sustituyen el estudio personalizado de cada caso. {id.nombre} no se responsabiliza de las decisiones tomadas exclusivamente a partir de esta información sin consulta previa.</p>

@@ -12,9 +12,9 @@ const porId = (ids: string[]) => ids.map((x) => servicios.find((sv) => sv.id ===
 // Tarjetas de la portada. Para cambiar qué servicios salen en cada una, cambia los nombres de archivo
 // de contenido/servicios (sin «.md»).
 const perfiles = [
-  { titulo: 'Autónomos', texto: 'Alta, IVA e IRPF trimestral, facturas y deducciones. Tú trabajas; nosotros cumplimos los plazos.', servicios: porId(['fiscal', 'contable', 'laboral']) },
-  { titulo: 'Empresas', texto: 'Contabilidad, Impuesto de Sociedades, nóminas y cuentas anuales para que tu pyme crezca tranquila.', servicios: porId(['contable', 'laboral', 'mercantil', 'consultoria']), destacado: true },
-  { titulo: 'Particulares', texto: 'Declaración de la renta, herencias, donaciones, compraventa de vivienda y alquileres.', servicios: porId(['particulares', 'fiscal']) },
+  { titulo: 'Particulares', texto: 'Declaración de la renta, herencias, contratos, seguros y trámites de tráfico. Todo en una misma oficina.', servicios: porId(['fiscal', 'juridica', 'seguros', 'gestoria']) },
+  { titulo: 'Autónomos', texto: 'Alta, IVA e IRPF trimestral, contabilidad y nóminas. Tú trabajas; nosotros cumplimos los plazos.', servicios: porId(['mercantil', 'fiscal', 'contable', 'laboral']), destacado: true },
+  { titulo: 'Pymes', texto: 'Contabilidad, Impuesto sobre Sociedades, nóminas, finanzas y seguros para que tu empresa crezca tranquila.', servicios: porId(['contable', 'laboral', 'financiera', 'seguros']) },
 ];
 
 const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
@@ -40,14 +40,22 @@ const jsonLd = {
     addressRegion: c.provincia,
     addressCountry: 'ES',
   },
-  areaServed: c.ciudad,
+  areaServed: [c.ciudad, 'La Alpujarra', c.provincia],
+  logo: new URL('/imagenes/logo-sando.svg', Astro.site).toString(),
+  image: new URL('/imagenes/compartir.jpg', Astro.site).toString(),
+  openingHoursSpecification: ['09:00-14:00', '17:00-20:00'].map((t) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: t.split('-')[0],
+    closes: t.split('-')[1],
+  })),
   priceRange: '€€',
   knowsAbout: servicios.map((s) => s.data.nombre),
   sameAs: [c.fichaGoogle, c.redes?.linkedin, c.redes?.instagram].filter(Boolean),
 };
 ---
 <Base
-  description={`Asesoría fiscal, contable, laboral y mercantil en ${c.ciudad} para autónomos, pymes y particulares. ${anios} años de experiencia. Pide cita sin compromiso.`}
+  description={`Asesoría fiscal, laboral y contable en ${c.ciudad} (${c.provincia}) para particulares, autónomos y pymes. ${anios} años de experiencia. Pide cita sin compromiso.`}
   jsonLd={jsonLd}
 >
   <!-- ===================== HERO ===================== -->
@@ -58,8 +66,8 @@ const jsonLd = {
         <p class="eyebrow">Asesoría integral en {c.ciudad}</p>
         <h1 id="hero-title">Tus impuestos, tus nóminas y tu empresa, <em>en buenas manos.</em></h1>
         <p class="lead">
-          Asesoría fiscal, contable, laboral y mercantil para autónomos, pymes y particulares.
-          Te lo explicamos con claridad, cumplimos cada plazo y te atendemos en la oficina o desde el móvil.
+          Asesoría fiscal, laboral y contable para particulares, autónomos y pymes en {c.ciudad} ({c.provincia}).
+          Te lo explicamos con claridad, cumplimos cada plazo y te atendemos en la oficina o por WhatsApp.
         </p>
         <div class="hero-actions">
           <a class="btn btn--accent" href="/contacto#cita">
@@ -70,8 +78,8 @@ const jsonLd = {
             Escríbenos por WhatsApp
           </a>
         </div>
-        <ul class="hero-badges" aria-label="Colegiaciones y asociaciones">
-          {id.colegiaciones.map((col: string) => (
+        <ul class="hero-badges" aria-label={id.colegiaciones?.length ? 'Colegiaciones y asociaciones' : 'Puntos fuertes'}>
+          {(id.colegiaciones?.length ? id.colegiaciones : [`Desde ${id.anioFundacion}`, 'Fiscal, laboral y contable', 'Seguros y tráfico']).map((col: string) => (
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
               {col}
@@ -128,9 +136,10 @@ const jsonLd = {
     <div class="container">
       <ul class="stats-grid">
         <li><strong>{anios}</strong><span>años de experiencia</span></li>
-        <li><strong class="num">{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</strong><span>clientes confían en nosotros</span></li>
-        <li><strong>{datos.cifras.valoracionGoogle}<small>/5</small></strong><span>valoración en Google</span></li>
-        <li><strong>100%</strong><span>gestión online o presencial</span></li>
+        {datos.cifras?.clientes && <li><strong class="num">{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</strong><span>clientes confían en nosotros</span></li>}
+        {datos.cifras?.valoracionGoogle && <li><strong>{datos.cifras.valoracionGoogle}<small>/5</small></strong><span>valoración en Google</span></li>}
+        <li><strong>{servicios.length}</strong><span>áreas en una misma oficina</span></li>
+        <li><strong>2</strong><span>turnos al día: mañana y tarde</span></li>
       </ul>
     </div>
   </section>
@@ -222,7 +231,7 @@ const jsonLd = {
 
   /* ---------- Cifras ---------- */
   .stats { background: var(--white); border-bottom: 1px solid var(--line); }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+  .stats-grid { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; list-style: none; margin: 0; padding: 0; }
   .stats-grid li { padding: 2.2rem 1rem; text-align: center; border-left: 1px solid var(--line); }
   .stats-grid li:first-child { border-left: 0; }
   .stats-grid strong { display: block; font: 600 clamp(2rem, 4vw, 2.75rem)/1 var(--font-serif); color: var(--brand-900); margin-bottom: .45rem; }
@@ -257,7 +266,7 @@ const jsonLd = {
     .hero-card { max-width: 520px; }
   }
   @media (max-width: 720px) {
-    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
     .stats-grid li:nth-child(3) { border-left: 0; }
     .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .chip { left: 1rem; }

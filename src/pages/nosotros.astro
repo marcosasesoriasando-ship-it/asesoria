@@ -24,7 +24,7 @@ const equipo: any[] = datos.equipo ?? [];
         <dl>
           <div><dt>Desde</dt><dd>{id.anioFundacion}</dd></div>
           <div><dt>Años de experiencia</dt><dd>{anios}</dd></div>
-          <div><dt>Clientes</dt><dd>{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</dd></div>
+          {datos.cifras?.clientes && <div><dt>Clientes</dt><dd>{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</dd></div>}
         </dl>
       </aside>
     </div>

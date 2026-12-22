@@ -28,49 +28,40 @@ cita:
 
 identidad:
   nombre: "Asesoría Sando"
-  razonSocial: "Asesoría Sando"           # PENDIENTE: razón social exacta (p. ej. "..., S.L.")
-  cif: "B00000000"                         # PROVISIONAL
+  razonSocial: "Asesoría Sando"           # PENDIENTE: razón social exacta (p. ej. "..., S.L." o nombre del titular)
+  cif: "PENDIENTE"                         # PENDIENTE: NIF/CIF (obligatorio en el aviso legal)
   anioFundacion: 1993
-  colegiaciones:                           # PROVISIONAL
-    - "Colegio de Economistas"
-    - "Colegio de Graduados Sociales"
-    - "Asociación Española de Asesores Fiscales"
-  eslogan: "Tu asesoría fiscal, contable y laboral, cerca de ti y en tu móvil"   # PROVISIONAL
+  colegiaciones: []                        # Si os colegiáis o asociáis, añadidlas aquí (ej.: - "Colegio de Economistas")
+  eslogan: "Asesoría fiscal, laboral y contable"
 
 contacto:
-  direccion: "Calle Mayor, 10, 2.º A"      # PROVISIONAL
-  codigoPostal: "28001"                    # PROVISIONAL
-  ciudad: "Madrid"                         # PROVISIONAL
-  provincia: "Madrid"                      # PROVISIONAL
-  telefono: "+34 910 000 000"              # PROVISIONAL
-  whatsapp: "+34 600 000 000"              # PROVISIONAL
-  email: "info@example.com"                # PROVISIONAL
-  horario:                                 # PROVISIONAL
-    - "Lunes a jueves: 9:00 a 14:00 y 16:00 a 19:00"
-    - "Viernes: 9:00 a 15:00"
-  fichaGoogle: ""                          # PENDIENTE: enlace a la ficha de Google
-  redes:                                   # PENDIENTE
+  direccion: "Calle Arroyo Plaza, s/n"
+  codigoPostal: "18430"
+  ciudad: "Torvizcón"
+  provincia: "Granada"
+  telefono: "+34 958 85 20 30"
+  whatsapp: "+34 699 87 23 10"
+  email: "josemanuel@asesoriasando.com"
+  horario:                                 # CONFIRMAR los días (se ha supuesto de lunes a viernes)
+    - "Lunes a viernes: 9:00 a 14:00 y 17:00 a 20:00"
+  fichaGoogle: ""                          # PENDIENTE: enlace a la ficha de Google (cuando la tengáis)
+  redes:                                   # Vacío = no se muestran
     linkedin: ""
     instagram: ""
 
-cifras:                                    # PROVISIONAL (datos de confianza del inicio)
-  clientes: "+350"
-  valoracionGoogle: "4,9"
+cifras:                                    # Opcional: vacío = no se muestra. Solo datos reales.
+  clientes: ""                             # ej.: "+350"
+  valoracionGoogle: ""                     # ej.: "4,9" (la nota de vuestra ficha de Google)
 
-clientes:                                  # PROVISIONAL
-  tipos: ["Autónomos", "Pymes", "Particulares"]
-  sectores: ["Hostelería", "Comercio", "Construcción", "Profesionales liberales", "Tecnología"]
+clientes:
+  tipos: ["Particulares", "Autónomos", "Pymes"]
 
-opiniones:                                 # PROVISIONAL: sustituir por opiniones reales (por ejemplo, de Google)
-  - texto: "Desde que llevan mi contabilidad no tengo que preocuparme por los plazos. Siempre me avisan con tiempo y me explican todo con claridad."
-    autor: "Laura M."
-    tipo: "Autónoma, diseño gráfico"
-  - texto: "Nos ayudaron a constituir la sociedad y ahora gestionan las nóminas de nuestros doce empleados. Rápidos, cercanos y muy profesionales."
-    autor: "Javier R."
-    tipo: "Gerente, empresa de reformas"
-  - texto: "Me resolvieron la herencia de mis padres con mucha paciencia y sin complicaciones. Totalmente recomendables."
-    autor: "Carmen G."
-    tipo: "Particular"
+# Opiniones de clientes: se muestran en «Quiénes somos» solo si hay alguna.
+# Copiadlas de vuestra ficha de Google (solo opiniones reales y con permiso). Ejemplo:
+#  - texto: "Muy buen trato y siempre al día con los plazos."
+#    autor: "Nombre I."
+#    tipo: "Autónomo"
+opiniones: []
 
 legal:                                     # PENDIENTE: datos para el aviso legal y la política de privacidad
   # Si es sociedad: "Inscrita en el Registro Mercantil de [provincia], tomo X, folio X, hoja X"
@@ -79,44 +70,41 @@ legal:                                     # PENDIENTE: datos para el aviso lega
   colegiacion: ""
   # Delegado de protección de datos (solo si lo tenéis designado): nombre y email
   delegadoProteccionDatos: ""
+  # Si mediáis seguros: tipo de mediador y n.º de inscripción en el registro de la DGSFP (obligatorio)
+  # Ej.: "Agente de seguros vinculado, inscrito en la DGSFP con la clave C0000X00000000"
+  mediadorSeguros: ""
   fechaActualizacion: "2026-12-19"
 
 fotos:                                     # Fotos opcionales: mientras estén vacías, no se muestran.
   oficina: ""      # Foto del interior de la oficina (horizontal). Sale en «Quiénes somos». Ej.: "/imagenes/oficina.jpg"
   fachada: ""      # Foto de la fachada o del portal, para encontraros. Sale en «Contacto».
 
-equipo:                                    # PROVISIONAL: nombre, cargo, una línea y foto de cada persona
-  - nombre: "Nombre y apellidos"
-    cargo: "Socio director · Economista"
-    descripcion: "Más de 30 años asesorando a empresas y autónomos en materia fiscal y contable."
-    foto: ""
-  - nombre: "Nombre y apellidos"
-    cargo: "Responsable del área laboral · Graduado social"
-    descripcion: "Especialista en nóminas, contratación y relaciones con la Seguridad Social."
-    foto: ""
-  - nombre: "Nombre y apellidos"
-    cargo: "Asesora fiscal"
-    descripcion: "Declaraciones de la renta, herencias y fiscalidad de particulares."
-    foto: ""
-precios: ""                                # PENDIENTE (opcional): "desde X €/mes"
+# Equipo: se muestra en «Quiénes somos» solo si hay alguien. Ejemplo:
+#  - nombre: "José Manuel ..."
+#    cargo: "Asesor fiscal"
+#    descripcion: "Una línea sobre la persona."
+#    foto: "/imagenes/equipo-jose-manuel.jpg"
+equipo: []
+
+precios: ""                                # Opcional: "desde X €/mes"
 ---
 
 # Datos por completar
 
-Esta lista indica lo que falta para que la web esté lista para publicarse:
+Lo que falta (lo demás ya está con datos reales):
 
-- [x] Nombre comercial (Asesoría Sando) y año de fundación (1993)
-- [ ] Razón social, CIF y datos del Registro Mercantil (aviso legal)
+- [x] Nombre, año de fundación, dirección, teléfono, WhatsApp, email y horario
+- [x] Servicios (8 áreas) y tipos de clientes
+- [x] Logotipo (vectorial, alta calidad)
+- [ ] Confirmar los días del horario (se ha puesto de lunes a viernes)
+- [ ] Razón social y NIF/CIF (obligatorios en el aviso legal y la política de privacidad)
+- [ ] Si mediáis seguros: número de inscripción como mediador (DGSFP), obligatorio en el aviso legal
 - [ ] Revisión de los textos legales por un profesional
-- [ ] Colegiaciones (con número de colegiado)
-- [ ] Dirección, teléfono, WhatsApp, email y horario
-- [ ] Redes sociales y enlace a la ficha de Google
-- [ ] Qué incluye cada servicio (carpeta `contenido/servicios`)
-- [ ] Tipos de clientes y sectores
-- [ ] Equipo (nombre, cargo, una línea y foto)
-- [ ] Opiniones reales de clientes
-- [ ] Cifras de confianza (número de clientes, valoración)
-- [x] Logotipo (vectorizado a partir de la imagen de Facebook; mejor si tenéis el archivo original)
-- [ ] Respuestas a las preguntas frecuentes (archivo `contenido/preguntas-frecuentes.yml`)
-- [ ] Fotos (carpeta `public/imagenes`)
+- [ ] Proveedor del correo electrónico (para la política de privacidad)
+- [ ] Ficha de Google y redes sociales (opcional)
+- [ ] Equipo, opiniones reales y cifras (opcional: si no hay, no se muestran)
+- [ ] Historia de la asesoría (página «Quiénes somos», ahora texto provisional)
+- [ ] Revisar las respuestas de las preguntas frecuentes (provisionales)
+- [ ] Confirmar los compromisos que aparecen en la web: «respuesta en menos de 24 h» y «primera consulta sin compromiso»
+- [ ] Fotos de la oficina y de la fachada (opcional)
 - [ ] Revisar y aprobar los artículos de ejemplo del blog (están en borrador)

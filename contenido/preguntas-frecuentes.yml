@@ -1,5 +1,5 @@
 # Preguntas frecuentes de la web (portada y página «Preguntas frecuentes»).
-# Lo más fácil es editarlas desde el panel (/admin). Respuestas PROVISIONALES: revisarlas.
+# Lo más fácil es editarlas desde el panel (/admin). Respuestas PROVISIONALES: revisarlas. Cada servicio tiene además sus propias preguntas.
 preguntas:
   - pregunta: "¿Qué documentos necesito para hacer la renta?"
     respuesta: "DNI, referencia catastral de tus inmuebles, certificados de retenciones de tu empresa o del paro, datos de cuentas bancarias, gastos deducibles (alquiler, aportaciones a planes de pensiones, donativos) y la declaración del año anterior. Te enviamos una lista personalizada al pedir cita."
@@ -13,3 +13,15 @@ preguntas:
     respuesta: "Las dos cosas. Puedes enviarnos la documentación por correo o WhatsApp sin desplazarte, y venir a la oficina cuando necesites hablarlo en persona."
   - pregunta: "¿Cómo pido cita?"
     respuesta: "Desde el botón «Pedir cita» de la web, por teléfono, por WhatsApp o por email. Te respondemos en menos de 24 horas laborables."
+  - pregunta: "¿Dónde estáis y cuál es vuestro horario?"
+    respuesta: "Estamos en la Calle Arroyo Plaza, s/n, en Torvizcón (Granada). Abrimos de lunes a viernes de 9:00 a 14:00 y de 17:00 a 20:00."
+  - pregunta: "¿Atendéis solo a clientes de Torvizcón?"
+    respuesta: "No. Atendemos a clientes de toda La Alpujarra y de la provincia de Granada, y gracias al correo y a WhatsApp también a personas de fuera que prefieren gestionarlo todo a distancia."
+  - pregunta: "¿Qué servicios ofrecéis?"
+    respuesta: "Asesoría fiscal, contable, laboral y mercantil; área jurídica (herencias y contratos); seguros; asesoría financiera; y gestoría administrativa con trámites de tráfico y certificados digitales. Todo en una misma oficina."
+  - pregunta: "¿Trabajáis con algún sector en concreto?"
+    respuesta: "Trabajamos con particulares, autónomos y pymes de todo tipo de sectores: comercio, hostelería, agricultura, construcción, servicios profesionales y muchos más."
+  - pregunta: "¿La primera consulta tiene coste?"
+    respuesta: "La primera conversación para conocer tu caso es sin compromiso. Después te damos un presupuesto claro antes de empezar."
+  - pregunta: "¿Qué pasa si recibo una carta de Hacienda o de la Seguridad Social?"
+    respuesta: "Tráenosla o envíanos una foto por WhatsApp. La revisamos, te explicamos qué significa y preparamos la respuesta dentro del plazo."

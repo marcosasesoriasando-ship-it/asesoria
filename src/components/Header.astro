@@ -16,9 +16,9 @@ const menus: { id: string; label: string; base: string[]; enlaces: Enlace[] }[] 
     base: ['/nosotros'],
     enlaces: [
       { href: '/nosotros', label: 'La asesoría', texto: `Desde ${datos.identidad.anioFundacion}, cerca de ti` },
-      { href: '/nosotros#equipo', label: 'Equipo', texto: 'Las personas que te atenderán' },
+      ...(datos.equipo?.length ? [{ href: '/nosotros#equipo', label: 'Equipo', texto: 'Las personas que te atenderán' }] : []),
       { href: '/nosotros#como-trabajamos', label: 'Cómo trabajamos', texto: 'Por qué elegirnos y cómo empezar' },
-      { href: '/nosotros#opiniones', label: 'Opiniones', texto: 'Lo que dicen nuestros clientes' },
+      ...(datos.opiniones?.length ? [{ href: '/nosotros#opiniones', label: 'Opiniones', texto: 'Lo que dicen nuestros clientes' }] : []),
     ],
   },
   {

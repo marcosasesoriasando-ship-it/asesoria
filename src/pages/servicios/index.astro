@@ -7,11 +7,11 @@ import { datos, getServicios } from '../../lib/datos';
 const servicios = await getServicios();
 const ciudad = datos.contacto.ciudad;
 ---
-<Base title={`Servicios de asesoría en ${ciudad}`} description={`Asesoría fiscal, contable, laboral, mercantil y consultoría económica en ${ciudad} para autónomos, pymes y particulares.`}>
+<Base title={`Servicios de asesoría en ${ciudad}`} description={`Asesoría fiscal, contable, laboral, mercantil, jurídica, seguros, financiera y gestoría de tráfico en ${ciudad} para autónomos, pymes y particulares.`}>
   <CabeceraPagina
     titulo={`Servicios de asesoría en ${ciudad}`}
     antetitulo="Servicios"
-    intro="Fiscal, contable, laboral y mercantil en un mismo equipo. Elige un área para ver todo lo que incluye."
+    intro="Fiscal, contable, laboral, mercantil, jurídica, seguros, finanzas y gestoría: todo en una misma oficina. Elige un área para ver lo que incluye."
     migas={[{ label: 'Servicios' }]}
   />
   <section class="section">

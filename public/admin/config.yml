@@ -13,8 +13,8 @@ backend:
     deleteMedia: "Borrar imagen «{{path}}»"
 
 locale: es
-site_url: https://www.example.com      # PENDIENTE: cambiar por el dominio
-display_url: https://www.example.com
+site_url: https://www.asesoriasando.com
+display_url: https://www.asesoriasando.com
 logo_url: /favicon.svg
 
 media_folder: public/imagenes
@@ -55,7 +55,7 @@ collections:
     fields:
       - { name: nombre, label: Nombre del servicio, widget: string }
       - { name: orden, label: "Orden en el que aparece (1 = primero)", widget: number, value_type: int, default: 99 }
-      - { name: icono, label: Icono, widget: select, options: [fiscal, contable, laboral, mercantil, consultoria, particulares] }
+      - { name: icono, label: Icono, widget: select, options: [fiscal, contable, laboral, mercantil, juridica, seguros, consultoria, gestoria, particulares] }
       - { name: resumen, label: "Resumen corto (tarjeta de la portada)", widget: text }
       - { name: tituloSeo, label: "Título para Google (sin la ciudad, se añade sola)", widget: string }
       - { name: descripcionSeo, label: "Descripción para Google (unas 150-160 letras)", widget: text }
@@ -100,7 +100,7 @@ collections:
               - { name: razonSocial, label: Razón social, widget: string }
               - { name: cif, label: CIF, widget: string }
               - { name: anioFundacion, label: Año de fundación, widget: number, value_type: int }
-              - { name: colegiaciones, label: Colegiaciones y asociaciones, widget: list, field: { name: nombre, label: Nombre, widget: string } }
+              - { name: colegiaciones, label: Colegiaciones y asociaciones, widget: list, required: false, field: { name: nombre, label: Nombre, widget: string } }
               - { name: eslogan, label: Eslogan, widget: string, required: false }
           - name: contacto
             label: Contacto
@@ -122,20 +122,20 @@ collections:
                   - { name: linkedin, label: LinkedIn, widget: string, required: false }
                   - { name: instagram, label: Instagram, widget: string, required: false }
           - name: cifras
-            label: Cifras de confianza
+            label: "Cifras de confianza (opcional: vacío = no se muestra)"
             widget: object
             fields:
-              - { name: clientes, label: "Número de clientes (p. ej. +350)", widget: string }
-              - { name: valoracionGoogle, label: "Valoración en Google (p. ej. 4,9)", widget: string }
+              - { name: clientes, label: "Número de clientes (p. ej. +350)", widget: string, required: false }
+              - { name: valoracionGoogle, label: "Valoración en Google (p. ej. 4,9)", widget: string, required: false }
           - name: clientes
             label: Clientes
             widget: object
             fields:
               - { name: tipos, label: Tipos de cliente, widget: list, field: { name: tipo, label: Tipo, widget: string } }
-              - { name: sectores, label: Sectores, widget: list, field: { name: sector, label: Sector, widget: string } }
           - name: opiniones
             label: Opiniones de clientes
             widget: list
+            required: false
             summary: "{{fields.autor}}"
             fields:
               - { name: texto, label: Opinión, widget: text }
@@ -147,6 +147,7 @@ collections:
             fields:
               - { name: registroMercantil, label: "Datos del Registro Mercantil (si sois sociedad)", widget: string, required: false }
               - { name: colegiacion, label: "Colegio profesional y n.º de colegiado", widget: string, required: false }
+              - { name: mediadorSeguros, label: "Mediación de seguros: tipo y n.º de inscripción en la DGSFP (si aplica)", widget: string, required: false }
               - { name: delegadoProteccionDatos, label: "Delegado de protección de datos (si lo hay)", widget: string, required: false }
               - { name: fechaActualizacion, label: Fecha de actualización de los textos legales, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
           - name: fotos
