@@ -150,7 +150,7 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
         <!-- Mapa: imagen fija (OpenStreetMap, sin cookies). El mapa interactivo de Google solo se carga si la persona lo pide -->
         <div class="map" data-mapa={mapaUrl}>
           <a class="map-img" href={mapaEnlace} target="_blank" rel="noopener">
-            <img src="/imagenes/mapa-oficina.png" width="1200" height="900" loading="lazy"
+            <img src="/imagenes/mapa-oficina.png" width="1200" height="900" decoding="async"
               alt={`Mapa de ${c.ciudad} con la ubicación de la oficina en ${c.direccion}. Abre Google Maps para ver cómo llegar.`} />
             <span class="map-dir">{c.direccion} · {c.codigoPostal} {c.ciudad}</span>
             <span class="map-credito">© colaboradores de OpenStreetMap</span>

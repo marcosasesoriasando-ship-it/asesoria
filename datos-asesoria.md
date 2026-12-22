@@ -35,7 +35,7 @@ identidad:
   eslogan: "Asesoría fiscal, laboral y contable"
 
 contacto:
-  direccion: "Calle Arroyo Plaza, s/n"
+  direccion: "Calle Arroyo Plaza, 10"
   codigoPostal: "18430"
   ciudad: "Torvizcón"
   provincia: "Granada"
