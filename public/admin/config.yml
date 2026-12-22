@@ -149,6 +149,13 @@ collections:
               - { name: colegiacion, label: "Colegio profesional y n.º de colegiado", widget: string, required: false }
               - { name: delegadoProteccionDatos, label: "Delegado de protección de datos (si lo hay)", widget: string, required: false }
               - { name: fechaActualizacion, label: Fecha de actualización de los textos legales, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+          - name: fotos
+            label: Fotos de la asesoría (opcionales)
+            widget: object
+            required: false
+            fields:
+              - { name: oficina, label: "Foto de la oficina (sale en «Quiénes somos»)", widget: image, required: false }
+              - { name: fachada, label: "Foto de la fachada o portal (sale en «Contacto»)", widget: image, required: false }
           - name: equipo
             label: Equipo
             widget: list

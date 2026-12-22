@@ -30,6 +30,12 @@ const equipo: any[] = datos.equipo ?? [];
     </div>
   </section>
 
+  {datos.fotos?.oficina && (
+    <div class="container foto-oficina">
+      <img src={datos.fotos.oficina} alt={`Oficina de ${id.nombre} en ${datos.contacto.ciudad}`} loading="lazy" width="1600" height="900" />
+    </div>
+  )}
+
   {p.valores.length > 0 && (
     <section class="section section--soft" aria-labelledby="valores-title">
       <div class="container">
@@ -90,7 +96,7 @@ const equipo: any[] = datos.equipo ?? [];
           </li>
           <li>
             <h3>Todo digital, si lo prefieres</h3>
-            <p>Envía tus facturas por WhatsApp o email y reúnete con nosotros por videollamada.</p>
+            <p>Envía tus facturas por WhatsApp o email, sin desplazarte, y ven a la oficina cuando necesites hablarlo en persona.</p>
           </li>
         </ul>
       </div>
@@ -140,7 +146,7 @@ const equipo: any[] = datos.equipo ?? [];
     </section>
   )}
 
-  <div class="section"><CtaBanda titulo="¿Quieres conocernos?" texto="Ven a la oficina o reúnete con nosotros por videollamada. La primera consulta no tiene compromiso." /></div>
+  <div class="section"><CtaBanda titulo="¿Quieres conocernos?" texto="Ven a la oficina a conocernos. La primera consulta no tiene compromiso." /></div>
 </Base>
 
 <style>
@@ -167,6 +173,8 @@ const equipo: any[] = datos.equipo ?? [];
   .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: 0; }
   .badges li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .9rem 1.5rem; font-weight: 600; color: var(--brand-900); }
   .anchor { scroll-margin-top: 80px; }
+  .foto-oficina { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .foto-oficina img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius-lg); }
   /* ---------- Por qué ---------- */
   .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .muted { color: var(--muted); font-size: 1.125rem; }

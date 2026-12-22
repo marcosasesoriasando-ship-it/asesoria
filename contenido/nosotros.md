@@ -15,4 +15,4 @@ Asesoría Sando nació en 1993 con una idea sencilla: que cualquier persona o em
 
 Con los años hemos crecido junto a nuestros clientes. Muchos de los que empezaron con nosotros como autónomos hoy son empresas con plantilla, y seguimos a su lado en cada etapa.
 
-Hoy combinamos la experiencia de más de tres décadas con herramientas digitales que te permiten enviarnos la documentación desde el móvil, reunirte por videollamada y tener siempre a mano tus impuestos al día.
+Hoy combinamos la experiencia de más de tres décadas con herramientas digitales que te permiten enviarnos la documentación desde el móvil y tener siempre a mano tus impuestos al día.

@@ -81,6 +81,10 @@ legal:                                     # PENDIENTE: datos para el aviso lega
   delegadoProteccionDatos: ""
   fechaActualizacion: "2026-12-19"
 
+fotos:                                     # Fotos opcionales: mientras estén vacías, no se muestran.
+  oficina: ""      # Foto del interior de la oficina (horizontal). Sale en «Quiénes somos». Ej.: "/imagenes/oficina.jpg"
+  fachada: ""      # Foto de la fachada o del portal, para encontraros. Sale en «Contacto».
+
 equipo:                                    # PROVISIONAL: nombre, cargo, una línea y foto de cada persona
   - nombre: "Nombre y apellidos"
     cargo: "Socio director · Economista"

@@ -85,7 +85,6 @@ const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&q
               <label><input type="radio" name="contacto-preferido" value="Teléfono" checked /> Teléfono</label>
               <label><input type="radio" name="contacto-preferido" value="Email" /> Email</label>
               <label><input type="radio" name="contacto-preferido" value="WhatsApp" /> WhatsApp</label>
-              <label><input type="radio" name="contacto-preferido" value="Videollamada" /> Videollamada</label>
             </div>
           </fieldset>
 
@@ -139,6 +138,13 @@ const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&q
             <div><p class="k">Horario</p>{c.horario.map((h: string) => <p class="v">{h}</p>)}</div>
           </li>
         </ul>
+
+        {datos.fotos?.fachada && (
+          <figure class="fachada">
+            <img src={datos.fotos.fachada} alt={`Fachada de ${datos.identidad.nombre}: ${c.direccion}`} loading="lazy" width="1200" height="900" />
+            <figcaption>Así nos encontrarás: {c.direccion}</figcaption>
+          </figure>
+        )}
 
         <!-- Mapa: solo se carga si la persona lo pide (Google instala cookies) -->
         <div class="map" data-mapa={mapaUrl}>
@@ -212,6 +218,9 @@ const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&q
   .calendly p { margin: 0; }
 
   .info { display: grid; gap: 1.5rem; }
+  .fachada { margin: 0; }
+  .fachada img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+  .fachada figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
   .channels { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
   .channels li { display: flex; gap: 1rem; align-items: flex-start; }
   .ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--soft); color: var(--accent-700); }
