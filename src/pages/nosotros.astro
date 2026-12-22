@@ -5,6 +5,7 @@ import CtaBanda from '../components/CtaBanda.astro';
 import { getEntry, render } from 'astro:content';
 import { datos, anios } from '../lib/datos';
 import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
+import Logo from '../components/Logo.astro';
 
 const pagina = await getEntry('paginas', 'nosotros');
 if (!pagina) throw new Error('Falta contenido/nosotros.md');
@@ -20,7 +21,7 @@ const equipo: any[] = datos.equipo ?? [];
     <div class="container story">
       <div class="prose"><Content /></div>
       <aside class="since" aria-label="Datos de la asesoría">
-        <span class="mark" aria-hidden="true" set:html={monograma} />
+        <span class="mark" aria-hidden="true"><Logo variante="completo" /></span>
         <dl>
           <div><dt>Desde</dt><dd>{id.anioFundacion}</dd></div>
           <div><dt>Años de experiencia</dt><dd>{anios}</dd></div>
@@ -151,12 +152,11 @@ const equipo: any[] = datos.equipo ?? [];
 
 <style>
   .story { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .since { background: var(--brand-900); color: var(--on-dark); border-radius: var(--radius-lg); padding: 2.25rem; }
-  .mark { display: block; width: 120px; color: var(--white); margin-bottom: 1.75rem; }
-  .mark :global(svg) { width: 100%; height: auto; }
+  .since { background: var(--cab-fondo); color: var(--cab-suave); border-radius: var(--radius-lg); padding: 2.25rem; }
+  .mark { display: block; width: 170px; color: var(--cab-texto); margin-bottom: 1.75rem; }
   .since dl { margin: 0; display: grid; gap: 1.25rem; }
-  .since dt { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-muted); }
-  .since dd { margin: .2rem 0 0; font: 600 2.4rem/1 var(--font-serif); color: var(--white); }
+  .since dt { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cab-suave); }
+  .since dd { margin: .2rem 0 0; font: 600 2.4rem/1 var(--font-serif); color: var(--cab-texto); }
   .since .plus { font-family: var(--font-sans); font-weight: 300; font-size: .8em; vertical-align: .12em; margin-right: .06em; }
   .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
   .values li { background: var(--white); border-radius: var(--radius); padding: 2rem; }
@@ -165,7 +165,7 @@ const equipo: any[] = datos.equipo ?? [];
   .values p { color: var(--muted); margin: 0; font-size: 1rem; }
   .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 0; }
   .team img, .team .ph { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.25rem; }
-  .team .ph { display: grid; place-items: center; background: var(--soft); color: var(--line); padding: 28%; }
+  .team .ph { display: grid; place-items: center; background: var(--cab-fondo); color: var(--cab-texto); padding: 28%; }
   .team .ph :global(svg) { width: 100%; height: auto; }
   .team h3 { margin-bottom: .2rem; }
   .team .role { color: var(--accent-700); font-weight: 600; font-size: .95rem; margin-bottom: .5rem; }
