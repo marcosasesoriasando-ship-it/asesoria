@@ -3,5 +3,3 @@ dist/
 .astro/
 .netlify/
 .env
-# Generado al publicar a partir de los contenidos (asistente virtual)
-netlify/functions/chat/conocimiento.json

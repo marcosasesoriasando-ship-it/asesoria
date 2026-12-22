@@ -1,4 +1,4 @@
-# Preguntas frecuentes: se usan en la web y en el chatbot.
+# Preguntas frecuentes de la web (portada y página «Preguntas frecuentes»).
 # Lo más fácil es editarlas desde el panel (/admin). Respuestas PROVISIONALES: revisarlas.
 preguntas:
   - pregunta: "¿Qué documentos necesito para hacer la renta?"
