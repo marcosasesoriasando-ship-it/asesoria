@@ -174,7 +174,7 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
     const opt = Array.from(select.options).find((o) => o.value === servicio || o.text === servicio);
     if (opt) select.value = opt.value;
   }
-  // Mapa interactivo de Google: solo se carga con consentimiento (banner de cookies) o al pulsar "Ver mapa interactivo".
+  // Mapa interactivo de Google: solo se carga al pulsar "Ver mapa interactivo".
   // Mientras tanto se muestra una imagen fija del mapa (OpenStreetMap) guardada en la propia web, sin cookies.
   function cargarMapa() {
     const cont = document.querySelector<HTMLElement>('[data-mapa]');
@@ -198,11 +198,7 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
     } catch {}
     cargarMapa();
   });
-  try {
-    const c = JSON.parse(localStorage.getItem('consentimiento-cookies') || 'null');
-    if (c?.mapas && Date.now() - c.fecha < 365 * 24 * 3600 * 1000) cargarMapa();
-  } catch {}
-  document.addEventListener('consentimiento', (e: any) => { if (e.detail?.mapas) cargarMapa(); });
+  // La imagen del mapa se ve siempre; el mapa de Google solo sustituye a la imagen si la persona pulsa el botón.
 </script>
 
 <style>
