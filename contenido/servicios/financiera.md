@@ -1,9 +1,9 @@
 ---
-nombre: "Asesoría financiera"
+nombre: "Finanzas"
 orden: 7
 icono: consultoria
 resumen: "Radiografía financiera, presupuestos, deuda y financiación, inversión, ahorro y ventajas fiscales."
-tituloSeo: "Asesoría financiera para familias y empresas"
+tituloSeo: "Finanzas para familias, autónomos y empresas"
 descripcionSeo: "Radiografía financiera, presupuestos, optimización de deuda y financiación, planificación de inversiones y ahorro, y aprovechamiento de ventajas fiscales."
 incluye:
   - "Radiografía financiera: tu situación real, de un vistazo"

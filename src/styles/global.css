@@ -5,6 +5,10 @@
    ============================================================ */
 
 :root {
+  --cab-fondo: var(--brand-900);
+  --cab-texto: var(--white);
+  --cab-suave: var(--on-dark);
+  --cab-linea: rgba(255,255,255,.35);
   /* ---- Paleta 1: azul marino + dorado (paleta: "marino") ---- */
   --brand-950: #071624;
   --brand-900: #0b1f33;
@@ -43,8 +47,13 @@
   --brand-800: #202020;
   --brand-700: #303030;
   --brand-rgb: 70 70 70;
-  --accent-400: #cfcfcf;   /* gris claro sobre fondo negro */
-  --accent-500: #b4b4b4;   /* gris del fondo del logotipo (botones) */
+  --accent-400: #c4c4c4;   /* gris claro sobre fondo negro */
+  --accent-500: #a6a6a6;   /* gris exacto del fondo del logotipo */
+  /* Cabecera y portada con los colores del logotipo: fondo gris y negro */
+  --cab-fondo: #a6a6a6;
+  --cab-texto: #0b0b0b;
+  --cab-suave: #1f1f1f;
+  --cab-linea: rgba(0,0,0,.28);
   --accent-700: #5c5c5c;   /* gris oscuro, legible sobre blanco */
   --accent-rgb: 180 180 180;
   --soft: #f3f3f2;
@@ -150,7 +159,8 @@ a:hover { color: var(--accent-700); }
   color: var(--accent-700); margin-bottom: 1rem;
 }
 .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
-.section--dark .eyebrow, .hero .eyebrow { color: var(--accent-400); }
+.section--dark .eyebrow { color: var(--accent-400); }
+.hero .eyebrow { color: var(--cab-suave); }
 
 .section-head { max-width: 680px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .section-head p { color: var(--muted); font-size: 1.125rem; }
@@ -240,5 +250,9 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--brand-700)
 /* Paleta Sando: botón principal negro sobre fondo claro y gris (como el logotipo) sobre fondo oscuro */
 [data-paleta="sando"] .btn--accent { background: var(--brand-900); color: var(--white); }
 [data-paleta="sando"] .btn--accent:hover { background: var(--brand-700); color: var(--white); box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
-[data-paleta="sando"] :is(.hero, .section--dark, .page-hero, .cta-box) .btn--accent { background: var(--accent-500); color: var(--brand-950); }
-[data-paleta="sando"] :is(.hero, .section--dark, .page-hero, .cta-box) .btn--accent:hover { background: var(--accent-400); color: var(--brand-950); }
+[data-paleta="sando"] :is(.section--dark, .cta-box) .btn--accent { background: var(--accent-500); color: var(--brand-950); }
+[data-paleta="sando"] :is(.section--dark, .cta-box) .btn--accent:hover { background: var(--accent-400); color: var(--brand-950); }
+
+/* Botón con borde para fondos de cabecera (gris del logotipo u oscuro) */
+.btn--ghost-cab { border-color: var(--cab-texto); color: var(--cab-texto); }
+.btn--ghost-cab:hover { background: var(--cab-texto); color: var(--cab-fondo); }

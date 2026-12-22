@@ -21,17 +21,16 @@ const todas = [{ href: '/', label: 'Inicio' }, ...migas];
 </section>
 <style>
   .page-hero {
-    background:
-      radial-gradient(700px 380px at 90% 0%, rgb(var(--accent-rgb) / .16), transparent 60%),
-      var(--brand-900);
-    color: var(--on-dark);
+    background: var(--cab-fondo);
+    color: var(--cab-suave);
+    border-top: 1px solid var(--cab-linea);
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
   }
-  h1 { color: var(--white); font-size: clamp(2.1rem, 4.6vw, 3.3rem); max-width: 20em; }
+  h1 { color: var(--cab-texto); font-size: clamp(2.1rem, 4.6vw, 3.3rem); max-width: 20em; }
   .intro { font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 40em; margin: 0; }
-  .eyebrow { color: var(--accent-400); }
-  .crumbs ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 2rem; font-size: .875rem; color: var(--on-dark-muted); }
+  .eyebrow { color: var(--cab-suave); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 2rem; font-size: .875rem; color: var(--cab-suave); }
   .crumbs li + li::before { content: '/'; margin-right: .4rem; opacity: .6; }
-  .crumbs a { color: var(--on-dark-strong); text-decoration: none; }
-  .crumbs a:hover { color: var(--accent-400); text-decoration: underline; }
+  .crumbs a { color: var(--cab-texto); text-decoration: underline; text-decoration-color: var(--cab-linea); }
+  .crumbs a:hover { color: var(--cab-texto); text-decoration-color: currentColor; }
 </style>

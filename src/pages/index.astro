@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { datos, anios, waHref, getServicios } from '../lib/datos';
-import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
-import calendario from '../data/calendario-fiscal.json';
+import Logo from '../components/Logo.astro';
 
 const c = datos.contacto;
 const id = datos.identidad;
@@ -12,16 +11,11 @@ const porId = (ids: string[]) => ids.map((x) => servicios.find((sv) => sv.id ===
 // Tarjetas de la portada. Para cambiar qué servicios salen en cada una, cambia los nombres de archivo
 // de contenido/servicios (sin «.md»).
 const perfiles = [
-  { titulo: 'Particulares', texto: 'Declaración de la renta, herencias, contratos, seguros y trámites de tráfico. Todo en una misma oficina.', servicios: porId(['fiscal', 'juridica', 'seguros', 'gestoria']) },
+  { titulo: 'Particulares', texto: 'Declaración de la renta, herencias, seguros, tráfico, jubilación y prestaciones. Todo en una misma oficina.', servicios: porId(['fiscal', 'juridica', 'seguros', 'gestoria']) },
   { titulo: 'Autónomos', texto: 'Alta, IVA e IRPF trimestral, contabilidad y nóminas. Tú trabajas; nosotros cumplimos los plazos.', servicios: porId(['mercantil', 'fiscal', 'contable', 'laboral']), destacado: true },
   { titulo: 'Pymes', texto: 'Contabilidad, Impuesto sobre Sociedades, nóminas, finanzas y seguros para que tu empresa crezca tranquila.', servicios: porId(['contable', 'laboral', 'financiera', 'seguros']) },
 ];
 
-const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
-const plazos = calendario.plazos.map((p) => {
-  const [d, m] = fmt.format(new Date(p.fecha + 'T12:00:00')).replace('.', '').split(' ');
-  return { ...p, dia: d, mes: m };
-});
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -60,7 +54,6 @@ const jsonLd = {
 >
   <!-- ===================== HERO ===================== -->
   <section class="hero" aria-labelledby="hero-title">
-    <span class="hero-mark" aria-hidden="true" set:html={monograma} />
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Asesoría integral en {c.ciudad}</p>
@@ -70,16 +63,16 @@ const jsonLd = {
           Te lo explicamos con claridad, cumplimos cada plazo y te atendemos en la oficina o por WhatsApp.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--accent" href="/contacto#cita">
+          <a class="btn btn--primary" href="/contacto#cita">
             Pedir cita
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost-light" href={waHref(c.whatsapp)} target="_blank" rel="noopener">
+          <a class="btn btn--ghost-cab" href={waHref(c.whatsapp)} target="_blank" rel="noopener">
             Escríbenos por WhatsApp
           </a>
         </div>
         <ul class="hero-badges" aria-label={id.colegiaciones?.length ? 'Colegiaciones y asociaciones' : 'Puntos fuertes'}>
-          {(id.colegiaciones?.length ? id.colegiaciones : [`Desde ${id.anioFundacion}`, 'Fiscal, laboral y contable', 'Seguros y tráfico']).map((col: string) => (
+          {(id.colegiaciones?.length ? id.colegiaciones : [`Desde ${id.anioFundacion}`, 'Fiscal, laboral y contable', 'Tráfico y gestiones varias']).map((col: string) => (
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
               {col}
@@ -88,26 +81,7 @@ const jsonLd = {
         </ul>
       </div>
 
-      <aside class="hero-card" aria-labelledby="proximos-title">
-        <div class="card-head">
-          <p id="proximos-title">Próximos plazos fiscales</p>
-          <span class="live"><span aria-hidden="true"></span>Al día</span>
-        </div>
-        <ol class="deadlines" data-plazos data-max="3">
-          {plazos.map((p) => (
-            <li data-fecha={p.fecha} hidden>
-              <span class="date"><b>{p.dia}</b>{p.mes}</span>
-              <span class="what"><strong>{p.titulo}</strong><small>{p.modelos}</small></span>
-              <span class="left" data-quedan></span>
-            </li>
-          ))}
-        </ol>
-        <a href="/calendario-fiscal" class="card-link">Ver calendario completo →</a>
-        <div class="chip" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Respuesta en menos de 24 h
-        </div>
-      </aside>
+      <div class="hero-logo" aria-hidden="true"><Logo variante="completo" /></div>
     </div>
   </section>
 
@@ -145,89 +119,26 @@ const jsonLd = {
   </section>
 </Base>
 
-<script>
-  // Muestra solo los plazos que aún no han pasado y calcula los días que quedan.
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  document.querySelectorAll<HTMLElement>('[data-plazos]').forEach((lista) => {
-    const max = Number(lista.dataset.max || 4);
-    let mostrados = 0;
-    lista.querySelectorAll<HTMLElement>('li[data-fecha]').forEach((li) => {
-      const fecha = new Date(li.dataset.fecha + 'T00:00:00');
-      const dias = Math.round((fecha.getTime() - hoy.getTime()) / 86400000);
-      if (dias < 0 || mostrados >= max) return;
-      mostrados++;
-      li.hidden = false;
-      const q = li.querySelector('[data-quedan]');
-      if (q) {
-        q.textContent = dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana' : `${dias} días`;
-        if (dias <= 7) q.classList.add('soon');
-      }
-    });
-  });
-</script>
 
 <style>
   /* ---------- Hero ---------- */
   .hero {
     position: relative; overflow: hidden;
-    background:
-      radial-gradient(900px 500px at 85% 10%, rgb(var(--accent-rgb) / .18), transparent 60%),
-      radial-gradient(700px 500px at 0% 100%, rgb(var(--brand-rgb) / .7), transparent 60%),
-      var(--brand-900);
-    color: var(--on-dark);
-    padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
+    background: var(--cab-fondo);
+    color: var(--cab-suave);
+    border-top: 1px solid var(--cab-linea);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
   }
-  .hero::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
-  }
-  .hero-mark {
-    position: absolute; right: -4%; top: 50%; transform: translateY(-50%);
-    width: min(62vw, 820px); color: var(--white); opacity: .045; pointer-events: none;
-  }
-  .hero-mark :global(svg) { width: 100%; height: auto; display: block; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
-  .hero h1 { color: var(--white); }
-  .hero h1 em { font-style: italic; color: var(--accent-400); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .hero h1 { color: var(--cab-texto); }
+  .hero h1 em { font-style: italic; color: var(--cab-texto); }
   .lead { font-size: clamp(1.075rem, 1.6vw, 1.25rem); max-width: 37em; margin-bottom: 2rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2.5rem; }
-  .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 0; font-size: .9rem; color: var(--on-dark-muted); }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 0; font-size: .9rem; font-weight: 500; color: var(--cab-texto); }
   .hero-badges li { display: flex; align-items: center; gap: .45rem; }
-  .hero-badges svg { width: 16px; height: 16px; color: var(--accent-400); }
+  .hero-badges svg { width: 16px; height: 16px; }
+  .hero-logo { color: var(--cab-texto); width: min(100%, 440px); justify-self: center; }
 
-  .hero-card {
-    position: relative;
-    background: var(--white); color: var(--ink);
-    border-radius: var(--radius-lg); padding: 1.6rem;
-    box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
-  }
-  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-  .card-head p { margin: 0; font: 600 1.2rem/1.2 var(--font-serif); color: var(--brand-900); }
-  .live { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; color: #1a7a45; background: #e7f6ee; padding: .3rem .65rem; border-radius: 999px; }
-  .live span { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
-
-  .deadlines { list-style: none; margin: 0 0 1rem; padding: 0; }
-  .deadlines li { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--line); }
-  .deadlines li:first-child { border-top: 0; }
-  .date { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--soft); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); line-height: 1.1; }
-  .date b { font: 600 1.35rem/1 var(--font-serif); color: var(--brand-900); letter-spacing: 0; }
-  .what strong { display: block; font-size: .93rem; font-weight: 600; line-height: 1.35; }
-  .what small { color: var(--muted); font-size: .82rem; }
-  .left { font-size: .78rem; font-weight: 600; color: var(--brand-700); background: var(--tint); padding: .3rem .6rem; border-radius: 999px; white-space: nowrap; }
-  .left.soon { color: #8a3b12; background: #fdeee4; }
-  .card-link { font-size: .9rem; font-weight: 600; text-decoration: none; }
-  .chip {
-    position: absolute; left: -1.5rem; bottom: -1.4rem;
-    display: flex; align-items: center; gap: .5rem;
-    background: var(--accent-500); color: var(--brand-950);
-    font-size: .85rem; font-weight: 600; padding: .65rem 1rem; border-radius: 999px;
-    box-shadow: var(--shadow-md);
-  }
-  .chip svg { width: 18px; height: 18px; }
 
   /* ---------- Cifras ---------- */
   .stats { background: var(--white); border-bottom: 1px solid var(--line); }
@@ -263,13 +174,12 @@ const jsonLd = {
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: 1fr; }
     .paths-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
-    .hero-card { max-width: 520px; }
+    .hero-logo { display: none; }
   }
   @media (max-width: 720px) {
     .stats-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
     .stats-grid li:nth-child(3) { border-left: 0; }
     .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .chip { left: 1rem; }
     .hero-actions .btn { width: 100%; }
   }
 </style>

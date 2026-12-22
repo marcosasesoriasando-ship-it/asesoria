@@ -37,7 +37,7 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label={`${nombre}, ir al inicio`}>
-      <Logo />
+      <Logo variante="completo" />
     </a>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
@@ -154,17 +154,16 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(160%) blur(10px);
-    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    background: var(--cab-fondo);
+    color: var(--cab-texto);
     border-bottom: 1px solid transparent;
     transition: border-color .2s, box-shadow .2s;
   }
-  .site-header.is-scrolled { border-color: var(--line); box-shadow: var(--shadow-sm); }
-  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 1.5rem; }
+  .site-header.is-scrolled { border-color: var(--cab-linea); box-shadow: var(--shadow-sm); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--alto-cab, 108px); gap: 1.5rem; }
 
-  .brand { display: flex; align-items: center; text-decoration: none; color: var(--brand-950); }
-  .brand:hover { color: var(--brand-950); }
+  .brand { display: flex; align-items: center; text-decoration: none; color: var(--cab-texto); width: 120px; padding-block: .4rem; }
+  .brand:hover { color: var(--cab-texto); }
 
   .nav { display: flex; align-items: center; gap: 2rem; }
   .nav-list { display: flex; align-items: center; gap: .35rem; list-style: none; margin: 0; padding: 0; }
@@ -173,7 +172,7 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
     min-height: 44px; padding: 0 .8rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
     color: var(--ink); text-decoration: none; font: 500 .975rem/1 var(--font-sans);
   }
-  .nav-btn:hover, .nav-link:hover, .nav-btn[aria-expanded=true] { background: var(--soft); color: var(--brand-950); }
+  .nav-btn:hover, .nav-link:hover, .nav-btn[aria-expanded=true] { background: rgba(0,0,0,.1); color: var(--cab-texto); }
   .nav-btn[data-actual], .nav-link[aria-current=page] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
   .caret { width: 12px; height: 12px; transition: transform .2s; }
   .nav-btn[aria-expanded=true] .caret { transform: rotate(180deg); }
@@ -208,7 +207,7 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
   .mega-cita strong { display: inline; font-size: inherit; text-decoration: underline; }
 
   .nav-cta { display: flex; align-items: center; gap: 1.1rem; }
-  .tel { font-weight: 600; font-size: .95rem; color: var(--brand-900); text-decoration: none; white-space: nowrap; }
+  .tel { font-weight: 600; font-size: .95rem; color: var(--cab-texto); text-decoration: none; white-space: nowrap; }
   .nav-cta .btn { min-height: 44px; padding: .65rem 1.25rem; }
 
   .menu-toggle {
@@ -231,9 +230,11 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
 
   /* Móvil: menú a pantalla completa con apartados que se despliegan */
   @media (max-width: 920px) {
-    .menu-toggle { display: block; }
+    .site-header { --alto-cab: 80px; }
+    .brand { width: 86px; }
+    .menu-toggle { display: block; color: var(--cab-texto); }
     .nav {
-      position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 76px); background: var(--white);
+      position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - var(--alto-cab, 108px)); background: var(--white); color: var(--ink);
       flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 2rem;
       opacity: 0; transform: translateY(-8px); visibility: hidden;
       transition: opacity .25s ease, transform .25s ease, visibility .25s;

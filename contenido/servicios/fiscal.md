@@ -1,9 +1,9 @@
 ---
-nombre: "Asesoría fiscal"
+nombre: "Fiscalidad"
 orden: 1
 icono: fiscal
 resumen: "Planificación fiscal, declaraciones de impuestos y gestión de requerimientos e inspecciones de Hacienda."
-tituloSeo: "Asesoría fiscal para particulares, autónomos y empresas"
+tituloSeo: "Fiscalidad: impuestos para particulares, autónomos y empresas"
 descripcionSeo: "Planificación fiscal, declaraciones y liquidaciones de impuestos, y gestión de notificaciones, requerimientos, recursos e inspecciones ante Hacienda."
 incluye:
   - "Planificación fiscal y optimización de impuestos"
