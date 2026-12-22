@@ -1,8 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { datos, anios, faqs, waHref, telHref, getServicios } from '../lib/datos';
-import Icono from '../components/Icono.astro';
-import CtaBanda from '../components/CtaBanda.astro';
+import { datos, anios, waHref, getServicios } from '../lib/datos';
 import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
 import calendario from '../data/calendario-fiscal.json';
 
@@ -10,6 +8,14 @@ const c = datos.contacto;
 const id = datos.identidad;
 
 const servicios = await getServicios();
+const porId = (ids: string[]) => ids.map((x) => servicios.find((sv) => sv.id === x)).filter((sv) => sv !== undefined);
+// Tarjetas de la portada. Para cambiar qué servicios salen en cada una, cambia los nombres de archivo
+// de contenido/servicios (sin «.md»).
+const perfiles = [
+  { titulo: 'Autónomos', texto: 'Alta, IVA e IRPF trimestral, facturas y deducciones. Tú trabajas; nosotros cumplimos los plazos.', servicios: porId(['fiscal', 'contable', 'laboral']) },
+  { titulo: 'Empresas', texto: 'Contabilidad, Impuesto de Sociedades, nóminas y cuentas anuales para que tu pyme crezca tranquila.', servicios: porId(['contable', 'laboral', 'mercantil', 'consultoria']), destacado: true },
+  { titulo: 'Particulares', texto: 'Declaración de la renta, herencias, donaciones, compraventa de vivienda y alquileres.', servicios: porId(['particulares', 'fiscal']) },
+];
 
 const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
 const plazos = calendario.plazos.map((p) => {
@@ -97,6 +103,26 @@ const jsonLd = {
     </div>
   </section>
 
+  <!-- ===================== ¿QUIÉN ERES? ===================== -->
+  <section class="paths" aria-labelledby="paths-title">
+    <div class="container">
+      <h2 id="paths-title" class="paths-title">¿En qué podemos ayudarte?</h2>
+      <ul class="paths-grid">
+        {perfiles.map((perfil) => (
+          <li class={perfil.destacado ? 'path path--dark' : 'path'}>
+            <h3>{perfil.titulo}</h3>
+            <p>{perfil.texto}</p>
+            <ul class="path-links" aria-label={`Servicios para ${perfil.titulo.toLowerCase()}`}>
+              {perfil.servicios.map((sv) => (
+                <li><a href={`/servicios/${sv.id}`}>{sv.data.nombre}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ===================== CIFRAS DE CONFIANZA ===================== -->
   <section class="stats" aria-label="Datos de confianza">
     <div class="container">
@@ -108,158 +134,6 @@ const jsonLd = {
       </ul>
     </div>
   </section>
-
-  <!-- ===================== SERVICIOS ===================== -->
-  <section class="section" aria-labelledby="servicios-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Servicios</p>
-        <h2 id="servicios-title">Todo lo que tu negocio necesita, en un solo lugar</h2>
-        <p>Un equipo que conoce tu situación de principio a fin: sin intermediarios y sin tener que repetir las cosas dos veces.</p>
-      </div>
-      <ul class="services">
-        {servicios.map(({ id: sid, data: s }) => (
-          <li class="service">
-            <span class="icon" aria-hidden="true">
-              <Icono nombre={s.icono} />
-            </span>
-            <h3>{s.nombre}</h3>
-            <p>{s.resumen}</p>
-            <a class="link-arrow" href={`/servicios/${sid}`}>Más información<span class="visually-hidden"> sobre {s.nombre}</span></a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===================== POR QUÉ NOSOTROS ===================== -->
-  <section class="section section--soft" aria-labelledby="porque-title">
-    <div class="container why">
-      <div>
-        <p class="eyebrow">Por qué elegirnos</p>
-        <h2 id="porque-title">La seriedad de siempre, con las herramientas de hoy</h2>
-        <p class="muted">Combinamos el trato personal de una asesoría de confianza con la comodidad de gestionarlo todo desde el móvil.</p>
-        <ul class="features">
-          <li>
-            <h3>Un asesor de referencia</h3>
-            <p>Siempre hablas con la misma persona, que conoce tu caso y te llama por tu nombre.</p>
-          </li>
-          <li>
-            <h3>Sin sustos con los plazos</h3>
-            <p>Te avisamos antes de cada vencimiento y presentamos los impuestos por ti.</p>
-          </li>
-          <li>
-            <h3>Precio claro desde el principio</h3>
-            <p>Presupuesto cerrado y por escrito. Sin letra pequeña ni cargos sorpresa.</p>
-          </li>
-          <li>
-            <h3>Todo digital, si lo prefieres</h3>
-            <p>Envía tus facturas por WhatsApp o email y reúnete con nosotros por videollamada.</p>
-          </li>
-        </ul>
-      </div>
-      <div class="steps-card">
-        <p class="steps-title">Empezar es muy sencillo</p>
-        <ol class="steps">
-          <li><span>1</span><div><strong>Pide cita</strong><p>Por la web, teléfono o WhatsApp. La primera consulta no tiene compromiso.</p></div></li>
-          <li><span>2</span><div><strong>Estudiamos tu caso</strong><p>Analizamos tu situación y te proponemos un presupuesto cerrado.</p></div></li>
-          <li><span>3</span><div><strong>Nos ocupamos de todo</strong><p>Si cambias de asesoría, gestionamos el traspaso por ti.</p></div></li>
-        </ol>
-        <a class="btn btn--primary" href="/contacto#cita">Pedir cita</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PARA QUIÉN ===================== -->
-  <section class="section" aria-labelledby="quien-title">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">A quién ayudamos</p>
-        <h2 id="quien-title">Asesoramiento adaptado a cada etapa</h2>
-      </div>
-      <ul class="audience">
-        <li>
-          <h3>Autónomos</h3>
-          <p>Alta en Hacienda y Seguridad Social, IVA e IRPF trimestral, facturación y deducciones.</p>
-        </li>
-        <li class="featured">
-          <h3>Pymes</h3>
-          <p>Contabilidad, Impuesto de Sociedades, nóminas, cuentas anuales y planificación financiera.</p>
-        </li>
-        <li>
-          <h3>Particulares</h3>
-          <p>Declaración de la renta, herencias, donaciones, compraventa de vivienda y alquileres.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===================== CALENDARIO FISCAL ===================== -->
-  <section class="section section--soft" aria-labelledby="cal-title">
-    <div class="container cal">
-      <div class="section-head">
-        <p class="eyebrow">Calendario fiscal</p>
-        <h2 id="cal-title">Que no se te pase ningún plazo</h2>
-        <p>Los próximos vencimientos más importantes. Si eres cliente, te avisamos con tiempo y nos encargamos de todo.</p>
-        <a class="btn btn--ghost" href="/calendario-fiscal">Ver calendario completo</a>
-      </div>
-      <ol class="cal-list" data-plazos data-max="4">
-        {plazos.map((p) => (
-          <li data-fecha={p.fecha} hidden>
-            <time datetime={p.fecha}><b>{p.dia}</b>{p.mes}</time>
-            <div>
-              <h3>{p.titulo}</h3>
-              <p>{p.modelos} · {p.para}</p>
-            </div>
-            <span class="left" data-quedan></span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===================== OPINIONES ===================== -->
-  <section class="section section--dark" aria-labelledby="opiniones-title">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">Opiniones</p>
-        <h2 id="opiniones-title">Lo que dicen nuestros clientes</h2>
-      </div>
-      <ul class="reviews">
-        {datos.opiniones.map((o: any) => (
-          <li>
-            <figure>
-              <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-              <blockquote><p>{o.texto}</p></blockquote>
-              <figcaption><strong>{o.autor}</strong><span>{o.tipo}</span></figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
-  <section class="section" aria-labelledby="faq-title">
-    <div class="container faq">
-      <div class="section-head">
-        <p class="eyebrow">Preguntas frecuentes</p>
-        <h2 id="faq-title">Resolvemos tus dudas</h2>
-        <p>¿No encuentras lo que buscas? Escríbenos y te respondemos en menos de 24 horas laborables.</p>
-        <a class="link-arrow" href="/preguntas-frecuentes">Ver todas las preguntas</a>
-      </div>
-      <div class="faq-list">
-        {faqs.slice(0, 5).map((f, i) => (
-          <details open={i === 0}>
-            <summary>{f.pregunta}</summary>
-            <p>{f.respuesta}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaBanda />
 </Base>
 
 <script>
@@ -356,66 +230,37 @@ const jsonLd = {
   .stats-grid .plus { font-family: var(--font-sans); font-weight: 300; font-size: .8em; vertical-align: .12em; margin-right: .06em; }
   .stats-grid span { color: var(--muted); font-size: .95rem; }
 
-  /* ---------- Por qué ---------- */
-  .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .muted { color: var(--muted); font-size: 1.125rem; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.25rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .features li { padding-top: 1.25rem; border-top: 2px solid var(--accent-500); }
-  .features h3 { font-size: 1.15rem; margin-bottom: .4rem; }
-  .features p { color: var(--muted); margin: 0; font-size: 1rem; }
-  .steps-card { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.5rem); box-shadow: var(--shadow-md); }
-  .steps-title { font: 600 1.4rem/1.2 var(--font-serif); color: var(--brand-900); margin-bottom: 1.5rem; }
-  .steps { list-style: none; padding: 0; margin: 0 0 2rem; }
-  .steps li { display: flex; gap: 1rem; padding-bottom: 1.5rem; position: relative; }
-  .steps li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 1px; background: var(--line); }
-  .steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-900); color: var(--accent-400); font: 600 1.05rem/1 var(--font-serif); }
-  .steps strong { display: block; color: var(--brand-900); margin: .45rem 0 .2rem; }
-  .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
+  /* ---------- ¿Quién eres? ---------- */
+  .paths { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .paths-title { font-size: clamp(1.6rem, 3vw, 2.1rem); text-align: center; margin-bottom: 2rem; }
+  .paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .path { display: flex; flex-direction: column; padding: clamp(1.6rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--soft); }
+  .path h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+  .path > p { color: var(--muted); margin: 0 0 1.4rem; flex: 1; }
+  .path--dark { background: var(--brand-900); color: var(--on-dark); }
+  .path--dark h3 { color: var(--white); }
+  .path--dark > p { color: var(--on-dark); }
+  .path-links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .path--dark .path-links { border-color: rgba(255,255,255,.15); }
+  .path-links a {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .8rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; color: var(--brand-950);
+  }
+  .path-links a::after { content: '→'; transition: transform .2s; }
+  .path-links a:hover::after { transform: translateX(4px); }
+  .path--dark .path-links a { color: var(--white); border-color: rgba(255,255,255,.15); }
 
-  /* ---------- Para quién ---------- */
-  .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
-  .audience li { padding: 2.25rem; border-radius: var(--radius); background: var(--soft); text-align: center; }
-  .audience li.featured { background: var(--brand-900); color: var(--on-dark); }
-  .audience li.featured h3 { color: var(--accent-400); }
-  .audience h3 { font-size: 1.5rem; }
-  .audience p { margin: 0; }
-  .audience li:not(.featured) p { color: var(--muted); }
-
-  /* ---------- Calendario ---------- */
-  .cal { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .cal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
-  .cal-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; background: var(--white); padding: 1.15rem 1.35rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
-  .cal-list li[hidden] { display: none; }
-  .cal-list time { display: grid; place-items: center; width: 62px; height: 66px; border-radius: 12px; background: var(--brand-900); color: var(--accent-400); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; line-height: 1.1; }
-  .cal-list time b { font: 600 1.6rem/1 var(--font-serif); color: var(--white); letter-spacing: 0; }
-  .cal-list h3 { font: 600 1.02rem/1.35 var(--font-sans); color: var(--ink); margin: 0 0 .2rem; letter-spacing: 0; }
-  .cal-list p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-  /* ---------- Opiniones ---------- */
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
-  .reviews figure { margin: 0; height: 100%; display: flex; flex-direction: column; padding: 2rem; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
-  .stars { color: var(--accent-400); letter-spacing: .15em; margin-bottom: 1rem; }
-  .reviews blockquote { margin: 0 0 1.5rem; flex: 1; }
-  .reviews blockquote p { font: 400 1.12rem/1.6 var(--font-serif); color: var(--on-dark-strong); margin: 0; }
-  .reviews figcaption strong { display: block; color: var(--white); }
-  .reviews figcaption span { font-size: .9rem; color: var(--on-dark-muted); }
-
-  /* ---------- FAQ ---------- */
-  .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
-    .hero-grid, .why, .cal, .faq { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .paths-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
     .hero-card { max-width: 520px; }
-    .reviews { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 720px) {
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .stats-grid li:nth-child(3) { border-left: 0; }
     .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .reviews, .audience, .features { grid-template-columns: 1fr; }
     .chip { left: 1rem; }
     .hero-actions .btn { width: 100%; }
-    .cal-list li { grid-template-columns: auto 1fr; }
-    .cal-list .left { grid-column: 2; justify-self: start; }
   }
 </style>

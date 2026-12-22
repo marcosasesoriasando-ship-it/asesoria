@@ -1,15 +1,38 @@
 ---
-import { datos, telHref } from '../lib/datos';
+// Menú principal con desplegables. Los servicios salen solos de contenido/servicios.
+import { datos, telHref, getServicios } from '../lib/datos';
 import Logo from './Logo.astro';
-const actual = Astro.url.pathname.replace(/\/$/, '');
-const nav = [
-  { href: '/servicios', label: 'Servicios' },
-  { href: '/nosotros', label: 'Quiénes somos' },
-  { href: '/calendario-fiscal', label: 'Calendario fiscal' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contacto', label: 'Contacto' },
-];
+import Icono from './Icono.astro';
+
+const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const servicios = await getServicios();
 const nombre: string = datos.identidad.nombre;
+
+type Enlace = { href: string; label: string; texto?: string };
+const menus: { id: string; label: string; base: string[]; enlaces: Enlace[] }[] = [
+  {
+    id: 'nosotros',
+    label: 'Quiénes somos',
+    base: ['/nosotros'],
+    enlaces: [
+      { href: '/nosotros', label: 'La asesoría', texto: `Desde ${datos.identidad.anioFundacion}, cerca de ti` },
+      { href: '/nosotros#equipo', label: 'Equipo', texto: 'Las personas que te atenderán' },
+      { href: '/nosotros#como-trabajamos', label: 'Cómo trabajamos', texto: 'Por qué elegirnos y cómo empezar' },
+      { href: '/nosotros#opiniones', label: 'Opiniones', texto: 'Lo que dicen nuestros clientes' },
+    ],
+  },
+  {
+    id: 'recursos',
+    label: 'Recursos',
+    base: ['/calendario-fiscal', '/preguntas-frecuentes', '/blog'],
+    enlaces: [
+      { href: '/calendario-fiscal', label: 'Calendario fiscal', texto: 'Próximos plazos de impuestos' },
+      { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes', texto: 'Respuestas rápidas a dudas habituales' },
+      { href: '/blog', label: 'Blog', texto: 'Artículos y novedades' },
+    ],
+  },
+];
+const activo = (bases: string[]) => bases.some((b) => actual === b || actual.startsWith(b + '/'));
 ---
 <header class="site-header">
   <div class="container bar">
@@ -23,8 +46,50 @@ const nombre: string = datos.identidad.nombre;
     </button>
 
     <nav id="menu-principal" class="nav" aria-label="Principal">
-      <ul>
-        {nav.map((i) => <li><a href={i.href} aria-current={actual === i.href || actual.startsWith(i.href + '/') ? 'page' : undefined}>{i.label}</a></li>)}
+      <ul class="nav-list">
+        <!-- Servicios: panel grande -->
+        <li class="has-sub" data-sub>
+          <button type="button" class="nav-btn" aria-expanded="false" aria-controls="sub-servicios" data-actual={activo(['/servicios']) ? 'true' : undefined}>
+            Servicios<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sub sub--mega" id="sub-servicios">
+            <ul class="mega-grid">
+              {servicios.map(({ id, data: s }) => (
+                <li>
+                  <a href={`/servicios/${id}`} aria-current={actual === `/servicios/${id}` ? 'page' : undefined}>
+                    <span class="mega-ico" aria-hidden="true"><Icono nombre={s.icono} /></span>
+                    <span><strong>{s.nombre}</strong><small>{s.resumen}</small></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="mega-pie">
+              <a href="/servicios" class="link-arrow">Ver todos los servicios</a>
+              <a href="/contacto#cita" class="mega-cita">¿No sabes cuál necesitas? <strong>Te orientamos sin compromiso</strong></a>
+            </div>
+          </div>
+        </li>
+
+        {menus.map((m) => (
+          <li class="has-sub" data-sub>
+            <button type="button" class="nav-btn" aria-expanded="false" aria-controls={`sub-${m.id}`} data-actual={activo(m.base) ? 'true' : undefined}>
+              {m.label}<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="sub" id={`sub-${m.id}`}>
+              <ul>
+                {m.enlaces.map((e) => (
+                  <li>
+                    <a href={e.href} aria-current={actual === e.href ? 'page' : undefined}>
+                      <strong>{e.label}</strong>{e.texto && <small>{e.texto}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+
+        <li><a class="nav-link" href="/contacto" aria-current={actual === '/contacto' ? 'page' : undefined}>Contacto</a></li>
       </ul>
       <div class="nav-cta">
         <a class="tel" href={telHref(datos.contacto.telefono)}>{datos.contacto.telefono}</a>
@@ -35,15 +100,53 @@ const nombre: string = datos.identidad.nombre;
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const header = document.querySelector('.site-header');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    header?.classList.toggle('is-open', !open);
-    document.body.style.overflow = open ? '' : 'hidden';
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const btn = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const movil = window.matchMedia('(max-width: 920px)');
+  const subs = [...header.querySelectorAll<HTMLElement>('[data-sub]')];
+
+  // Menú del móvil
+  const abrirMovil = (abierto: boolean) => {
+    btn.setAttribute('aria-expanded', String(abierto));
+    header.classList.toggle('is-open', abierto);
+    document.body.style.overflow = abierto ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => abrirMovil(btn.getAttribute('aria-expanded') !== 'true'));
+
+  // Desplegables: se abren al pulsar (y, en ordenador, también al pasar el ratón).
+  const cerrarTodos = (excepto?: HTMLElement) =>
+    subs.forEach((li) => { if (li !== excepto) li.querySelector('.nav-btn')!.setAttribute('aria-expanded', 'false'); });
+  subs.forEach((li) => {
+    const b = li.querySelector<HTMLButtonElement>('.nav-btn')!;
+    let t: number | undefined;
+    b.addEventListener('click', () => {
+      const abierto = b.getAttribute('aria-expanded') === 'true';
+      cerrarTodos(li);
+      b.setAttribute('aria-expanded', String(!abierto));
+    });
+    li.addEventListener('mouseenter', () => {
+      if (movil.matches) return;
+      clearTimeout(t); cerrarTodos(li); b.setAttribute('aria-expanded', 'true');
+    });
+    li.addEventListener('mouseleave', () => {
+      if (movil.matches) return;
+      t = window.setTimeout(() => b.setAttribute('aria-expanded', 'false'), 180);
+    });
+    li.addEventListener('focusout', (e) => {
+      if (!movil.matches && !li.contains(e.relatedTarget as Node)) b.setAttribute('aria-expanded', 'false');
+    });
   });
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const abierto = subs.find((li) => li.querySelector('.nav-btn')!.getAttribute('aria-expanded') === 'true');
+    if (abierto) { cerrarTodos(); abierto.querySelector<HTMLButtonElement>('.nav-btn')!.focus(); }
+    else if (header.classList.contains('is-open')) { abrirMovil(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) cerrarTodos(); });
+  // Al elegir un enlace (también los de #ancla en la misma página) se cierra todo.
+  header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => { cerrarTodos(); abrirMovil(false); }));
+
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 </script>
@@ -64,10 +167,46 @@ const nombre: string = datos.identidad.nombre;
   .brand:hover { color: var(--brand-950); }
 
   .nav { display: flex; align-items: center; gap: 2rem; }
-  .nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .975rem; }
-  .nav ul a:hover { color: var(--accent-700); }
-  .nav ul a[aria-current=page] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .nav-list { display: flex; align-items: center; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+  .nav-btn, .nav-link {
+    display: inline-flex; align-items: center; gap: .35rem;
+    min-height: 44px; padding: 0 .8rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+    color: var(--ink); text-decoration: none; font: 500 .975rem/1 var(--font-sans);
+  }
+  .nav-btn:hover, .nav-link:hover, .nav-btn[aria-expanded=true] { background: var(--soft); color: var(--brand-950); }
+  .nav-btn[data-actual], .nav-link[aria-current=page] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .caret { width: 12px; height: 12px; transition: transform .2s; }
+  .nav-btn[aria-expanded=true] .caret { transform: rotate(180deg); }
+
+  /* Paneles desplegables (ordenador) */
+  .has-sub { position: relative; }
+  .sub {
+    position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, 6px);
+    min-width: 300px; padding: .6rem; border-radius: var(--radius);
+    background: var(--white); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .sub::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* puente para el ratón */
+  .nav-btn[aria-expanded=true] + .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .sub ul { list-style: none; margin: 0; padding: 0; }
+  .sub a { display: block; padding: .7rem .85rem; border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .sub a:hover, .sub a[aria-current=page] { background: var(--soft); color: var(--ink); }
+  .sub strong { display: block; font-weight: 600; font-size: .97rem; color: var(--brand-950); }
+  .sub small { display: block; margin-top: .15rem; font-size: .84rem; color: var(--muted); line-height: 1.4; }
+
+  .sub--mega { width: min(760px, calc(100vw - 3rem)); left: 0; transform: translate(0, 6px); padding: 1rem; }
+  .nav-btn[aria-expanded=true] + .sub--mega { transform: none; }
+  .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; }
+  .mega-grid a { display: flex; gap: .9rem; align-items: flex-start; }
+  .mega-ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--brand-900); color: var(--white); }
+  .mega-ico :global(svg) { width: 22px; height: 22px; }
+  .mega-grid small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mega-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .6rem; padding: .9rem .85rem .3rem; border-top: 1px solid var(--line); font-size: .92rem; }
+  .mega-pie .link-arrow { padding: 0; display: inline-flex; }
+  .mega-pie a:hover { background: none; }
+  .mega-cita { padding: 0 !important; color: var(--muted) !important; }
+  .mega-cita strong { display: inline; font-size: inherit; text-decoration: underline; }
+
   .nav-cta { display: flex; align-items: center; gap: 1.1rem; }
   .tel { font-weight: 600; font-size: .95rem; color: var(--brand-900); text-decoration: none; white-space: nowrap; }
   .nav-cta .btn { min-height: 44px; padding: .65rem 1.25rem; }
@@ -87,24 +226,41 @@ const nombre: string = datos.identidad.nombre;
   .is-open .burger::before { transform: translateY(7px) rotate(45deg); }
   .is-open .burger::after { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 1080px) {
-    .tel { display: none; }
-    .nav ul { gap: 1.1rem; }
-  }
+  @media (max-width: 1180px) { .tel { display: none; } }
+  @media (max-width: 1020px) { .nav-btn, .nav-link { padding: 0 .55rem; } .nav { gap: 1rem; } }
+
+  /* Móvil: menú a pantalla completa con apartados que se despliegan */
   @media (max-width: 920px) {
     .menu-toggle { display: block; }
     .nav {
       position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 76px); background: var(--white);
-      flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 1.25rem 2rem;
+      flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 2rem;
       opacity: 0; transform: translateY(-8px); visibility: hidden;
       transition: opacity .25s ease, transform .25s ease, visibility .25s;
       overflow-y: auto;
     }
     .is-open .nav { opacity: 1; transform: none; visibility: visible; }
-    .nav ul { flex-direction: column; gap: 0; }
-    .nav ul a { display: block; padding: 1rem .25rem; font-size: 1.2rem; border-bottom: 1px solid var(--line); }
+    .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav-list > li { border-bottom: 1px solid var(--line); }
+    .nav-btn, .nav-link { width: 100%; justify-content: space-between; min-height: 60px; padding: 0 .25rem; font-size: 1.2rem; border-radius: 0; }
+    .nav-btn:hover, .nav-link:hover, .nav-btn[aria-expanded=true] { background: transparent; }
+    .caret { width: 16px; height: 16px; }
+    .sub, .sub--mega {
+      position: static; width: auto; min-width: 0; transform: none !important; box-shadow: none; border: 0;
+      padding: 0 0 .75rem; opacity: 1; visibility: visible; display: none; transition: none;
+    }
+    .sub::before { display: none; }
+    .nav-btn[aria-expanded=true] + .sub { display: block; }
+    .mega-grid { grid-template-columns: 1fr; }
+    .mega-grid small { display: none; }
+    .mega-ico { width: 36px; height: 36px; }
+    .mega-grid a { align-items: center; }
+    .sub small { display: none; }
+    .mega-pie { border: 0; padding: .4rem .85rem 0; }
+    .mega-cita { display: none !important; }
     .nav-cta { flex-direction: column; align-items: stretch; margin-top: 1.5rem; }
     .tel { display: block; text-align: center; padding: .8rem; border: 1.5px solid var(--brand-900); border-radius: 999px; }
     .nav-cta .btn { min-height: 52px; }
   }
+  @media (prefers-reduced-motion: reduce) { .sub, .nav, .caret { transition: none; } }
 </style>

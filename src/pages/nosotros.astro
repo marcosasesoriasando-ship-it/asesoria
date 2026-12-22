@@ -47,7 +47,7 @@ const equipo: any[] = datos.equipo ?? [];
   )}
 
   {equipo.length > 0 && (
-    <section class="section" aria-labelledby="equipo-title">
+    <section class="section anchor" id="equipo" aria-labelledby="equipo-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Equipo</p>
@@ -67,6 +67,65 @@ const equipo: any[] = datos.equipo ?? [];
         </ul>
       </div>
     </section>
+  )}
+
+  <section class="section section--soft anchor" id="como-trabajamos" aria-labelledby="porque-title">
+    <div class="container why">
+      <div>
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 id="porque-title">La seriedad de siempre, con las herramientas de hoy</h2>
+        <p class="muted">Combinamos el trato personal de una asesoría de confianza con la comodidad de gestionarlo todo desde el móvil.</p>
+        <ul class="features">
+          <li>
+            <h3>Un asesor de referencia</h3>
+            <p>Siempre hablas con la misma persona, que conoce tu caso y te llama por tu nombre.</p>
+          </li>
+          <li>
+            <h3>Sin sustos con los plazos</h3>
+            <p>Te avisamos antes de cada vencimiento y presentamos los impuestos por ti.</p>
+          </li>
+          <li>
+            <h3>Precio claro desde el principio</h3>
+            <p>Presupuesto cerrado y por escrito. Sin letra pequeña ni cargos sorpresa.</p>
+          </li>
+          <li>
+            <h3>Todo digital, si lo prefieres</h3>
+            <p>Envía tus facturas por WhatsApp o email y reúnete con nosotros por videollamada.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="steps-card">
+        <p class="steps-title">Empezar es muy sencillo</p>
+        <ol class="steps">
+          <li><span>1</span><div><strong>Pide cita</strong><p>Por la web, teléfono o WhatsApp. La primera consulta no tiene compromiso.</p></div></li>
+          <li><span>2</span><div><strong>Estudiamos tu caso</strong><p>Analizamos tu situación y te proponemos un presupuesto cerrado.</p></div></li>
+          <li><span>3</span><div><strong>Nos ocupamos de todo</strong><p>Si cambias de asesoría, gestionamos el traspaso por ti.</p></div></li>
+        </ol>
+        <a class="btn btn--primary" href="/contacto#cita">Pedir cita</a>
+      </div>
+    </div>
+  </section>
+
+  {datos.opiniones?.length > 0 && (
+  <section class="section section--dark anchor" id="opiniones" aria-labelledby="opiniones-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Opiniones</p>
+        <h2 id="opiniones-title">Lo que dicen nuestros clientes</h2>
+      </div>
+      <ul class="reviews">
+        {datos.opiniones.map((o: any) => (
+          <li>
+            <figure>
+              <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+              <blockquote><p>{o.texto}</p></blockquote>
+              <figcaption><strong>{o.autor}</strong><span>{o.tipo}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
   )}
 
   {id.colegiaciones?.length > 0 && (
@@ -107,6 +166,34 @@ const equipo: any[] = datos.equipo ?? [];
   .team p:not(.role) { color: var(--muted); font-size: 1rem; }
   .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: 0; }
   .badges li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .9rem 1.5rem; font-weight: 600; color: var(--brand-900); }
+  .anchor { scroll-margin-top: 80px; }
+  /* ---------- Por qué ---------- */
+  .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .muted { color: var(--muted); font-size: 1.125rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.25rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .features li { padding-top: 1.25rem; border-top: 2px solid var(--accent-500); }
+  .features h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .features p { color: var(--muted); margin: 0; font-size: 1rem; }
+  .steps-card { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.5rem); box-shadow: var(--shadow-md); }
+  .steps-title { font: 600 1.4rem/1.2 var(--font-serif); color: var(--brand-900); margin-bottom: 1.5rem; }
+  .steps { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .steps li { display: flex; gap: 1rem; padding-bottom: 1.5rem; position: relative; }
+  .steps li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 1px; background: var(--line); }
+  .steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-900); color: var(--accent-400); font: 600 1.05rem/1 var(--font-serif); }
+  .steps strong { display: block; color: var(--brand-900); margin: .45rem 0 .2rem; }
+  .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* ---------- Opiniones ---------- */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .reviews figure { margin: 0; height: 100%; display: flex; flex-direction: column; padding: 2rem; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+  .stars { color: var(--accent-400); letter-spacing: .15em; margin-bottom: 1rem; }
+  .reviews blockquote { margin: 0 0 1.5rem; flex: 1; }
+  .reviews blockquote p { font: 400 1.12rem/1.6 var(--font-serif); color: var(--on-dark-strong); margin: 0; }
+  .reviews figcaption strong { display: block; color: var(--white); }
+  .reviews figcaption span { font-size: .9rem; color: var(--on-dark-muted); }
+
+  @media (max-width: 980px) { .why { grid-template-columns: 1fr; } .reviews { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .reviews, .features { grid-template-columns: 1fr; } }
   @media (max-width: 980px) { .story { grid-template-columns: 1fr; } .values { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .values, .team { grid-template-columns: 1fr; } }
 </style>
