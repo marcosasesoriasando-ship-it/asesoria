@@ -197,17 +197,3 @@ collections:
               - { name: pregunta, label: Pregunta, widget: string }
               - { name: respuesta, label: Respuesta, widget: text }
 
-      - name: calendario
-        label: Calendario fiscal
-        file: src/data/calendario-fiscal.json
-        fields:
-          - { name: _nota, label: Nota, widget: hidden }
-          - name: plazos
-            label: Plazos
-            widget: list
-            summary: "{{fields.fecha}} · {{fields.titulo}}"
-            fields:
-              - { name: fecha, label: Último día del plazo, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
-              - { name: titulo, label: Qué hay que presentar, widget: string }
-              - { name: modelos, label: Modelos, widget: string }
-              - { name: para, label: A quién afecta, widget: string }

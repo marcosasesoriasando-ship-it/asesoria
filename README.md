@@ -15,7 +15,6 @@ Si prefieres editar los archivos directamente:
 | Artículos del blog | `contenido/blog/*.md` |
 | Página «Quiénes somos» | `contenido/nosotros.md` |
 | Preguntas frecuentes | `contenido/preguntas-frecuentes.yml` |
-| Plazos del calendario fiscal | `src/data/calendario-fiscal.json` |
 | Fotos y logotipo | carpeta `public/imagenes/` |
 
 Al guardar un cambio, Netlify vuelve a publicar la web sola en 1 o 2 minutos.

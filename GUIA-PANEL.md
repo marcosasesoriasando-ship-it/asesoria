@@ -6,7 +6,7 @@ Esta guía explica, paso a paso y sin tecnicismos, cómo editar la web y cómo r
 
 ## 1. El panel de edición (en `tudominio.es/admin`)
 
-Es una página privada desde la que puedes cambiar textos, servicios, preguntas frecuentes, el calendario fiscal y los artículos del blog **sin tocar código**. Es gratuito (se llama *Decap CMS*).
+Es una página privada desde la que puedes cambiar textos, servicios, preguntas frecuentes y los artículos del blog **sin tocar código**. Es gratuito (se llama *Decap CMS*).
 
 ### Qué puedes editar
 
@@ -17,7 +17,6 @@ Es una página privada desde la que puedes cambiar textos, servicios, preguntas 
 | **Datos y ajustes → Datos de la asesoría** | Nombre, dirección, teléfono, horario, opiniones, equipo, colores, logo, Calendly… |
 | **Datos y ajustes → Página «Quiénes somos»** | Titular, historia y valores (el equipo se edita en *Datos de la asesoría*) |
 | **Datos y ajustes → Preguntas frecuentes** | Las preguntas frecuentes de la web |
-| **Datos y ajustes → Calendario fiscal** | Los plazos que aparecen en la portada |
 
 ### Cómo se usa
 
