@@ -1,11 +1,10 @@
 ---
 // Logotipo de Asesoría Sando.
 //  · variante "horizontal": monograma SD + nombre (cabecera)
-//  · variante "completo":   logotipo original apilado (pie de página)
+//  · variante "completo":   logotipo original apilado (imagen public/imagenes/logo-portada.png)
 // Toma el color del texto que lo rodea (negro sobre claro, blanco sobre oscuro).
 // Si en datos-asesoria.md se indica otro logo (estilo.logo), se usa esa imagen.
 import monograma from '../../public/imagenes/logo-sando-monograma.svg?raw';
-import completo from '../../public/imagenes/logo-sando.svg?raw';
 import { datos } from '../lib/datos';
 interface Props { variante?: 'horizontal' | 'completo'; }
 const { variante = 'horizontal' } = Astro.props;
@@ -16,7 +15,7 @@ const anio = datos.identidad.anioFundacion;
 {otro ? (
   <img class="logo-img" src={otro} alt={nombre} />
 ) : variante === 'completo' ? (
-  <span class="logo logo--completo" role="img" aria-label={nombre} set:html={completo} />
+  <img class="logo logo--completo" src="/imagenes/logo-portada.png" width="746" height="588" alt={nombre} decoding="async" />
 ) : (
   <span class="logo logo--h">
     <span class="mono" aria-hidden="true" set:html={monograma} />
@@ -34,7 +33,7 @@ const anio = datos.identidad.anioFundacion;
   .txt { display: grid; gap: .3rem; line-height: 1; }
   .name { font: 600 1.06rem/1 var(--font-serif); letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
   .since { font: 700 .62rem/1 var(--font-serif); letter-spacing: .5em; text-transform: uppercase; opacity: .85; }
-  .logo--completo { width: 100%; aspect-ratio: 742 / 586; }
+  img.logo--completo { display: block; width: 100%; height: auto; max-width: none; }
   .logo-img { height: 48px; width: auto; }
   @media (max-width: 420px) {
     .mono { width: 42px; height: 40px; }
