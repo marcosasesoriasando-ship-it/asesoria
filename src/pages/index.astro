@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { datos, anios, getServicios } from '../lib/datos';
 import Icono from '../components/Icono.astro';
-import Logo from '../components/Logo.astro';
 
 const c = datos.contacto;
 const id = datos.identidad;
@@ -66,7 +65,7 @@ const jsonLd = {
         </div>
       </div>
 
-      <div class="hero-logo" aria-hidden="true"><Logo variante="completo" /></div>
+      <div class="hero-logo"><img src="/imagenes/logo-portada.png" width="746" height="588" alt="" decoding="async" /></div>
     </div>
   </section>
 
@@ -90,18 +89,6 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- ===================== CIFRAS DE CONFIANZA ===================== -->
-  <section class="stats" aria-label="Datos de confianza">
-    <div class="container">
-      <ul class="stats-grid">
-        <li><strong>{anios}</strong><span>años de experiencia</span></li>
-        {datos.cifras?.clientes && <li><strong class="num">{String(datos.cifras.clientes).startsWith('+') && <span class="plus">+</span>}{String(datos.cifras.clientes).replace(/^\+/, '')}</strong><span>clientes confían en nosotros</span></li>}
-        {datos.cifras?.valoracionGoogle && <li><strong>{datos.cifras.valoracionGoogle}<small>/5</small></strong><span>valoración en Google</span></li>}
-        <li><strong>{servicios.length}</strong><span>áreas en una misma oficina</span></li>
-        <li><strong>2</strong><span>turnos al día: mañana y tarde</span></li>
-      </ul>
-    </div>
-  </section>
 </Base>
 
 
@@ -120,18 +107,11 @@ const jsonLd = {
   .lead { font-size: clamp(1.075rem, 1.6vw, 1.25rem); max-width: 37em; margin-bottom: 1.25rem; color: var(--cab-texto); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.75rem; }
   .hero-texto { max-width: 37em; margin: 0 0 1rem; }
-  .hero-logo { color: var(--cab-texto); width: min(100%, 440px); justify-self: center; }
+  .hero-logo { width: min(100%, 440px); justify-self: center; }
+  .hero-logo img { display: block; width: 100%; height: auto; }
 
 
   /* ---------- Cifras ---------- */
-  .stats { background: var(--white); border-bottom: 1px solid var(--line); }
-  .stats-grid { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; list-style: none; margin: 0; padding: 0; }
-  .stats-grid li { padding: 2.2rem 1rem; text-align: center; border-left: 1px solid var(--line); }
-  .stats-grid li:first-child { border-left: 0; }
-  .stats-grid strong { display: block; font: 600 clamp(2rem, 4vw, 2.75rem)/1 var(--font-serif); color: var(--brand-900); margin-bottom: .45rem; }
-  .stats-grid small { font-size: .5em; color: var(--muted); }
-  .stats-grid .plus { font-family: var(--font-sans); font-weight: 300; font-size: .8em; vertical-align: .12em; margin-right: .06em; }
-  .stats-grid span { color: var(--muted); font-size: .95rem; }
 
   /* ---------- ¿Quién eres? ---------- */
   .areas { padding-block: clamp(3rem, 6vw, 4.5rem); }
@@ -152,9 +132,6 @@ const jsonLd = {
     .hero-logo { display: none; }
   }
   @media (max-width: 720px) {
-    .stats-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
-    .stats-grid li:nth-child(3) { border-left: 0; }
-    .stats-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .hero-actions .btn { width: 100%; }
     .areas-grid { grid-template-columns: 1fr; }
   }
