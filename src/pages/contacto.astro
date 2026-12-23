@@ -6,7 +6,7 @@ const servicios = await getServicios();
 const c = datos.contacto;
 const id = datos.identidad;
 const calendly: string = datos.cita?.calendlyUrl || '';
-const direccionCompleta = `${c.direccion}, ${c.codigoPostal} ${c.ciudad}`;
+const direccionCompleta = c.direccionGoogle || `${c.direccion}, ${c.codigoPostal} ${c.ciudad}`;
 const mapaEnlace = c.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionCompleta)}`;
 const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccionCompleta)}`;
 ---
@@ -148,16 +148,36 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 
         <!-- Mapa: imagen fija (OpenStreetMap) guardada en la web: sin cookies ni servicios de terceros -->
         <div class="map">
-          <a class="map-img" href={mapaEnlace} target="_blank" rel="noopener">
+          <button type="button" class="map-img" data-ampliar aria-label="Ver el mapa en grande">
             <img src="/imagenes/mapa-oficina.png" width="1200" height="900" decoding="async"
-              alt={`Mapa de ${c.ciudad} con la ubicación de la oficina en ${c.direccion}. Abre Google Maps para ver cómo llegar.`} />
+              alt={`Mapa de ${c.ciudad} con la ubicación de la oficina en ${c.direccion}`} />
             <span class="map-dir">{c.direccion} · {c.codigoPostal} {c.ciudad}</span>
             <span class="map-credito">© colaboradores de OpenStreetMap</span>
-          </a>
+            <span class="map-ampliar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </span>
+          </button>
         </div>
         <div class="map-acciones">
           <a class="btn btn--primary" href={comoLlegar} target="_blank" rel="noopener">Cómo llegar</a>
+          <button type="button" class="btn btn--ghost" data-ampliar>Ver mapa en grande</button>
         </div>
+
+        <dialog class="visor" aria-label="Mapa de la oficina en grande">
+          <div class="visor-barra">
+            <p>{c.direccion} · {c.ciudad}</p>
+            <div class="visor-botones">
+              <button type="button" data-zoom="-1" aria-label="Alejar">−</button>
+              <button type="button" data-zoom="1" aria-label="Acercar">+</button>
+              <button type="button" data-cerrar aria-label="Cerrar">✕</button>
+            </div>
+          </div>
+          <div class="visor-lienzo" tabindex="0" aria-label="Mapa ampliado: usa las flechas o arrastra para moverte">
+            <img src="/imagenes/mapa-oficina-grande.png" width="2400" height="1800" decoding="async" loading="lazy"
+              alt={`Mapa ampliado de ${c.ciudad} con la ubicación de la oficina en ${c.direccion}`} />
+          </div>
+          <p class="visor-credito">© colaboradores de OpenStreetMap · <a href={comoLlegar} target="_blank" rel="noopener">Cómo llegar con Google Maps</a></p>
+        </dialog>
       </aside>
     </div>
   </section>
@@ -171,6 +191,51 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
     const opt = Array.from(select.options).find((o) => o.value === servicio || o.text === servicio);
     if (opt) select.value = opt.value;
   }
+
+  // Mapa en grande: se abre a pantalla completa, con botones para acercar y alejar
+  const visor = document.querySelector<HTMLDialogElement>('.visor');
+  const lienzo = visor?.querySelector<HTMLElement>('.visor-lienzo');
+  const foto = lienzo?.querySelector<HTMLImageElement>('img');
+  const niveles = [1, 1.6, 2.5, 4];
+  let nivel = 0;
+  function dibujar() {
+    if (!lienzo || !foto) return;
+    const ajuste = Math.min(lienzo.clientWidth, lienzo.clientHeight * 4 / 3);
+    const ancho = ajuste * niveles[nivel];
+    foto.style.width = ancho + 'px';
+    // mantiene el pin (centro de la imagen) en el centro de la pantalla
+    lienzo.scrollLeft = (ancho - lienzo.clientWidth) / 2;
+    lienzo.scrollTop = (ancho * 3 / 4 - lienzo.clientHeight) / 2;
+    visor?.querySelector<HTMLButtonElement>('[data-zoom="-1"]')?.toggleAttribute('disabled', nivel === 0);
+    visor?.querySelector<HTMLButtonElement>('[data-zoom="1"]')?.toggleAttribute('disabled', nivel === niveles.length - 1);
+  }
+  document.querySelectorAll('[data-ampliar]').forEach((b) => b.addEventListener('click', () => {
+    if (!visor) return;
+    nivel = 1;
+    visor.showModal();
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(dibujar);
+  }));
+  visor?.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+    nivel = Math.max(0, Math.min(niveles.length - 1, nivel + Number(b.dataset.zoom)));
+    dibujar();
+  }));
+  visor?.querySelector('[data-cerrar]')?.addEventListener('click', () => visor.close());
+  visor?.addEventListener('close', () => { document.body.style.overflow = ''; });
+  addEventListener('resize', () => visor?.open && dibujar());
+  // arrastrar con el ratón para moverse por el mapa (en el móvil basta con el dedo)
+  let arrastre: { x: number; y: number; l: number; t: number } | null = null;
+  lienzo?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    arrastre = { x: e.clientX, y: e.clientY, l: lienzo.scrollLeft, t: lienzo.scrollTop };
+    lienzo.setPointerCapture(e.pointerId);
+  });
+  lienzo?.addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    lienzo.scrollLeft = arrastre.l - (e.clientX - arrastre.x);
+    lienzo.scrollTop = arrastre.t - (e.clientY - arrastre.y);
+  });
+  lienzo?.addEventListener('pointerup', () => { arrastre = null; });
 </script>
 
 <style>
@@ -210,11 +275,29 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
   address { font-style: normal; }
   .v { margin: 0; }
   .map { border-radius: var(--radius-lg); overflow: hidden; background: var(--soft); border: 1px solid var(--line); aspect-ratio: 4 / 3; }
-  .map-img { position: relative; display: block; height: 100%; background: var(--cab-fondo); }
+  .map-img { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--cab-fondo); cursor: zoom-in; }
   .map-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .map-dir { position: absolute; left: .9rem; bottom: .9rem; background: var(--brand-950); color: var(--white); font-size: .85rem; font-weight: 600; padding: .45rem .8rem; border-radius: 999px; }
   .map-credito { position: absolute; right: .5rem; top: .5rem; background: rgba(255,255,255,.85); color: #333; font-size: .7rem; padding: .1rem .4rem; border-radius: 4px; }
   .map-acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .map-ampliar { position: absolute; right: .7rem; bottom: .7rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-950); color: var(--white); }
+  .map-ampliar svg { width: 22px; height: 22px; }
+
+  .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--cab-fondo); color: var(--cab-texto); }
+  .visor[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .visor::backdrop { background: rgba(0,0,0,.6); }
+  .visor-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 1rem; background: var(--brand-950); color: var(--white); }
+  .visor-barra p { margin: 0; font-weight: 600; font-size: .95rem; }
+  .visor-botones { display: flex; gap: .5rem; }
+  .visor-botones button { width: 48px; height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: var(--white); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .visor-botones button:hover:not([disabled]) { background: rgba(255,255,255,.12); }
+  .visor-botones button[disabled] { opacity: .35; cursor: default; }
+  .visor-lienzo { overflow: auto; display: grid; cursor: grab; touch-action: pan-x pan-y pinch-zoom; }
+  .visor-lienzo:active { cursor: grabbing; }
+  .visor-lienzo:focus-visible { outline: 3px solid var(--brand-950); outline-offset: -3px; }
+  .visor-lienzo img { display: block; margin: auto; height: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .visor-credito { margin: 0; padding: .5rem 1rem; font-size: .85rem; text-align: center; color: var(--cab-texto); }
+  .visor-credito a { color: var(--cab-texto); font-weight: 600; }
 
   @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .row { grid-template-columns: 1fr; } .submit { width: 100%; justify-self: stretch; } }
