@@ -5,7 +5,6 @@ import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { datos } from '../lib/datos';
 
 interface Props { title?: string; description: string; jsonLd?: object | object[]; noindex?: boolean; }
@@ -50,7 +49,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <main id="contenido"><slot /></main>
     <Footer />
-    <WhatsAppButton />
   </body>
 </html>
 
