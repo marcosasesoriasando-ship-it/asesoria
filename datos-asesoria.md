@@ -37,7 +37,7 @@ identidad:
 contacto:
   direccion: "Calle Arroyo Plaza, 10"
   # Dirección tal como la escribe Google Maps (se usa en «Cómo llegar» para que Google marque el sitio exacto)
-  direccionGoogle: "10 C. Arroyo Pl., Torvizcón, Andalucía"
+  direccionGoogle: "Calle Arroyo Plaza, s/n, 18430 Torvizcón, Granada"
   codigoPostal: "18430"
   ciudad: "Torvizcón"
   provincia: "Granada"
