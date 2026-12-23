@@ -159,7 +159,7 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
   .site-header.is-scrolled { border-color: var(--cab-linea); box-shadow: var(--shadow-sm); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--alto-cab, 108px); gap: 1.5rem; }
 
-  .brand { display: flex; align-items: center; text-decoration: none; color: var(--cab-texto); width: 120px; padding-block: .4rem; }
+  .brand { display: flex; align-items: center; text-decoration: none; color: var(--cab-texto); width: 96px; padding-block: .4rem; }
   .brand:hover { color: var(--cab-texto); }
   .brand-wrap { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--cab-texto); }
   .brand-wrap:hover { color: var(--cab-texto); }
@@ -231,7 +231,7 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
   /* Móvil: menú a pantalla completa con apartados que se despliegan */
   @media (max-width: 920px) {
     .site-header { --alto-cab: 80px; }
-    .brand { width: 86px; }
+    .brand { width: 72px; }
     .menu-toggle { display: block; color: var(--cab-texto); }
     .nav {
       position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - var(--alto-cab, 108px)); background: var(--white); color: var(--ink);
