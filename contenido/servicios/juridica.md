@@ -1,5 +1,5 @@
 ---
-nombre: "Área jurídica"
+nombre: "Jurídico"
 orden: 5
 icono: juridica
 resumen: "Herencias y sucesiones, derecho civil y administrativo, y redacción y revisión de contratos."

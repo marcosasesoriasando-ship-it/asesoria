@@ -35,8 +35,9 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${nombre}, ir al inicio`}>
-      <Logo variante="completo" />
+    <a href="/" class="brand-wrap" aria-label={`${nombre}, asesoría integral. Ir al inicio`}>
+      <span class="brand"><Logo variante="completo" /></span>
+      <span class="brand-lema" aria-hidden="true">Asesoría integral</span>
     </a>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
@@ -88,11 +89,10 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
           </li>
         ))}
 
-        <li><a class="nav-link" href="/contacto" aria-current={actual === '/contacto' ? 'page' : undefined}>Contacto</a></li>
       </ul>
       <div class="nav-cta">
         <a class="tel" href={telHref(datos.contacto.telefono)}>{datos.contacto.telefono}</a>
-        <a class="btn btn--accent" href="/contacto#cita">Pedir cita</a>
+        <a class="btn btn--accent" href="/contacto#cita" aria-current={actual === '/contacto' ? 'page' : undefined}>Contacto</a>
       </div>
     </nav>
   </div>
@@ -163,9 +163,15 @@ const activo = (bases: string[]) => bases.some((b) => actual === b || actual.sta
 
   .brand { display: flex; align-items: center; text-decoration: none; color: var(--cab-texto); width: 120px; padding-block: .4rem; }
   .brand:hover { color: var(--cab-texto); }
+  .brand-wrap { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--cab-texto); }
+  .brand-wrap:hover { color: var(--cab-texto); }
+  .brand-lema { padding-left: 1rem; border-left: 1px solid var(--cab-linea); font: 600 1.05rem/1.2 var(--font-serif); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  @media (max-width: 1240px) and (min-width: 921px) { .brand-lema { font-size: .85rem; letter-spacing: .08em; } }
+  @media (max-width: 420px) { .brand-lema { font-size: .8rem; letter-spacing: .08em; padding-left: .7rem; } .brand-wrap { gap: .7rem; } }
 
   .nav { display: flex; align-items: center; gap: 2rem; }
   .nav-list { display: flex; align-items: center; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+  .nav-cta .btn, .nav-btn { white-space: nowrap; }
   .nav-btn, .nav-link {
     display: inline-flex; align-items: center; gap: .35rem;
     min-height: 44px; padding: 0 .8rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer;

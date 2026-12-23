@@ -35,7 +35,7 @@ identidad:
   eslogan: "Asesoría fiscal, laboral y contable"
 
 contacto:
-  direccion: "Calle Arroyo Plaza, 10"
+  direccion: "Calle Arroyo Plaza, s/n"
   # Dirección tal como la escribe Google Maps (se usa en «Cómo llegar» para que Google marque el sitio exacto)
   direccionGoogle: "Calle Arroyo Plaza, s/n, 18430 Torvizcón, Granada"
   codigoPostal: "18430"

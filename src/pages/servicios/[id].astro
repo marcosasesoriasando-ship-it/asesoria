@@ -103,7 +103,7 @@ const otros = todos.filter((o) => o.id !== servicio.id);
           <span class="icon"><Icono nombre={s.icono} /></span>
           <p class="side-title">¿Hablamos de tu caso?</p>
           <p class="side-text">Primera consulta sin compromiso. Te respondemos en menos de 24 horas laborables.</p>
-          <a class="btn btn--accent" href={`/contacto?servicio=${encodeURIComponent(s.nombre)}#cita`}>Pedir cita</a>
+          <a class="btn btn--accent" href={`/contacto?servicio=${encodeURIComponent(s.nombre)}#cita`}>Contacta con nosotros</a>
           <a class="btn btn--ghost" href={waHref(c.whatsapp, `Hola, me gustaría información sobre ${s.nombre.toLowerCase()}.`)} target="_blank" rel="noopener">WhatsApp</a>
           <a class="side-tel" href={telHref(c.telefono)}>o llámanos al <strong>{c.telefono}</strong></a>
         </div>

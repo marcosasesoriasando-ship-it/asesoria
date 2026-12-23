@@ -1,5 +1,5 @@
 ---
-nombre: "Laboral y nóminas"
+nombre: "Laboral"
 orden: 3
 icono: laboral
 resumen: "Nóminas, seguros sociales, contratos, despidos y auditoría laboral."

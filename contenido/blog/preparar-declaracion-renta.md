@@ -35,6 +35,6 @@ Depende de tus ingresos y del número de pagadores. Aunque no estés obligado, *
 
 Puedes fraccionar el pago en dos plazos sin intereses: el 60 % al presentarla y el 40 % restante a principios de noviembre.
 
-¿Prefieres olvidarte? [Pide cita](/contacto#cita) y hacemos tu declaración por ti.
+¿Prefieres olvidarte? [Contacta con nosotros](/contacto#cita) y hacemos tu declaración por ti.
 
 *Este artículo es informativo y no sustituye al asesoramiento profesional personalizado.*

@@ -55,7 +55,7 @@ collections:
     fields:
       - { name: nombre, label: Nombre del servicio, widget: string }
       - { name: orden, label: "Orden en el que aparece (1 = primero)", widget: number, value_type: int, default: 99 }
-      - { name: icono, label: Icono, widget: select, options: [fiscal, contable, laboral, mercantil, juridica, seguros, consultoria, gestoria, particulares] }
+      - { name: icono, label: Icono, widget: select, options: [fiscal, contable, laboral, mercantil, juridica, seguros, consultoria, trafico, gestiones, particulares] }
       - { name: resumen, label: "Resumen corto (tarjeta de la portada)", widget: text }
       - { name: tituloSeo, label: "Título para Google (sin la ciudad, se añade sola)", widget: string }
       - { name: descripcionSeo, label: "Descripción para Google (unas 150-160 letras)", widget: text }

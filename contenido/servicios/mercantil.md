@@ -1,5 +1,5 @@
 ---
-nombre: "Mercantil y sociedades"
+nombre: "Mercantil"
 orden: 4
 icono: mercantil
 resumen: "Constitución de sociedades, altas de autónomos, cambios societarios y disolución de empresas."

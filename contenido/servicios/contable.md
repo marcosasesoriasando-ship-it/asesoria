@@ -1,5 +1,5 @@
 ---
-nombre: "Contabilidad"
+nombre: "Contable"
 orden: 2
 icono: contable
 resumen: "Contabilidad oficial, cierre contable, cuentas anuales y contabilidad analítica para decidir con datos."

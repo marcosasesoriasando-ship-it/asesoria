@@ -11,7 +11,7 @@ valores:
   - titulo: "Actualización constante"
     texto: "Nos formamos cada año para aplicar los últimos cambios normativos y las herramientas digitales más útiles."
 ---
-Asesoría Sando nació en 1993 con una idea sencilla: que cualquier persona o empresa pudiera contar con un asesor de confianza que le explicara las cosas con claridad. *(Texto PROVISIONAL: cuéntanos vuestra historia y lo adaptamos.)*
+Asesoría Sando nació en 1993 con una máxima: ayudar a los demás con los distintos trámites y gestiones, cada vez más numerosos, hacerlos bien y que nadie pague de más.
 
 Con los años hemos crecido junto a nuestros clientes. Muchos de los que empezaron con nosotros como autónomos hoy son empresas con plantilla, y seguimos a su lado en cada etapa.
 
